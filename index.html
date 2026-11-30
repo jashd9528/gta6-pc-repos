@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GTA VI on PC · Curated Repos</title>
+<style>
+  :root{
+    --bg:#0d1014; --panel:#151a21; --panel2:#1b222b; --line:#26303c;
+    --fg:#e8eef6; --dim:#8b9bb0; --acc:#4ade80; --acc2:#60a5fa; --warn:#f59e0b; --dead:#6b7280;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 15% -10%,#152030 0%,var(--bg) 55%) fixed;
+       color:var(--fg);font:15px/1.6 -apple-system,"Segoe UI",system-ui,"Microsoft YaHei",sans-serif}
+  a{color:var(--acc2);text-decoration:none}
+  a:hover{text-decoration:underline}
+  header{padding:30px 22px 18px;max-width:1180px;margin:0 auto;position:relative}
+  h1{margin:0 0 6px;font-size:26px;letter-spacing:.3px;padding-right:265px}
+  h1 span{color:var(--acc)}
+  .sub{color:var(--dim);font-size:13.5px}
+  .sub b{color:var(--fg);font-weight:600}
+  .lang{position:absolute;top:30px;right:22px;display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+  .lang button{background:#111821;border:0;color:var(--dim);font-size:12.5px;padding:6px 10px;cursor:pointer;font-family:inherit}
+  .lang button+button{border-left:1px solid var(--line)}
+  .lang button.on{background:rgba(96,165,250,.16);color:#cfe3ff}
+  .lang button:hover{color:#fff}
+  .bar{display:flex;flex-direction:column;gap:11px;margin-top:18px}
+  input[type=search]{width:100%;background:var(--panel);border:1px solid var(--line);
+       color:var(--fg);border-radius:10px;padding:10px 13px;font-size:14px;outline:none;font-family:inherit}
+  input[type=search]:focus{border-color:var(--acc2)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{cursor:pointer;user-select:none;background:var(--panel);border:1px solid var(--line);color:var(--dim);
+        padding:7px 12px;border-radius:999px;font-size:13px;transition:.15s}
+  .chip:hover{border-color:var(--acc2);color:var(--fg)}
+  .chip.on{background:rgba(96,165,250,.15);border-color:var(--acc2);color:#cfe3ff}
+  .chip.act.on{background:rgba(245,158,11,.15);border-color:var(--warn);color:#ffd9a3}
+  main{max-width:1180px;margin:0 auto;padding:8px 22px 60px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px;margin-top:18px}
+  .card{position:relative;background:linear-gradient(180deg,var(--panel2),var(--panel));
+        border:1px solid var(--line);border-radius:14px;padding:16px 16px 13px;display:flex;flex-direction:column;gap:9px;
+        transition:.16s}
+  .card:hover{transform:translateY(-2px);border-color:#3a4a5c;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+  .top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .name{font-weight:700;font-size:16.5px;color:#fff}
+  .owner{color:var(--dim);font-size:12.5px}
+  .star{margin-left:auto;color:#ffd479;font-size:13px;white-space:nowrap}
+  .desc{color:#b9c6d6;font-size:13.5px;min-height:44px}
+  .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .tag{font-size:11.5px;color:#9fb2c8;background:#111820;border:1px solid #222d38;padding:2px 7px;border-radius:6px}
+  .foot{display:flex;align-items:center;gap:8px;margin-top:2px;flex-wrap:wrap}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--dead);display:inline-block}
+  .dot.live{background:var(--acc);box-shadow:0 0 8px rgba(74,222,128,.8)}
+  .dot.warm{background:var(--warn)}
+  .pushed{color:var(--dim);font-size:12px}
+  .btns{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+  .btn{font-size:12.5px;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:#0f151c;color:#cfe0f2;cursor:pointer;font-family:inherit}
+  .btn:hover{border-color:var(--acc2);color:#fff}
+  .btn.primary{border-color:rgba(96,165,250,.5);background:rgba(96,165,250,.12)}
+  .ribbon{position:absolute;top:-1px;right:14px;font-size:11px;padding:2px 8px;border-radius:0 0 8px 8px;
+          background:rgba(74,222,128,.16);color:#b9f6cf;border:1px solid rgba(74,222,128,.35);border-top:none}
+  .empty{color:var(--dim);text-align:center;padding:40px 0}
+  .sec{display:flex;align-items:baseline;gap:10px;margin:34px 0 4px;padding-top:22px;border-top:1px solid var(--line);flex-wrap:wrap}
+  .sec h2{margin:0;font-size:18px;letter-spacing:.3px}
+  .sec .hint{color:var(--dim);font-size:12.5px}
+  .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px;margin-top:14px}
+  .scard{background:linear-gradient(180deg,#1c1a15,var(--panel));border:1px solid #3a3327;border-radius:14px;
+         padding:16px;display:flex;flex-direction:column;gap:9px;transition:.16s;position:relative}
+  .scard:hover{transform:translateY(-2px);border-color:#5a4c33;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+  .scard .host{font-size:12px;color:#c9b48a;letter-spacing:.3px}
+  .badge{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line)}
+  .badge.ps5{background:rgba(96,165,250,.14);border-color:rgba(96,165,250,.5);color:#cfe3ff}
+  .badge.pc{background:rgba(74,222,128,.13);border-color:rgba(74,222,128,.45);color:#c6f6d5}
+  .badge.tip{background:rgba(245,158,11,.13);border-color:rgba(245,158,11,.45);color:#ffd9a3}
+  .risk{font-size:12px;padding:2px 8px;border-radius:6px;margin-left:auto;white-space:nowrap}
+  .risk.low{background:rgba(74,222,128,.12);color:#a7f3c0;border:1px solid rgba(74,222,128,.35)}
+  .risk.mid{background:rgba(245,158,11,.12);color:#ffd9a3;border:1px solid rgba(245,158,11,.35)}
+  .risk.high{background:rgba(239,68,68,.14);color:#ffb4b4;border:1px solid rgba(239,68,68,.4)}
+  .sfacts{margin:0;padding-left:16px;color:#a9b6c6;font-size:12.5px;line-height:1.85}
+  .sfacts li::marker{color:#c9b48a}
+  footer{max-width:1180px;margin:0 auto;padding:0 22px 60px;color:var(--dim);font-size:12.5px;line-height:1.9}
+  footer b{color:#cfe0f2}
+  kbd{background:#101720;border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:12px;color:#cfe0f2}
+  .deadbox{margin-top:26px;padding:14px 16px;border:1px dashed #3a2b2b;border-radius:12px;background:#161113}
+  .deadbox b{color:#ffb4b4}
+  .deadbox span{color:#9aa7b6;font-size:12.5px;line-height:2}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+         background:#0f1a12;border:1px solid rgba(74,222,128,.5);color:#c8f7d8;padding:10px 16px;border-radius:10px;
+         font-size:13px;transition:.22s}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  @media(max-width:640px){h1{font-size:19px;padding-right:0}.lang{position:static;margin-top:10px;width:max-content}
+    .grid,.sgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<noscript>
+  <div style="max-width:1180px;margin:0 auto;padding:16px 22px;color:#ffd9a3;font-size:13.5px">
+    This page needs JavaScript. Direct links:
+    <a href="https://github.com/trustno1-coder/VIctory-NVIDIA">VIctory-NVIDIA</a> ·
+    <a href="https://github.com/DoubleGhosty/cool_fox">cool_fox</a> ·
+    <a href="https://github.com/eikkapine/victory-amd">victory-amd</a> ·
+    <a href="https://github.com/crossducking/RAZDA4A-XEN">RAZDA4A-XEN</a> ·
+    <a href="https://github.com/PastiiJay/klbf-lab">klbf-lab</a> ·
+    <a href="https://portwatch-vi.xyz/">PortWatch VI</a>
+  </div>
+</noscript>
+<header>
+  <div class="lang" id="langBox">
+    <button data-lang="zh">中文</button>
+    <button data-lang="en">EN</button>
+    <button data-lang="ja">日本語</button>
+    <button data-lang="ko">한국어</button>
+  </div>
+  <h1 id="hTitle"></h1>
+  <div class="sub" id="hSub"></div>
+  <div class="bar">
+    <input type="search" id="q" autocomplete="off">
+    <div class="chips" id="chips">
+      <span class="chip on" data-cat="all"></span>
+      <span class="chip" data-cat="core"></span>
+      <span class="chip" data-cat="fork"></span>
+      <span class="chip" data-cat="linux"></span>
+      <span class="chip" data-cat="recomp"></span>
+      <span class="chip" data-cat="tool"></span>
+      <span class="chip" data-cat="tracker"></span>
+      <span class="chip act" id="onlyActive"></span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" style="display:none"></div>
+
+  <div class="sec">
+    <h2 id="secTitle"></h2>
+    <span class="hint" id="secHint"></span>
+  </div>
+  <div class="sgrid" id="sites"></div>
+
+  <div class="deadbox">
+    <b id="deadTitle"></b><br>
+    <span>Belobug/VIctory-Belobug-AMD · avatarmanz/VIctory-7900XTX · ItsNotRexed/Leonida · realdody/americas-recomp ·
+      anrq0/SeriesX-Emulator · Steinkoloss/port-of-the-americas · Zettrox/ztrx</span>
+  </div>
+</main>
+
+<footer id="foot"></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ------------------------------- i18n ------------------------------- */
+const T = {
+  zh:{
+    title:'GTA VI PC 移植 · <span>精选仓库</span>',
+    sub:(n,snap)=>`共 <b>${n}</b> 个精选项目 ｜ 数据快照 <b>${snap}</b>（北京）｜ 星数与最后推送逐个核过　·　按 <kbd>Esc</kbd> 清空搜索`,
+    search:'搜索：项目名 / 作者 / 关键词（如 cgbj、proton、rpf9）',
+    cats:{all:'全部',core:'主线运行时',fork:'派生 / 特化',linux:'Linux / macOS',recomp:'重编译 / 仿真',tool:'启动器 / 工具',tracker:'追踪站'},
+    active:'● 只看 48h 内有推送', open:'打开', clone:'复制 clone', magnet:'复制 magnet', link:'复制链接',
+    empty:'没有匹配的项目', copied:'已复制：', copyFail:'复制失败，请手动选择',
+    secTitle:'其他入口 · <span style="color:var(--warn)">站点与资源页</span>',
+    secHint:'三条都是"绕过官方提前玩"的不同平台；只做情报与风险标注，不提供任何文件',
+    deadTitle:'已失效 · 404（别点了）',
+    foot:`<b>怎么选</b>：想跑起来 → <b>VIctory-NVIDIA</b>（.05）或 <b>cool_fox</b>（4 GB 卡）；AMD → <b>victory-amd</b>（一键包）或 <b>RAZDA4A-XEN</b>；Linux → <b>TuxBox</b> / <b>klbf-lab</b> / <b>SlaktarnVI</b>；拆资源 → <b>awesome-gta6-reverse-engineering</b> + <b>SixNG</b> / <b>PercyStar</b>。<br>
+    <b>判真三条</b>：①体积（runtime 是 MB 级）②结构（无 <code>.rpf</code>/<code>data/</code>）③哈希（与 Releases 页一致）。<br>
+    <b>注意</b>：全部项目<b>不含游戏文件</b>，需自备。Whiplash 无 Release，底座是 DexNom/VIctory。<br>
+    来源：%SRC%`,
+    pushed:'推送', removed:'直链已移除（合规版）'
+  },
+  en:{
+    title:'GTA VI on PC · <span>Curated Repos</span>',
+    sub:(n,snap)=>`<b>${n}</b> curated projects ｜ snapshot <b>${snap}</b> (UTC+8) ｜ stars &amp; last push verified one by one　·　press <kbd>Esc</kbd> to clear search`,
+    search:'Search: repo / owner / keyword (e.g. cgbj, proton, rpf9)',
+    cats:{all:'All',core:'Core runtimes',fork:'Forks & variants',linux:'Linux / macOS',recomp:'Recomp & emulation',tool:'Launchers & tools',tracker:'Trackers'},
+    active:'● Pushed within 48h', open:'Open', clone:'Copy clone', magnet:'Copy magnet', link:'Copy link',
+    empty:'Nothing matches', copied:'Copied: ', copyFail:'Copy failed',
+    secTitle:'Other entries · <span style="color:var(--warn)">sites &amp; resource pages</span>',
+    secHint:'Three different platforms for playing before official release; intel and risk labels only — no files served here',
+    deadTitle:'Dead · 404 (don\'t bother)',
+    foot:`<b>What to pick</b>: to run it → <b>VIctory-NVIDIA</b> (.05) or <b>cool_fox</b> (4 GB cards); AMD → <b>victory-amd</b> (turnkey) or <b>RAZDA4A-XEN</b>; Linux → <b>TuxBox</b> / <b>klbf-lab</b> / <b>SlaktarnVI</b>; unpacking → <b>awesome-gta6-reverse-engineering</b> + <b>SixNG</b> / <b>PercyStar</b>.<br>
+    <b>Three checks</b>: ① size (a runtime is MB-scale) ② layout (no <code>.rpf</code>/<code>data/</code>) ③ hash (matches the Releases page).<br>
+    <b>Note</b>: nothing here ships game files. Whiplash has no release; its base is DexNom/VIctory.<br>
+    Sources: %SRC%`,
+    pushed:'pushed', removed:'direct link removed'
+  },
+  ja:{
+    title:'GTA VI PC 移植 · <span>厳選リポジトリ</span>',
+    sub:(n,snap)=>`<b>${n}</b> 件の厳選プロジェクト ｜ データ基準 <b>${snap}</b>（UTC+8）｜ スター数と最終プッシュは個別確認　·　<kbd>Esc</kbd> で検索クリア`,
+    search:'検索：リポジトリ名 / 作者 / キーワード（例：cgbj、proton、rpf9）',
+    cats:{all:'すべて',core:'主要ランタイム',fork:'派生・特化',linux:'Linux / macOS',recomp:'リコンパイル・エミュ',tool:'ランチャー・ツール',tracker:'トラッカー'},
+    active:'● 48時間以内にプッシュ', open:'開く', clone:'clone をコピー', magnet:'magnet をコピー', link:'リンクをコピー',
+    empty:'一致する項目がありません', copied:'コピーしました：', copyFail:'コピーに失敗しました',
+    secTitle:'その他の入口 · <span style="color:var(--warn)">サイト・配布ページ</span>',
+    secHint:'「公式より先に遊ぶ」ための3つの異なる経路。情報とリスク表示のみで、ファイルは一切配布しません',
+    deadTitle:'リンク切れ · 404（クリック不要）',
+    foot:`<b>選び方</b>：動かすなら <b>VIctory-NVIDIA</b>（.05）か <b>cool_fox</b>（4 GB カード）；AMD は <b>victory-amd</b>（オールインワン）か <b>RAZDA4A-XEN</b>；Linux は <b>TuxBox</b> / <b>klbf-lab</b> / <b>SlaktarnVI</b>；解析は <b>awesome-gta6-reverse-engineering</b> + <b>SixNG</b> / <b>PercyStar</b>。<br>
+    <b>真偽の3点</b>：①サイズ（ランタイムは MB 単位）②構成（<code>.rpf</code>/<code>data/</code> が無い）③ハッシュ（Releases の値と一致）。<br>
+    <b>注意</b>：いずれも<b>ゲームファイルを含みません</b>。Whiplash は Release 無し、土台は DexNom/VIctory。<br>
+    出典：%SRC%`,
+    pushed:'プッシュ', removed:'直リンク削除済み'
+  },
+  ko:{
+    title:'GTA VI PC 이식 · <span>엄선 저장소</span>',
+    sub:(n,snap)=>`<b>${n}</b>개 엄선 프로젝트 ｜ 데이터 기준 <b>${snap}</b>(UTC+8) ｜ 스타·최근 푸시 개별 확인　·　<kbd>Esc</kbd>로 검색 초기화`,
+    search:'검색: 저장소 / 작성자 / 키워드 (예: cgbj, proton, rpf9)',
+    cats:{all:'전체',core:'주요 런타임',fork:'포크·특화',linux:'Linux / macOS',recomp:'리컴파일·에뮬',tool:'런처·도구',tracker:'트래커'},
+    active:'● 48시간 내 푸시', open:'열기', clone:'clone 복사', magnet:'magnet 복사', link:'링크 복사',
+    empty:'일치하는 항목이 없습니다', copied:'복사됨: ', copyFail:'복사 실패',
+    secTitle:'기타 입구 · <span style="color:var(--warn)">사이트·배포 페이지</span>',
+    secHint:'공식보다 먼저 플레이하는 세 가지 경로. 정보와 위험 표시만 제공하며 파일은 배포하지 않습니다',
+    deadTitle:'끊긴 링크 · 404 (클릭 불필요)',
+    foot:`<b>선택 가이드</b>: 실행은 <b>VIctory-NVIDIA</b>(.05) 또는 <b>cool_fox</b>(4 GB 카드); AMD는 <b>victory-amd</b>(올인원) 또는 <b>RAZDA4A-XEN</b>; Linux는 <b>TuxBox</b> / <b>klbf-lab</b> / <b>SlaktarnVI</b>; 분석은 <b>awesome-gta6-reverse-engineering</b> + <b>SixNG</b> / <b>PercyStar</b>.<br>
+    <b>진위 3가지</b>: ①크기(runtime은 MB 단위) ②구성(<code>.rpf</code>/<code>data/</code> 없음) ③해시(Releases 값과 일치).<br>
+    <b>주의</b>: 모두 <b>게임 파일을 포함하지 않습니다</b>. Whiplash는 Release 없음, 토대는 DexNom/VIctory.<br>
+    출처: %SRC%`,
+    pushed:'푸시', removed:'직접 링크 제거됨'
+  }
+};
+const SRC = '<a href="https://portwatch-vi.xyz/" target="_blank" rel="noopener">PortWatch VI</a> · '
+  + '<a href="https://gtapcport.org/" target="_blank" rel="noopener">gtapcport</a> · '
+  + '<a href="https://pcporttracker.com/" target="_blank" rel="noopener">PCPortTracker</a> · '
+  + '<a href="https://viportlive.com/" target="_blank" rel="noopener">VIPortLive</a> · '
+  + '<a href="https://gta6recomp.com/" target="_blank" rel="noopener">GTA6 Recomp</a> · '
+  + '<a href="https://gtahub.st/" target="_blank" rel="noopener">GTA HUB</a>';
+const SNAP = '2026-11-30 20:40';
+
+/* ------------------------------- data ------------------------------- */
+const DATA = [
+  {n:"VIctory", o:"Marvisak", s:14519, p:"11-25 23:27", c:"core",
+   d:{zh:"根仓，所有 fork 的源。GPL-3.0，2,459 open issues。", en:"Root repo every fork descends from. GPL-3.0, 2,459 open issues.", ja:"全フォークの源。GPL-3.0、オープン issue 2,459 件。", ko:"모든 포크의 원본 저장소. GPL-3.0, 열린 이슈 2,459개."},
+   t:{zh:["基础层","GPL-3.0"], en:["base layer","GPL-3.0"], ja:["基盤レイヤ","GPL-3.0"], ko:["기반 계층","GPL-3.0"]}},
+  {n:"xcl", o:"xcl-dev", s:8902, p:"11-30 11:58", c:"core",
+   d:{zh:"兼容层主流分支，RTX 5090 上实测 5–10 fps。", en:"Main compatibility-layer branch; 5–10 fps measured on an RTX 5090.", ja:"互換レイヤの主流ブランチ。RTX 5090 で実測 5〜10 fps。", ko:"호환 계층 주류 브랜치. RTX 5090에서 실측 5–10 fps."},
+   t:{zh:["NVIDIA","DirectStorage"], en:["NVIDIA","DirectStorage"], ja:["NVIDIA","DirectStorage"], ko:["NVIDIA","DirectStorage"]}},
+  {n:"VIctory-NVIDIA", o:"trustno1-coder", s:10202, p:"11-29 22:54", c:"core", hot:{zh:"首选", en:"Top pick", ja:"一押し", ko:"최우선"},
+   d:{zh:"NVIDIA 主线，最新 v2026.11.29.05；光追 RTX 5070 上 25+ fps，下载 6.3 万。", en:"NVIDIA mainline, latest v2026.11.29.05; 25+ fps with RT on an RTX 5070, 63k downloads.", ja:"NVIDIA 主力、最新 v2026.11.29.05。RTX 5070 でレイトレ有効 25 fps 以上、DL 6.3 万。", ko:"NVIDIA 주력, 최신 v2026.11.29.05. RTX 5070에서 레이트레이싱 25 fps 이상, 다운로드 6.3만."},
+   t:{zh:["主线","光追","键鼠"], en:["mainline","ray tracing","KBM"], ja:["主力","レイトレ","キーボード対応"], ko:["주력","레이트레이싱","키보드 지원"]}},
+  {n:"victory-fork", o:"fxceless", s:3399, p:"11-28 13:25", c:"core",
+   d:{zh:"序章 + 首个船任务 7.5–8.5 fps（i7-14700KF / RTX 4070）。", en:"Prologue + first boat mission at 7.5–8.5 fps (i7-14700KF / RTX 4070).", ja:"プロローグ＋最初のボート任務で 7.5〜8.5 fps（i7-14700KF / RTX 4070）。", ko:"프롤로그＋첫 보트 임무 7.5–8.5 fps (i7-14700KF / RTX 4070)."},
+   t:{zh:["派生","入门"], en:["fork","starter"], ja:["派生","入門"], ko:["포크","입문"]}},
+  {n:"VIctory (DexNom RayTime)", o:"DexNom", s:1709, p:"11-27 19:44", c:"core", hot:{zh:"必看", en:"Must see", ja:"必見", ko:"필수"},
+   d:{zh:"Whiplash 的公开底座；AMD + FSR 4.1.2 + 实验光追。", en:"The public base of Whiplash; AMD + FSR 4.1.2 + experimental RT.", ja:"Whiplash の公開土台。AMD + FSR 4.1.2 + 実験的レイトレ。", ko:"Whiplash의 공개 토대. AMD + FSR 4.1.2 + 실험적 레이트레이싱."},
+   t:{zh:["AMD","FSR","Whiplash 底座"], en:["AMD","FSR","Whiplash base"], ja:["AMD","FSR","Whiplash 土台"], ko:["AMD","FSR","Whiplash 토대"]}},
+  {n:"cool_fox", o:"DoubleGhosty", s:1205, p:"11-30 09:34", c:"core", hot:{zh:"低配首选", en:"Best for low-end", ja:"低スペック向け", ko:"저사양 추천"},
+   d:{zh:"CGBJ 的公开延续；4 GB VRAM 档，带官方 Release 与 .sha256；仅 Win11。", en:"Public continuation of CGBJ; 4 GB VRAM profile with official release and .sha256; Windows 11 only.", ja:"CGBJ の公開継続。4 GB VRAM プロファイル、公式 Release と .sha256 付き。Windows 11 のみ。", ko:"CGBJ의 공개 연속판. 4 GB VRAM 프로파일, 공식 Release와 .sha256 제공. Windows 11 전용."},
+   t:{zh:["低配","4GB","有二进制"], en:["low-end","4GB","prebuilt"], ja:["低スペック","4GB","バイナリ有"], ko:["저사양","4GB","바이너리 제공"]}},
+  {n:"foxhound", o:"readmet3xt-lab", s:571, p:"11-30 08:02", c:"core", hot:{zh:"开箱即用", en:"Turnkey", ja:"すぐ使える", ko:"바로 사용"},
+   d:{zh:"NVIDIA 专用 fork，预编译 4.31 MB；默认 DLSS Balanced + 30 fps；仅 Win11、32 GB 内存。", en:"NVIDIA-only fork with a 4.31 MB prebuilt; defaults to DLSS Balanced + 30 fps; Windows 11, 32 GB RAM.", ja:"NVIDIA 専用フォーク。ビルド済み 4.31 MB、既定は DLSS Balanced + 30 fps。Windows 11・32 GB 必須。", ko:"NVIDIA 전용 포크. 사전 빌드 4.31 MB, 기본 DLSS Balanced + 30 fps. Windows 11, 32 GB 필요."},
+   t:{zh:["预编译","DLSS","帧生成"], en:["prebuilt","DLSS","frame gen"], ja:["ビルド済み","DLSS","フレーム生成"], ko:["사전 빌드","DLSS","프레임 생성"]}},
+  {n:"ReVIctory", o:"ReTerryDavis", s:172, p:"11-30 05:52", c:"fork",
+   d:{zh:"AMD RDNA4 专项 fork，自述 25–30 fps（封顶 30）；无 Release、无视频、无截图。", en:"AMD RDNA4 fork claiming 25–30 fps (capped at 30); no release, no video, no screenshots.", ja:"AMD RDNA4 向けフォーク。自称 25〜30 fps（30 上限）だが Release・動画・画像は無し。", ko:"AMD RDNA4 특화 포크. 자체 주장 25–30 fps(30 상한)이나 Release·영상·스크린샷 없음."},
+   t:{zh:["AMD","RDNA4","零证据"], en:["AMD","RDNA4","no evidence"], ja:["AMD","RDNA4","証拠なし"], ko:["AMD","RDNA4","증거 없음"]}},
+  {n:"victory-amd", o:"eikkapine", s:216, p:"11-29 21:32", c:"core", hot:{zh:"AMD 一键", en:"AMD turnkey", ja:"AMD オールインワン", ko:"AMD 올인원"},
+   d:{zh:"AMD 一键包：58 MB 预编译，启动器按显存自动配档；5,153 次下载。需 RDNA2 起、8 GB 显存。", en:"AMD turnkey: 58 MB prebuilt with an auto-config launcher; 5,153 downloads. Needs RDNA2+, 8 GB VRAM.", ja:"AMD オールインワン。58 MB のビルド済み＋VRAM 自動設定ランチャー、DL 5,153。RDNA2 以降・8 GB VRAM 必須。", ko:"AMD 올인원. 58 MB 사전 빌드와 VRAM 자동 설정 런처, 다운로드 5,153. RDNA2 이상, 8 GB VRAM 필요."},
+   t:{zh:["AMD","预编译","自动配档"], en:["AMD","prebuilt","auto-config"], ja:["AMD","ビルド済み","自動設定"], ko:["AMD","사전 빌드","자동 설정"]}},
+  {n:"SlaktarnVI", o:"Slaktarn700", s:255, p:"11-30 11:28", c:"linux", hot:{zh:"Linux + AMD", en:"Linux + AMD", ja:"Linux + AMD", ko:"Linux + AMD"},
+   d:{zh:"“Valhalla”：VIctory fork，走 Linux Proton，针对 RX 9070 XT 调优。", en:"'Valhalla': a VIctory fork for Linux under Proton, tuned for the RX 9070 XT.", ja:"「Valhalla」。Linux の Proton で動く VIctory フォーク、RX 9070 XT 向けに調整。", ko:"'Valhalla'. Linux Proton에서 동작하는 VIctory 포크, RX 9070 XT에 최적화."},
+   t:{zh:["Linux","Proton","RDNA4"], en:["Linux","Proton","RDNA4"], ja:["Linux","Proton","RDNA4"], ko:["Linux","Proton","RDNA4"]}},
+  {n:"BRVIctory-ka1qux", o:"ka1qux", s:135, p:"11-26 15:17", c:"fork",
+   d:{zh:"VIctory + victory-fork 的 fork，在 RX 7800 XT 上开发与实测。", en:"Fork of VIctory and victory-fork, developed and measured on an RX 7800 XT.", ja:"VIctory と victory-fork のフォーク。RX 7800 XT で開発・実測。", ko:"VIctory와 victory-fork의 포크. RX 7800 XT에서 개발·실측."},
+   t:{zh:["AMD","RX 7800 XT"], en:["AMD","RX 7800 XT"], ja:["AMD","RX 7800 XT"], ko:["AMD","RX 7800 XT"]}},
+  {n:"rodrion-vi", o:"Paradoxo321", s:32, p:"11-29 01:30", c:"fork",
+   d:{zh:"RDNA2 / RX 6600 统一版：分页池 + SAM/ReBAR + RDNA shader + 自带启动器。", en:"RDNA2 / RX 6600 unified edition: tiled page pool, SAM/ReBAR, RDNA shaders, own launcher.", ja:"RDNA2 / RX 6600 統合版。ページプール + SAM/ReBAR + RDNA シェーダ + 専用ランチャー。", ko:"RDNA2 / RX 6600 통합판. 페이지 풀 + SAM/ReBAR + RDNA 셰이더 + 전용 런처."},
+   t:{zh:["AMD","RX 6600"], en:["AMD","RX 6600"], ja:["AMD","RX 6600"], ko:["AMD","RX 6600"]}},
+  {n:"victory-amd (myokex)", o:"myokex", s:227, p:"11-26 00:53", c:"fork",
+   d:{zh:"同名但无关：fxceless 的 fork，实测在 RTX 4070 上世界 2–4 fps，作者自述 Not playable yet。", en:"Same name, different thing: a fork of fxceless; 2–4 fps in the world on an RTX 4070, author says not playable yet.", ja:"同名の別物。fxceless のフォークで、RTX 4070 でワールド 2〜4 fps、作者も「まだ遊べない」と明記。", ko:"같은 이름의 다른 프로젝트. fxceless 포크로 RTX 4070에서 월드 2–4 fps, 제작자도 아직 플레이 불가라고 명시."},
+   t:{zh:["未完成","同名混淆"], en:["not playable","name clash"], ja:["未完成","同名注意"], ko:["미완성","이름 혼동"]}},
+  {n:"kelvaroq", o:"stellarr-studio", s:672, p:"11-29 01:52", c:"core",
+   d:{zh:"Rust 重写运行时；外部 36 分钟无崩溃记录，Fluxer 社区 840 人。", en:"Rust runtime; external 36-minute crash-free run, 840-member Fluxer community.", ja:"Rust 製ランタイム。外部で 36 分間クラッシュ無しの記録、Fluxer コミュニティ 840 人。", ko:"Rust 런타임. 외부 36분 무충돌 기록, Fluxer 커뮤니티 840명."},
+   t:{zh:["Rust","有社区"], en:["Rust","has community"], ja:["Rust","コミュニティ有"], ko:["Rust","커뮤니티 있음"]}},
+  {n:"RAZDA4A-XEN", o:"crossducking", s:654, p:"11-30 10:21", c:"core",
+   d:{zh:"AMD RDNA2+ 专用层，Wave 15 + 热修；自带 GUI 启动器与 Linux 脚本。", en:"AMD RDNA2+ layer, Wave 15 + hotfix; ships a GUI launcher and Linux script.", ja:"AMD RDNA2+ 専用レイヤ。Wave 15 + ホットフィックス、GUI ランチャーと Linux スクリプト同梱。", ko:"AMD RDNA2+ 전용 계층. Wave 15 + 핫픽스, GUI 런처와 Linux 스크립트 포함."},
+   t:{zh:["AMD","Wave 15","GUI"], en:["AMD","Wave 15","GUI"], ja:["AMD","Wave 15","GUI"], ko:["AMD","Wave 15","GUI"]}},
+  {n:"VIctory-Hydra", o:"ToLIManl", s:104, p:"11-30 11:03", c:"fork",
+   d:{zh:"把 cool_fox + Neptune_VI + fxeless + Vice-Tay 合并成一个运行时。", en:"Merges cool_fox + Neptune_VI + fxeless + Vice-Tay into one runtime.", ja:"cool_fox + Neptune_VI + fxeless + Vice-Tay を1つに統合したランタイム。", ko:"cool_fox + Neptune_VI + fxeless + Vice-Tay를 하나로 합친 런타임."},
+   t:{zh:["合并分支"], en:["merged fork"], ja:["統合フォーク"], ko:["통합 포크"]}},
+  {n:"rtx-vi", o:"kyouma-vi", s:31, p:"11-27 03:41", c:"fork",
+   d:{zh:"RTX 解锁 60fps 的分支（未完全优化）。", en:"RTX fork that unlocks 60 fps (not fully optimised).", ja:"RTX で 60 fps を解放するフォーク（最適化は未完）。", ko:"RTX에서 60 fps를 해제하는 포크(최적화 미완)."},
+   t:{zh:["RTX"], en:["RTX"], ja:["RTX"], ko:["RTX"]}},
+  {n:"cgbj-fork", o:"Pavl3000", s:27, p:"11-26 10:00", c:"fork",
+   d:{zh:"基于 codec-d/cool_fox 的分支，逐提交吸收 7900XTX 的改动。", en:"Fork of codec-d/cool_fox, absorbing the 7900XTX work commit by commit.", ja:"codec-d/cool_fox のフォーク。7900XTX の変更をコミット単位で取り込み。", ko:"codec-d/cool_fox 포크. 7900XTX 작업을 커밋 단위로 흡수."},
+   t:{zh:["CGBJ"], en:["CGBJ"], ja:["CGBJ"], ko:["CGBJ"]}},
+  {n:"VIctory-MnK-patches", o:"ItsMK1", s:7, p:"11-26 21:00", c:"fork",
+   d:{zh:"键鼠支持补丁 —— VIctory v2026.11.28.02 的键鼠就是它。", en:"Mouse & keyboard patches — this is what VIctory v2026.11.28.02 shipped.", ja:"キーボード＆マウス対応パッチ。VIctory v2026.11.28.02 の KBM はこれ。", ko:"키보드·마우스 패치. VIctory v2026.11.28.02의 KBM이 이것."},
+   t:{zh:["键鼠","补丁"], en:["KBM","patch"], ja:["KBM","パッチ"], ko:["KBM","패치"]}},
+  {n:"TuxBox", o:"brcly", s:409, p:"11-30 11:44", c:"linux",
+   d:{zh:"Linux-first 兼容层，官方自述仍无商业游戏可玩（GTA VI <1 fps 后 GPU fault）。", en:"Linux-first layer; still no retail game playable (GTA VI: under 1 fps, then a GPU fault).", ja:"Linux 優先の互換レイヤ。市販ゲームはまだ動かず（GTA VI は 1 fps 未満の後 GPU fault）。", ko:"Linux 우선 호환 계층. 아직 상용 게임 불가(GTA VI는 1 fps 미만 후 GPU fault)."},
+   t:{zh:["Linux","Proton"], en:["Linux","Proton"], ja:["Linux","Proton"], ko:["Linux","Proton"]}},
+  {n:"klbf-lab", o:"PastiiJay", s:457, p:"11-30 11:43", c:"linux", hot:{zh:"Linux 首选", en:"Best for Linux", ja:"Linux 向け", ko:"Linux 추천"},
+   d:{zh:"一条命令装 Proton（docs/linux/klbf-proton-setup.sh）；v26.11.17；目标 Win/Linux/macOS。", en:"One-command Proton setup (docs/linux/klbf-proton-setup.sh); v26.11.17; targets Win/Linux/macOS.", ja:"Proton をワンコマンド導入（docs/linux/klbf-proton-setup.sh）。v26.11.17、Win/Linux/macOS 対応予定。", ko:"한 줄로 Proton 설치(docs/linux/klbf-proton-setup.sh). v26.11.17, Win/Linux/macOS 목표."},
+   t:{zh:["Proton 一键","低配"], en:["one-command Proton","low-end"], ja:["Proton 一発","低スペック"], ko:["Proton 한 줄","저사양"]}},
+  {n:"Native-Victory-macOS", o:"LakshanSivakumar", s:159, p:"11-28 06:30", c:"linux",
+   d:{zh:"macOS 原生 + Metal，不走 Wine；作者已在 README 交棒。", en:"Native macOS + Metal, no Wine; the author has handed it off in the README.", ja:"macOS ネイティブ + Metal、Wine 不使用。作者は README で引き継ぎを表明。", ko:"macOS 네이티브 + Metal, Wine 미사용. 작성자가 README에서 인계를 밝힘."},
+   t:{zh:["macOS","Metal"], en:["macOS","Metal"], ja:["macOS","Metal"], ko:["macOS","Metal"]}},
+  {n:"Xbox2Windows", o:"R0Y00", s:2079, p:"11-30 11:48", c:"recomp",
+   d:{zh:"静态重编译 + 50+ 贡献者，B 路线唯一有 boot 证据（190 秒，仅 native shader）。", en:"Static recompilation with 50+ contributors; the only B-route boot evidence (190 s, native shaders only).", ja:"静的リコンパイル、50 名以上の貢献者。B 系統で唯一の起動証拠（190 秒、ネイティブシェーダのみ）。", ko:"정적 리컴파일, 50명 이상 기여자. B 계열 유일한 부팅 증거(190초, 네이티브 셰이더만)."},
+   t:{zh:["重编译","boot 级"], en:["recomp","boots"], ja:["リコンパイル","起動段階"], ko:["리컴파일","부팅 단계"]}},
+  {n:"AnyXboxX", o:"LooperSalty", s:586, p:"11-29 02:04", c:"recomp",
+   d:{zh:"Unicorn HLE + Wine 式原生模式；GTA VI 数据来自 victory-fork，故不计分。", en:"Unicorn HLE plus a Wine-style native mode; its GTA VI results came from victory-fork, so they earn no milestone.", ja:"Unicorn の HLE と Wine 風ネイティブモード。GTA VI の結果は victory-fork 由来で評価対象外。", ko:"Unicorn HLE와 Wine 방식 네이티브 모드. GTA VI 결과는 victory-fork에서 와서 평가 제외."},
+   t:{zh:["HLE"], en:["HLE"], ja:["HLE"], ko:["HLE"]}},
+  {n:"palmetto", o:"luizwidmer", s:21, p:"11-28 17:49", c:"recomp",
+   d:{zh:"Leonida 的开源续作；exe 跑过 300 秒但每帧全黑。", en:"Open continuation of Leonida; the exe runs past 300 s but every frame is black.", ja:"Leonida の公開後継。exe は 300 秒動作するが全フレームが真っ黒。", ko:"Leonida의 공개 후속작. exe는 300초 동작하나 모든 프레임이 검정."},
+   t:{zh:["静态重编译"], en:["static recomp"], ja:["静的リコンパイル"], ko:["정적 리컴파일"]}},
+  {n:"Whiplash-Contribution", o:"Ancient-Souzou", s:5, p:"11-29 09:46", c:"recomp",
+   d:{zh:"Whiplash 外围贡献：AMD 物件消失修复、shader、profiling。", en:"Whiplash-adjacent work: AMD object-disappearance fix, shaders, profiling.", ja:"Whiplash 周辺の貢献。AMD のオブジェクト消失修正、シェーダ、プロファイリング。", ko:"Whiplash 주변 기여. AMD 오브젝트 사라짐 수정, 셰이더, 프로파일링."},
+   t:{zh:["Whiplash 周边"], en:["Whiplash adjacent"], ja:["Whiplash 周辺"], ko:["Whiplash 주변"]}},
+  {n:"XSEmu", o:"zortos293", s:1436, p:"11-30 11:21", c:"tool", hot:{zh:"聚合首选", en:"Best aggregator", ja:"統合ランチャー", ko:"통합 런처"},
+   d:{zh:"Qt6 启动器 + Rust 核心，47 个 runner；v0.2.5 可一键构建 Whiplash/VIctory-NVIDIA/Foxhound。", en:"Qt6 launcher with a Rust core, 47 runners; v0.2.5 builds Whiplash/VIctory-NVIDIA/Foxhound in one click.", ja:"Qt6 ランチャー + Rust コア、47 ランナー。v0.2.5 は Whiplash/VIctory-NVIDIA/Foxhound をワンクリックでビルド。", ko:"Qt6 런처 + Rust 코어, 47개 러너. v0.2.5는 Whiplash/VIctory-NVIDIA/Foxhound을 원클릭 빌드."},
+   t:{zh:["启动器","47 runner"], en:["launcher","47 runners"], ja:["ランチャー","47 ランナー"], ko:["런처","47 러너"]}},
+  {n:"awesome-gta6-reverse-engineering", o:"Ahmet-Dedeler", s:928, p:"11-29 16:15", c:"tool", hot:{zh:"工具入口", en:"Tooling entry", ja:"ツール入口", ko:"도구 입구"},
+   d:{zh:"逆向资源索引，想拆包从这里进。", en:"Curated reverse-engineering index; start here if you want to unpack files.", ja:"リバースエンジニアリング資料の索引。解析はここから。", ko:"리버스 엔지니어링 자료 색인. 분석은 여기서 시작."},
+   t:{zh:["索引","入口"], en:["index","entry point"], ja:["索引","入口"], ko:["색인","입구"]}},
+  {n:"SixNG", o:"holdmysocks", s:139, p:"11-29 22:23", c:"tool",
+   d:{zh:"自备安装包的资源提取器（Xbox Series / RPF）。", en:"Asset extractor for your own install (Xbox Series / RPF).", ja:"手持ちのインストールからのアセット抽出器（Xbox Series / RPF）。", ko:"보유 설치본에서 자산 추출(Xbox Series / RPF)."},
+   t:{zh:["提取"], en:["extraction"], ja:["抽出"], ko:["추출"]}},
+  {n:"PercyStar", o:"rpatty-dev", s:120, p:"11-29 15:27", c:"tool",
+   d:{zh:"Rust 高速 RPF9 浏览器。", en:"Fast Rust RPF9 browser.", ja:"Rust 製の高速 RPF9 ブラウザ。", ko:"Rust 기반 고속 RPF9 브라우저."},
+   t:{zh:["RPF9","Rust"], en:["RPF9","Rust"], ja:["RPF9","Rust"], ko:["RPF9","Rust"]}},
+  {n:"rpf9-explorer", o:"breadbbbb", s:116, p:"11-24 07:58", c:"tool",
+   d:{zh:"Windows RPF 档案浏览器（模型/纹理/音频）。", en:"Windows RPF archive explorer (models, textures, audio).", ja:"Windows 用 RPF アーカイブ閲覧（モデル・テクスチャ・音声）。", ko:"Windows RPF 아카이브 탐색기(모델·텍스처·오디오)."},
+   t:{zh:["RPF"], en:["RPF"], ja:["RPF"], ko:["RPF"]}},
+  {n:"i95-GTA6-PC-Launcher", o:"DesignWithTommy", s:56, p:"11-30 02:23", c:"tool",
+   d:{zh:"47 个运行时一键构建，无预编译 exe；自述 Not confirmed playable yet。", en:"Builds 47 runtimes from source, no prebuilt exe; self-described as not confirmed playable yet.", ja:"47 ランタイムをソースからビルド、ビルド済み exe は無し。「まだ遊べるとは確認していない」と明記。", ko:"47개 런타임을 소스에서 빌드, 사전 빌드 exe 없음. 아직 플레이 가능 확인 안 됨이라고 명시."},
+   t:{zh:["启动器"], en:["launcher"], ja:["ランチャー"], ko:["런처"]}},
+  {n:"portwatch-vi", o:"4lwayz", s:7803, p:"11-30 11:52", c:"tracker", hot:{zh:"数据源", en:"Data source", ja:"データ源", ko:"데이터 소스"},
+   d:{zh:"主追踪站 PortWatch VI 的源码（含 tracker.json 生成逻辑）。", en:"Source of the PortWatch VI tracker, including the tracker.json pipeline.", ja:"主要トラッカー PortWatch VI のソース（tracker.json 生成含む）。", ko:"주요 트래커 PortWatch VI 소스(tracker.json 생성 포함)."},
+   t:{zh:["数据源","tracker.json"], en:["data source","tracker.json"], ja:["データ源","tracker.json"], ko:["데이터 소스","tracker.json"]}}
+];
+
+const SITES = [
+  {n:{zh:"Sword 的 Ko-fi", en:"Sword's Ko-fi", ja:"Sword の Ko-fi", ko:"Sword의 Ko-fi"}, host:"ko-fi.com/sword95", plat:"tip",
+   platName:{zh:"打赏页", en:"Donation", ja:"支援ページ", ko:"후원 페이지"}, risk:"low",
+   riskName:{zh:"风险：低", en:"Risk: low", ja:"リスク：低", ko:"위험: 낮음"},
+   d:{zh:"PS5 越狱圈的 Sword（GitHub: Swordpdf，PS5SX2 = 把 PCSX2 移植到 PS5）的赞助页。",
+      en:"Donation page for Sword (GitHub: Swordpdf), the PS5-jailbreak dev behind PS5SX2 — PCSX2 ported to PS5.",
+      ja:"PS5 ジェイルブレイク界の Sword（GitHub: Swordpdf、PS5SX2 = PCSX2 の PS5 移植）の支援ページ。",
+      ko:"PS5 탈옥 진영의 Sword(GitHub: Swordpdf, PS5SX2 = PCSX2의 PS5 이식) 후원 페이지."},
+   f:{zh:["不含任何文件，纯打赏/会员","他的产出在 github.com/Swordpdf","GTA VI 实验只发视频：PS5 Pro 越狱 + dump + 帧生成","与 PC 移植圈无关"],
+      en:["No files at all — donation / membership only","His output lives at github.com/Swordpdf","GTA VI experiments are video-only: jailbroken PS5 Pro + dump + frame gen","Unrelated to the PC port scene"],
+      ja:["ファイルは一切なし（支援・会員のみ）","成果物は github.com/Swordpdf","GTA VI の実験は動画のみ：PS5 Pro 脱獄 + dump + フレーム生成","PC 移植界とは無関係"],
+      ko:["파일 없음(후원·멤버십 전용)","산출물은 github.com/Swordpdf","GTA VI 실험은 영상만: PS5 Pro 탈옥 + dump + 프레임 생성","PC 이식 진영과 무관"]},
+   u:"https://ko-fi.com/sword95"},
+
+  {n:{zh:"Skidrow & Reloaded · GTA VI v1.0.2.1 Recomp-P2P", en:"Skidrow & Reloaded · GTA VI v1.0.2.1 Recomp-P2P", ja:"Skidrow & Reloaded · GTA VI v1.0.2.1 Recomp-P2P", ko:"Skidrow & Reloaded · GTA VI v1.0.2.1 Recomp-P2P"},
+   host:"skidrowreloaded.com", plat:"pc",
+   platName:{zh:"PC", en:"PC", ja:"PC", ko:"PC"}, risk:"high",
+   riskName:{zh:"风险：高", en:"Risk: high", ja:"リスク：高", ko:"위험: 높음"},
+   d:{zh:"PC 端 208.8 GiB 的 repack；我实测 magnet 存活（CN:3），但里面是泄露构建 + 来路不明的启动器。",
+      en:"A 208.8 GiB PC repack; the magnet is alive (CN:3 in my test), but it is the leaked build plus an opaque launcher.",
+      ja:"PC 向け 208.8 GiB の repack。magnet は稼働中（CN:3 実測）だが、中身は流出ビルド＋素性不明のランチャー。",
+      ko:"PC용 208.8 GiB repack. magnet은 살아 있음(CN:3 실측)이나 내용은 유출 빌드 + 출처 불명 런처."},
+   f:{zh:["213,779.6 MB / 111 文件","Game/ 213.6 GB 泄露 Xbox 构建（levels.rpf 72.6 GB）","Launcher/AmericasLauncher.exe 155.4 MB（来源项目 11-23 已 404）","实测 3–10 fps"],
+      en:["213,779.6 MB across 111 files","Game/ = 213.6 GB leaked Xbox build (levels.rpf alone 72.6 GB)","Launcher/AmericasLauncher.exe 155.4 MB — its source project has been 404 since Nov 23","Measured 3–10 fps"],
+      ja:["213,779.6 MB / 111 ファイル","Game/ = 213.6 GB の流出 Xbox ビルド（levels.rpf 単体 72.6 GB）","Launcher/AmericasLauncher.exe 155.4 MB（元プロジェクトは 11-23 から 404）","実測 3〜10 fps"],
+      ko:["213,779.6 MB / 111개 파일","Game/ = 213.6 GB 유출 Xbox 빌드(levels.rpf 72.6 GB)","Launcher/AmericasLauncher.exe 155.4 MB(원 프로젝트는 11-23부터 404)","실측 3–10 fps"]},
+   u:null},
+
+  {n:{zh:"PSPKG · GTA VI PS5 PKG (Jailbreak)", en:"PSPKG · GTA VI PS5 PKG (Jailbreak)", ja:"PSPKG · GTA VI PS5 PKG（脱獄）", ko:"PSPKG · GTA VI PS5 PKG (탈옥)"},
+   host:"pspkg.com", plat:"ps5",
+   platName:{zh:"PS5 越狱", en:"PS5 jailbreak", ja:"PS5 脱獄", ko:"PS5 탈옥"}, risk:"high",
+   riskName:{zh:"风险：高", en:"Risk: high", ja:"リスク：高", ko:"위험: 높음"},
+   d:{zh:"面向越狱 PS5 的 PKG 分发页，声称 122 万次下载；对 PC 完全无用。",
+      en:"PKG distribution page for jailbroken PS5s, claiming 1.22M downloads; useless on PC.",
+      ja:"脱獄 PS5 向け PKG 配布ページ。122 万 DL を主張。PC では無意味。",
+      ko:"탈옥 PS5용 PKG 배포 페이지, 122만 다운로드 주장. PC에서는 무의미."},
+   f:{zh:["Published 11-25 / Updated 11-29","页面含 GoldHEN / itemzflow 关键词","挂 4GAMER 团队（Telegram / Discord / X）","下载按钮走 JS / 短链，无校验","公开托管版已移除直链","安装需越狱 PS5，且属盗版分发"],
+      en:["Published Nov 25 / updated Nov 29","Page mentions GoldHEN / itemzflow","Run by the 4GAMER team (Telegram / Discord / X)","Download button goes through JS / short links, no checksums","Direct link removed in this hosted copy","Needs a jailbroken PS5; it is unauthorised distribution"],
+      ja:["11-25 公開 / 11-29 更新","ページに GoldHEN / itemzflow の記述","4GAMER チームが運営（Telegram / Discord / X）","DL ボタンは JS・短縮リンク経由、チェックサム無し","公開版では直リンクを削除","脱獄 PS5 が必要で、非正規配布"],
+      ko:["11-25 게시 / 11-29 갱신","페이지에 GoldHEN / itemzflow 언급","4GAMER 팀 운영(Telegram / Discord / X)","다운로드 버튼은 JS·단축 링크, 체크섬 없음","공개판에서는 직접 링크 제거","탈옥 PS5 필요, 비정품 배포"]},
+   u:null},
+
+  {n:{zh:"Whiplash 源码（Codeberg）", en:"Whiplash source (Codeberg)", ja:"Whiplash ソース（Codeberg）", ko:"Whiplash 소스 (Codeberg)"},
+   host:"codeberg.org/fheiofhoehio/whipcream", plat:"pc",
+   platName:{zh:"PC 源码", en:"PC source", ja:"PC ソース", ko:"PC 소스"}, risk:"mid",
+   riskName:{zh:"风险：中", en:"Risk: mid", ja:"リスク：中", ko:"위험: 중간"},
+   d:{zh:"团队唯一的官方源码仓：NVIDIA/AMD 双运行时 + 启动器，GPL-3.0。无 Release，必须自己编译；实测吃 70 GB 内存。",
+      en:"The team's only official source repo: NVIDIA/AMD runtimes plus launcher, GPL-3.0. No release, you must compile it; measured 70 GB RAM use.",
+      ja:"チーム唯一の公式ソース倉。NVIDIA/AMD 両ランタイム＋ランチャー、GPL-3.0。Release は無く自分でビルド必須。実測で RAM 70 GB 使用。",
+      ko:"팀의 유일한 공식 소스 저장소. NVIDIA/AMD 런타임 + 런처, GPL-3.0. Release 없어 직접 빌드해야 하며, 실측 RAM 70 GB 사용."},
+   f:{zh:["11-29 创建，仅 1 个提交（非逐提交历史）","8,748 KB，0 Release、0 预编译","种子 a46e75b9…（53.3 MB，实测 40 连接 / 4 做种）","PROVENANCE.txt 血统：VIctory → victory-fork → VIctory-NVIDIA → Whiplash","XSEmu v0.2.5 可一键构建双运行时","需自备游戏 + Rust/VS 工具链"],
+      en:["Created Nov 29 with a single import commit (no per-commit history)","8,748 KB, 0 releases, 0 prebuilt binaries","Torrent a46e75b9… (53.3 MB, measured 40 peers / 4 seeders)","PROVENANCE.txt lineage: VIctory → victory-fork → VIctory-NVIDIA → Whiplash","XSEmu v0.2.5 can build both runtimes in one click","Bring your own game plus Rust/VS toolchain"],
+      ja:["11-29 作成、コミットは 1 件のみ（履歴は無し）","8,748 KB、Release 0、ビルド済み 0","magnet a46e75b9…（53.3 MB、実測 40 接続 / 4 シード）","PROVENANCE.txt の系譜：VIctory → victory-fork → VIctory-NVIDIA → Whiplash","XSEmu v0.2.5 で両ランタイムをワンクリックビルド","ゲーム本体と Rust/VS ツールチェーンが必要"],
+      ko:["11-29 생성, 커밋 1개(이력 없음)","8,748 KB, Release 0, 사전 빌드 0","magnet a46e75b9…(53.3 MB, 실측 40 연결 / 4 시드)","PROVENANCE.txt 계보: VIctory → victory-fork → VIctory-NVIDIA → Whiplash","XSEmu v0.2.5로 두 런타임 원클릭 빌드","게임 본체 + Rust/VS 툴체인 필요"]},
+   u:"https://codeberg.org/fheiofhoehio/whipcream"}
+];
+
+/* ------------------------------- state ------------------------------- */
+function readLang(){ try { return localStorage.getItem('gtaLang') || 'zh'; } catch(e) { return 'zh'; } }
+function saveLang(v){ try { localStorage.setItem('gtaLang', v); } catch(e) {} }
+let lang = readLang();
+if(!T[lang]) lang = 'zh';
+let cat = 'all', onlyActive = false, q = '';
+const HOURS48 = ['11-29','11-30'];
+const isActive = p => HOURS48.some(d => p.startsWith(d));
+const L = () => T[lang];
+
+const grid = document.getElementById('grid');
+const sitesBox = document.getElementById('sites');
+const empty = document.getElementById('empty');
+const toast = document.getElementById('toast');
+
+function copy(text){
+  navigator.clipboard.writeText(text)
+    .then(()=>showToast(L().copied + text))
+    .catch(()=>showToast(L().copyFail));
+}
+function showToast(msg){
+  toast.textContent = msg; toast.classList.add('show');
+  clearTimeout(showToast._t); showToast._t = setTimeout(()=>toast.classList.remove('show'), 1700);
+}
+
+const TITLES = {zh:'GTA VI PC 移植 · 精选仓库', en:'GTA VI on PC · Curated Repos', ja:'GTA VI PC 移植 · 厳選リポジトリ', ko:'GTA VI PC 이식 · 엄선 저장소'};
+const HTML_LANG = {zh:'zh-CN', en:'en', ja:'ja', ko:'ko'};
+
+function applyLang(){
+  document.documentElement.lang = HTML_LANG[lang] || 'zh-CN';
+  document.title = TITLES[lang] || TITLES.zh;
+  document.getElementById('hTitle').innerHTML = L().title;
+  document.getElementById('hSub').innerHTML = L().sub(DATA.length, SNAP);
+  document.getElementById('q').placeholder = L().search;
+  document.querySelectorAll('.chip[data-cat]').forEach(c => c.textContent = L().cats[c.dataset.cat]);
+  document.getElementById('onlyActive').textContent = L().active;
+  document.getElementById('secTitle').innerHTML = L().secTitle;
+  document.getElementById('secHint').textContent = L().secHint;
+  document.getElementById('deadTitle').textContent = L().deadTitle;
+  document.getElementById('foot').innerHTML = L().foot.replace('%SRC%', SRC);
+  empty.textContent = L().empty;
+  document.querySelectorAll('#langBox button').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
+  render(); renderSites();
+}
+
+function render(){
+  const list = DATA
+    .filter(x => cat === 'all' || x.c === cat)
+    .filter(x => !onlyActive || isActive(x.p))
+    .filter(x => {
+      if(!q) return true;
+      const hay = [x.n, x.o, x.d.zh, x.d.en, x.d.ja, x.d.ko].concat(x.t.zh, x.t.en, x.t.ja, x.t.ko).join(' ').toLowerCase();
+      return hay.includes(q);
+    })
+    .sort((a,b) => b.s - a.s);
+
+  grid.innerHTML = '';
+  empty.style.display = list.length ? 'none' : 'block';
+
+  for(const x of list){
+    const url = `https://github.com/${x.o}/${x.n}`;
+    const el = document.createElement('div');
+    el.className = 'card';
+    el.innerHTML = `
+      ${x.hot ? `<div class="ribbon">${x.hot[lang] || x.hot.en}</div>` : ''}
+      <div class="top">
+        <div>
+          <div class="name">${x.n}</div>
+          <div class="owner">${x.o}</div>
+        </div>
+        <div class="star">★ ${x.s.toLocaleString()}</div>
+      </div>
+      <div class="desc">${x.d[lang] || x.d.en}</div>
+      <div class="tags">
+        <span class="tag">${L().cats[x.c]}</span>
+        ${(x.t[lang] || x.t.en).map(t=>`<span class="tag">${t}</span>`).join('')}
+      </div>
+      <div class="foot">
+        <span class="dot ${isActive(x.p) ? 'live' : 'warm'}"></span>
+        <span class="pushed">${L().pushed} ${x.p}</span>
+        <span class="btns">
+          <button class="btn primary" data-open="${url}">${L().open}</button>
+          <button class="btn" data-copy="git clone https://github.com/${x.o}/${x.n}.git">${L().clone}</button>
+        </span>
+      </div>`;
+    el.querySelector('[data-open]').onclick = () => window.open(url, '_blank', 'noopener');
+    el.querySelector('[data-copy]').onclick = (e) => copy(e.target.dataset.copy);
+    grid.appendChild(el);
+  }
+}
+
+function renderSites(){
+  sitesBox.innerHTML = '';
+  for(const s of SITES){
+    const el = document.createElement('div');
+    el.className = 'scard';
+    el.innerHTML = `
+      <div class="top">
+        <div>
+          <div class="name">${s.n[lang] || s.n.en}</div>
+          <div class="host">${s.host}</div>
+        </div>
+        <span class="risk ${s.risk}">${s.riskName[lang] || s.riskName.en}</span>
+      </div>
+      <div class="desc">${s.d[lang] || s.d.en}</div>
+      <div class="tags"><span class="badge ${s.plat}">${s.platName[lang] || s.platName.en}</span></div>
+      <ul class="sfacts">${(s.f[lang] || s.f.en).map(x=>`<li>${x}</li>`).join('')}</ul>
+      <div class="foot">
+        <span class="btns">
+          ${s.u
+            ? `<button class="btn primary" data-open="${s.u}">${L().open}</button>
+               ${s.mag ? `<button class="btn" data-copy="${s.mag}">${L().magnet}</button>` : ''}
+               <button class="btn" data-copy="${s.u}">${L().link}</button>`
+            : `<span class="tag" style="opacity:.65">${L().removed}</span>`}
+        </span>
+      </div>`;
+    if(s.u){
+      el.querySelector('[data-open]').onclick = () => window.open(s.u, '_blank', 'noopener');
+      el.querySelectorAll('[data-copy]').forEach(b => b.onclick = () => copy(b.dataset.copy));
+    }
+    sitesBox.appendChild(el);
+  }
+}
+
+document.getElementById('langBox').addEventListener('click', e => {
+  const b = e.target.closest('button[data-lang]'); if(!b) return;
+  lang = b.dataset.lang; saveLang(lang); applyLang();
+});
+
+document.getElementById('chips').addEventListener('click', e => {
+  const chip = e.target.closest('.chip'); if(!chip) return;
+  if(chip.id === 'onlyActive'){
+    onlyActive = !onlyActive; chip.classList.toggle('on', onlyActive); render(); return;
+  }
+  if(!chip.dataset.cat) return;
+  document.querySelectorAll('.chip[data-cat]').forEach(c => c.classList.remove('on'));
+  chip.classList.add('on'); cat = chip.dataset.cat; render();
+});
+
+document.getElementById('q').addEventListener('input', e => { q = e.target.value.trim().toLowerCase(); render(); });
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape'){ const i = document.getElementById('q'); i.value=''; q=''; render(); }
+});
+
+applyLang();
+</script>
+</body>
+</html>
+
+
