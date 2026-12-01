@@ -109,6 +109,10 @@
   .labtable tbody tr:hover{background:#171f29}
   .labtable .nm{font-weight:600;color:#fff}
   .labtable .repo{color:var(--dim);font-size:11.5px;display:block}
+  .labtable .diff{font-size:11px;margin-left:2px}
+  .labtable .diff.up{color:#8ef0b4}
+  .labtable .diff.down{color:#ffb4b4}
+  .labtable .diff.near{color:var(--dim)}
   .labtable .score{font-weight:700;color:#8ef0b4}
   .labtable .dim{color:var(--dim)}
   .st{font-size:11px;padding:1px 7px;border-radius:999px;border:1px solid var(--line)}
@@ -770,32 +774,46 @@ function renderGame(){
 /* ------------------------------ Lab tab ------------------------------ */
 const LAB_SNAPSHOT = [{"k":"victory-nvidia","n":"VIctory-NVIDIA","r":"trustno1-coder/VIctory-NVIDIA","st":"testing","s":58.8,"g":"playable","fo":12.6,"so":58.8,"fn":9.7,"sn":54.5,"v":13.7,"m":35,"t":730,"p":594,"e":89,"w":0.79,"c":0.97},{"k":"dexnom","n":"DexNom","r":"DexNom/VIctory","st":"testing","s":44.8,"g":"playable","fo":3.2,"so":44.8,"fn":null,"sn":30,"v":12.9,"m":18,"t":81,"p":57,"e":15,"w":0.4,"c":0.63},{"k":"foxhound","n":"foxhound","r":"readmet3xt-lab/foxhound","st":"testing","s":64.1,"g":"playable","fo":14.9,"so":64.1,"fn":13.8,"sn":57.9,"v":14,"m":28,"t":495,"p":401,"e":80,"w":0.84,"c":0.92},{"k":"slaktarnvi","n":"SlaktarnVI","r":"Slaktarn700/SlaktarnVI","st":"testing","s":40.6,"g":"playable","fo":null,"so":40.6,"fn":null,"sn":27,"v":11.5,"m":18,"t":38,"p":26,"e":11,"w":0.77,"c":0.02},{"k":"eikkapine-s-amd-victory-build","n":"Eikkapine's AMD Victory Build","r":"eikkapine/victory-amd","st":"testing","s":65.9,"g":"playable","fo":15.6,"so":65.9,"fn":7.3,"sn":51.2,"v":13.2,"m":27,"t":235,"p":198,"e":53,"w":0.87,"c":1.41},{"k":"victory-nvidia-hwrt","n":"VIctory-NVIDIA-HWRT","r":"Leslie-d-a/VIctory-NVIDIA-HWRT","st":"testing","s":30,"g":"playable","fo":null,"so":30,"fn":null,"sn":30,"v":null,"m":null,"t":18,"p":8,"e":6,"w":1,"c":1.52},{"k":"awesome","n":"awesome","r":"sindresorhus/awesome","st":"held","s":null,"g":null,"fo":null,"so":null,"fn":null,"sn":null,"v":null,"m":null,"t":0,"p":0,"e":null,"w":null,"c":null},{"k":"razda4a-xen","n":"RAZDA4A-XEN","r":"crossducking/RAZDA4A-XEN","st":"testing","s":30,"g":"playable","fo":null,"so":30,"fn":null,"sn":30,"v":null,"m":null,"t":20,"p":4,"e":2,"w":0.99,"c":null},{"k":"victory-xmem","n":"VIctory-xmem","r":"lobomfz/VIctory-xmem","st":"testing","s":79.5,"g":"playable","fo":null,"so":30,"fn":18.4,"sn":79.5,"v":13.6,"m":13,"t":24,"p":15,"e":7,"w":0.94,"c":0.15},{"k":"nvictory","n":"NVIctory","r":"n-romanovich/NVIctory","st":"testing","s":41.1,"g":"playable","fo":null,"so":24,"fn":2.2,"sn":41.1,"v":13.6,"m":26,"t":39,"p":26,"e":12,"w":0.59,"c":0.87},{"k":"whiplash-amd","n":"Whiplash-AMD","r":null,"st":"testing","s":41.8,"g":"playable","fo":null,"so":30,"fn":6.1,"sn":41.8,"v":null,"m":null,"t":75,"p":43,"e":7,"w":0.64,"c":1.17},{"k":"whiplash-nvidia","n":"Whiplash-NVIDIA","r":null,"st":"testing","s":58.4,"g":"playable","fo":13.1,"so":53.6,"fn":12.2,"sn":58.4,"v":13.3,"m":28,"t":122,"p":74,"e":16,"w":0.81,"c":1.92},{"k":"victory","n":"victory","r":"FormidableLabs/victory","st":"held","s":null,"g":null,"fo":null,"so":null,"fn":null,"sn":null,"v":null,"m":null,"t":0,"p":0,"e":null,"w":null,"c":null},{"k":"vesper","n":"vesper","r":"monte-alt/vesper","st":"testing","s":30,"g":"playable","fo":null,"so":30,"fn":null,"sn":30,"v":null,"m":null,"t":34,"p":16,"e":4,"w":0.55,"c":1.85},{"k":"revictory","n":"ReVIctory","r":"ReTerryDavis/ReVIctory","st":"testing","s":30,"g":"playable","fo":null,"so":30,"fn":null,"sn":30,"v":null,"m":null,"t":40,"p":13,"e":5,"w":0.81,"c":2.58},{"k":"mandy","n":"mandy","r":"ProjectLeonida/mandy","st":"testing","s":30,"g":"playable","fo":null,"so":30,"fn":null,"sn":9,"v":null,"m":null,"t":12,"p":11,"e":7,"w":0.98,"c":1.93},{"k":"kuma","n":"kuma","r":"klong4/kuma","st":"testing","s":9,"g":"loads","fo":null,"so":0,"fn":null,"sn":9,"v":null,"m":null,"t":3,"p":3,"e":2,"w":1,"c":null},{"k":"victory-8gb","n":"VIctory-8GB","r":"warpGTAIV/VIctory-8GB","st":"testing","s":0,"g":"groundwork","fo":null,"so":0,"fn":null,"sn":null,"v":null,"m":null,"t":1,"p":1,"e":0,"w":0,"c":null}];
 const LAB_SNAP_TIME = '2026-12-01 10:41 UTC';
+// ---- BuildWatch 对照（由 refresh-buildwatch.ps1 自动写入）----
+const BW_UPDATED = '2026-12-01 06:05 UTC';
+const BW_SNAPSHOT = {"VIctory-AMD":84,"Vesper":80,"ReVIctory":75,"mandy":72,"VIctory-NVIDIA":70,"foxhound":70,"Miranda":65,"KLBF Lab":64,"hyphen":60,"Whiplash":55,"VIctory-RTX3050-4gb":54,"VIvidia":50,"DexNom":47,"Kelvaroq":42};
+const BW_ALIAS = {"Eikkapine's AMD Victory Build":"VIctory-AMD","vesper":"Vesper","Whiplash-NVIDIA":"Whiplash","Whiplash-AMD":"Whiplash"};
+function bwOf(r){ const n = BW_ALIAS[r.n] || r.n; const v = BW_SNAPSHOT[n]; return (v === undefined) ? null : v; }
+function bwCell(r, labScore){
+  const bw = bwOf(r);
+  if (bw === null) return '<span class="dim">—</span>';
+  if (labScore === null || labScore === undefined) return bw + '%';
+  const d = bw - labScore;
+  const cls = d >= 12 ? 'up' : (d <= -12 ? 'down' : 'near');
+  const sign = d > 0 ? '+' : '';
+  return `<b>${bw}%</b> <span class="diff ${cls}">(${sign}${d.toFixed(0)})</span>`;
+}
 const LABT = {
   zh:{tabRepos:'仓库列表', tabLab:'Lab 实测', modeOff:'光追关闭（默认）', modeOn:'光追开启',
       stageAll:'全部阶段', stagePlayable:'可玩', stageNot:'未进世界',
       meta:(t,r,u)=>`<b>${t}</b> 名测试者 · <b>${r}</b> 份报告 · 数据 <b>${u}</b> ｜ 统一口径：1440p→4K、<b>禁帧生成</b>`,
-      th:{n:'构建', s:'Lab 分', f:'fps', v:'显存', m:'内存', tp:'报告 / 证据', w:'可用率', c:'崩溃/时', g:'到达阶段'},
+      th:{n:'构建', s:'Lab 分', b:'BW %（差）', f:'fps', v:'显存', m:'内存', tp:'报告 / 证据', w:'可用率', c:'崩溃/时', g:'到达阶段'},
       refresh:'刷新数据', live:'（已联网刷新）', snap:'（离线快照）',
       note:'分数 = 证据加权后的 Lab 综合分；<b>fps 为同口径实测</b>，与各项目自述的“开帧生成/540p”数字不可直接比较。数据来自 <a href="https://portwatch-vi.xyz/lab/" target="_blank" rel="noopener">PortWatch Lab</a> 公开接口。',
       empty:'没有符合条件的数据', err:'联网失败，显示离线快照'},
   en:{tabRepos:'Repos', tabLab:'Lab results', modeOff:'Ray tracing off (default)', modeOn:'Ray tracing on',
       stageAll:'All stages', stagePlayable:'Playable', stageNot:'Not in world',
       meta:(t,r,u)=>`<b>${t}</b> testers · <b>${r}</b> reports · data <b>${u}</b> ｜ same protocol: 1440p→4K, <b>no frame generation</b>`,
-      th:{n:'Build', s:'Lab score', f:'fps', v:'VRAM', m:'RAM', tp:'Reports / evidence', w:'Works', c:'Crashes/h', g:'Reached'},
+      th:{n:'Build', s:'Lab score', b:'BW % (diff)', f:'fps', v:'VRAM', m:'RAM', tp:'Reports / evidence', w:'Works', c:'Crashes/h', g:'Reached'},
       refresh:'Refresh', live:'(live)', snap:'(offline snapshot)',
       note:'Score = evidence-weighted Lab total; <b>fps is measured under the same protocol</b> and is not comparable to the self-reported "frame-gen / 540p" numbers. Data from the public <a href="https://portwatch-vi.xyz/lab/" target="_blank" rel="noopener">PortWatch Lab</a> endpoint.',
       empty:'Nothing matches', err:'Fetch failed — showing offline snapshot'},
   ja:{tabRepos:'リポジトリ', tabLab:'Lab 実測', modeOff:'レイトレ OFF（既定）', modeOn:'レイトレ ON',
       stageAll:'全ステージ', stagePlayable:'プレイ可能', stageNot:'ワールド未到達',
       meta:(t,r,u)=>`<b>${t}</b> 名のテスター · <b>${r}</b> 件の報告 · データ <b>${u}</b> ｜ 同一条件：1440p→4K、<b>フレーム生成なし</b>`,
-      th:{n:'ビルド', s:'Lab スコア', f:'fps', v:'VRAM', m:'RAM', tp:'報告 / 証拠', w:'動作率', c:'クラッシュ/時', g:'到達'},
+      th:{n:'ビルド', s:'Lab スコア', b:'BW %（差）', f:'fps', v:'VRAM', m:'RAM', tp:'報告 / 証拠', w:'動作率', c:'クラッシュ/時', g:'到達'},
       refresh:'更新', live:'（オンライン）', snap:'（オフラインスナップショット）',
       note:'スコアは証拠で重み付けした Lab 総合値。<b>fps は同一条件の実測</b>で、各プロジェクトの「フレーム生成あり／540p」の自称値とは比較できません。データは <a href="https://portwatch-vi.xyz/lab/" target="_blank" rel="noopener">PortWatch Lab</a> の公開エンドポイントから。',
       empty:'該当なし', err:'取得失敗：オフラインスナップショットを表示'},
   ko:{tabRepos:'저장소', tabLab:'Lab 실측', modeOff:'레이트레이싱 끔(기본)', modeOn:'레이트레이싱 켬',
       stageAll:'전체 단계', stagePlayable:'플레이 가능', stageNot:'월드 미도달',
       meta:(t,r,u)=>`<b>${t}</b>명 테스터 · <b>${r}</b>건 보고 · 데이터 <b>${u}</b> ｜ 동일 기준: 1440p→4K, <b>프레임 생성 금지</b>`,
-      th:{n:'빌드', s:'Lab 점수', f:'fps', v:'VRAM', m:'RAM', tp:'보고 / 증거', w:'작동률', c:'크래시/시간', g:'도달'},
+      th:{n:'빌드', s:'Lab 점수', b:'BW %(차)', f:'fps', v:'VRAM', m:'RAM', tp:'보고 / 증거', w:'작동률', c:'크래시/시간', g:'도달'},
       refresh:'새로고침', live:'(온라인)', snap:'(오프라인 스냅샷)',
       note:'점수는 증거 가중 Lab 종합값이며 <b>fps는 동일 기준 실측</b>입니다. 각 프로젝트의 "프레임 생성/540p" 자체 주장과 직접 비교할 수 없습니다. 데이터: <a href="https://portwatch-vi.xyz/lab/" target="_blank" rel="noopener">PortWatch Lab</a> 공개 엔드포인트.',
       empty:'해당 없음', err:'가져오기 실패 — 오프라인 스냅샷 표시'}
@@ -827,7 +845,7 @@ function renderLab(){
   const t = LB(); if (!labRows) labRows = {rows:LAB_SNAPSHOT, totals:{testers:1183,reports:1603}, updated:LAB_SNAP_TIME};
   const mode = labMode, stage = labStage;
   const head = document.getElementById('labHead');
-  head.innerHTML = ['n','s','f','v','m','tp','w','c','g'].map(k =>
+  head.innerHTML = ['n','s','b','f','v','m','tp','w','c','g'].map(k =>
     `<th data-k="${k}">${t.th[k]}<span class="ar">${labSort.k === k ? (labSort.dir < 0 ? '▼' : '▲') : ''}</span></th>`
   ).join('');
 
@@ -838,6 +856,7 @@ function renderLab(){
     switch(labSort.k){
       case 'n': return r.n.toLowerCase();
       case 's': return mode === 'on' ? (r.sn ?? -1) : (r.so ?? -1);
+      case 'b': return bwOf(r) ?? -1;
       case 'f': return (mode === 'on' ? r.fn : r.fo) ?? -1;
       case 'v': return r.v ?? -1;
       case 'm': return r.m ?? -1;
@@ -851,13 +870,14 @@ function renderLab(){
   rows.sort((a,b) => { const x = keyf(a), y = keyf(b); return (x > y ? 1 : x < y ? -1 : 0) * labSort.dir; });
 
   const body = document.getElementById('labBody');
-  if (!rows.length){ body.innerHTML = `<tr><td colspan="9" class="dim">${t.empty}</td></tr>`; }
+  if (!rows.length){ body.innerHTML = `<tr><td colspan="10" class="dim">${t.empty}</td></tr>`; }
   else body.innerHTML = rows.map(r => {
     const score = mode === 'on' ? r.sn : r.so;
     const fps = mode === 'on' ? r.fn : r.fo;
     return `<tr>
       <td><span class="nm">${r.n}</span><span class="repo">${r.r || '—'}</span></td>
       <td class="score">${fmt(score, 1)}</td>
+      <td>${bwCell(r, score)}</td>
       <td>${fmt(fps, 1)}</td>
       <td>${r.v ? fmt(r.v, 1) + ' GB' : '—'}</td>
       <td>${r.m ? fmt(r.m, 0) + ' GB' : '—'}</td>
@@ -932,6 +952,9 @@ loadLab();
 </script>
 </body>
 </html>
+
+
+
 
 
 
