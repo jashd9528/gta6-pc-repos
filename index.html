@@ -116,6 +116,8 @@
   .st.partial{background:rgba(245,158,11,.13);border-color:rgba(245,158,11,.4);color:#ffd9a3}
   .st.no{background:rgba(107,114,128,.15);border-color:#3a4552;color:#9aa7b6}
   .hashrow{margin:2px 0 0;padding:7px 10px;border:1px dashed #2b3b2f;border-radius:8px;background:#0f1712;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .hashrow.stale{opacity:.6;border-color:#4a3a2a;background:#1a1510}
+  .hashrow.stale code{color:#ffd9a3}
   .hashrow code{font-size:11.5px;color:#a7f3c0;word-break:break-all;user-select:all;flex:1;min-width:180px}
   .addrbox{margin-top:2px;padding:8px 10px;border:1px dashed #3a4552;border-radius:8px;background:#101720;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
   .addrlbl{color:var(--dim);font-size:11.5px;white-space:nowrap}
@@ -232,7 +234,7 @@ const T = {
     <b>判真三条</b>：①体积（runtime 是 MB 级）②结构（无 <code>.rpf</code>/<code>data/</code>）③哈希（与 Releases 页一致）。<br>
     <b>注意</b>：全部项目<b>不含游戏文件</b>，需自备。Whiplash 无 Release，底座是 DexNom/VIctory。<br>
     来源：%SRC%`,
-    pushed:'推送', removed:'直链已移除（合规版）', addrLabel:'地址（纯文本，可选中复制）', copyAddr:'复制地址', hashLabel:'SHA-256 校验', copyHash:'复制哈希'
+    pushed:'推送', removed:'直链已移除（合规版）', addrLabel:'地址（纯文本，可选中复制）', copyAddr:'复制地址', hashLabel:'SHA-256 校验', copyHash:'复制哈希', staleNote:'版本已更新，此哈希待复核'
   },
   en:{
     title:'GTA VI on PC · <span>Curated Repos</span>',
@@ -248,7 +250,7 @@ const T = {
     <b>Three checks</b>: ① size (a runtime is MB-scale) ② layout (no <code>.rpf</code>/<code>data/</code>) ③ hash (matches the Releases page).<br>
     <b>Note</b>: nothing here ships game files. Whiplash has no release; its base is DexNom/VIctory.<br>
     Sources: %SRC%`,
-    pushed:'pushed', removed:'direct link removed', addrLabel:'Address (plain text, selectable)', copyAddr:'Copy address', hashLabel:'SHA-256 verified', copyHash:'Copy hash'
+    pushed:'pushed', removed:'direct link removed', addrLabel:'Address (plain text, selectable)', copyAddr:'Copy address', hashLabel:'SHA-256 verified', copyHash:'Copy hash', staleNote:'version changed, hash pending re-check'
   },
   ja:{
     title:'GTA VI PC 移植 · <span>厳選リポジトリ</span>',
@@ -264,7 +266,7 @@ const T = {
     <b>真偽の3点</b>：①サイズ（ランタイムは MB 単位）②構成（<code>.rpf</code>/<code>data/</code> が無い）③ハッシュ（Releases の値と一致）。<br>
     <b>注意</b>：いずれも<b>ゲームファイルを含みません</b>。Whiplash は Release 無し、土台は DexNom/VIctory。<br>
     出典：%SRC%`,
-    pushed:'プッシュ', removed:'直リンク削除済み', addrLabel:'アドレス（テキスト・選択可）', copyAddr:'アドレスをコピー', hashLabel:'SHA-256 検証済み', copyHash:'ハッシュをコピー'
+    pushed:'プッシュ', removed:'直リンク削除済み', addrLabel:'アドレス（テキスト・選択可）', copyAddr:'アドレスをコピー', hashLabel:'SHA-256 検証済み', copyHash:'ハッシュをコピー', staleNote:'バージョン更新済み・ハッシュ再確認待ち'
   },
   ko:{
     title:'GTA VI PC 이식 · <span>엄선 저장소</span>',
@@ -280,7 +282,7 @@ const T = {
     <b>진위 3가지</b>: ①크기(runtime은 MB 단위) ②구성(<code>.rpf</code>/<code>data/</code> 없음) ③해시(Releases 값과 일치).<br>
     <b>주의</b>: 모두 <b>게임 파일을 포함하지 않습니다</b>. Whiplash는 Release 없음, 토대는 DexNom/VIctory.<br>
     출처: %SRC%`,
-    pushed:'푸시', removed:'직접 링크 제거됨', addrLabel:'주소(텍스트·선택 가능)', copyAddr:'주소 복사', hashLabel:'SHA-256 검증됨', copyHash:'해시 복사'
+    pushed:'푸시', removed:'직접 링크 제거됨', addrLabel:'주소(텍스트·선택 가능)', copyAddr:'주소 복사', hashLabel:'SHA-256 검증됨', copyHash:'해시 복사', staleNote:'버전 변경됨, 해시 재확인 필요'
   }
 };
 const SRC = '<a href="https://portwatch-vi.xyz/" target="_blank" rel="noopener">PortWatch VI</a> · '
@@ -292,13 +294,13 @@ const SRC = '<a href="https://portwatch-vi.xyz/" target="_blank" rel="noopener">
 const SNAP = '2026-11-30 20:40';
 
 const DLMAP = {
-  'trustno1-coder/VIctory-NVIDIA': 'v2026.11.30.03 · 16.0 MB · victory.exe',
-  'DoubleGhosty/cool_fox':         'v2026.11.30.01 · 4.2 MB · zip + .sha256',
-  'readmet3xt-lab/foxhound':       'v0.8.2 · 4.3 MB · zip',
-  'eikkapine/victory-amd':         'v2026.11.30.8 · 58.4 MB · zip',
-  'zortos293/XSEmu':               'v0.2.5 · 20 MB / 59 MB · exe + launcher',
-'PastiiJay/klbf-lab':            'v26.11.19 · 7.5 MB · KLBF-Lab-win64.zip',
-  'ZigZagBoi1/ScarlettPort':       'v0.6.0 · 15.5 MB · zip + SHA256SUMS'
+  'trustno1-coder/VIctory-NVIDIA':    'v2026.11.30.03 · 16.0 MB · victory.exe',
+  'DoubleGhosty/cool_fox':            'v2026.11.30.01 · 4.2 MB · cool_fox-windows-x64.zip',
+  'readmet3xt-lab/foxhound':          'v0.8.2 · 4.3 MB · foxhound-windows-x64.zip',
+  'eikkapine/victory-amd':            'v2026.11.30.8 · 58.4 MB · VIctory-AMD-v2026.11.30.8.zip',
+  'zortos293/XSEmu':                  'v0.2.5 · 59.0 MB · XSEmuLauncher-windows.zip',
+  'PastiiJay/klbf-lab':               'v26.11.19 · 7.5 MB · KLBF-Lab-win64.zip',
+  'ZigZagBoi1/ScarlettPort':          'v0.6.0 · 15.5 MB · ScarlettPort-v0.6.0-win64.zip'
 };
 // 已下载并实测校验过的 SHA-256（版本与上面一致才显示）
 const HASHMAP = {
@@ -552,7 +554,7 @@ function render(){
         ${(x.t[lang] || x.t.en).map(t=>`<span class="tag">${t}</span>`).join('')}
 ${DLMAP[x.o + '/' + x.n] ? `<span class="tag" style="border-color:#3a4a5c;color:#cfe3ff">${DLMAP[x.o + '/' + x.n]}</span>` : ''}
       </div>
-      ${HASHMAP[x.o + '/' + x.n] ? `<div class="hashrow"><span class="addrlbl">${L().hashLabel} ${HASHMAP[x.o + '/' + x.n].v}</span><code>${HASHMAP[x.o + '/' + x.n].h}</code><button class="btn" data-copy="${HASHMAP[x.o + '/' + x.n].h}">${L().copyHash}</button></div>` : ''}
+      ${HASHMAP[x.o + '/' + x.n] ? (()=>{const _h=HASHMAP[x.o + '/' + x.n];return `<div class="hashrow ${_h.stale?'stale':''}"><span class="addrlbl">${L().hashLabel} ${_h.v}${_h.stale?' · '+L().staleNote:''}</span><code>${_h.h}</code><button class="btn" data-copy="${_h.h}">${L().copyHash}</button></div>`;})() : ''}
       <div class="foot">
         <span class="dot ${isActive(x.p) ? 'live' : 'warm'}"></span>
         <span class="pushed">${L().pushed} ${x.p}</span>
@@ -871,6 +873,16 @@ loadLab();
 </script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
 
 
 
