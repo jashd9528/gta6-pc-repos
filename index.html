@@ -87,6 +87,36 @@
          background:#0f1a12;border:1px solid rgba(74,222,128,.5);color:#c8f7d8;padding:10px 16px;border-radius:10px;
          font-size:13px;transition:.22s}
   .toast.show{opacity:1;transform:translate(-50%,0)}
+  .tabs{display:flex;gap:8px;margin:6px 0 2px;border-bottom:1px solid var(--line);padding-bottom:10px}
+  .tab{background:transparent;border:1px solid var(--line);color:var(--dim);padding:8px 16px;border-radius:9px;
+       cursor:pointer;font-family:inherit;font-size:13.5px;transition:.15s}
+  .tab:hover{color:#fff;border-color:var(--acc2)}
+  .tab.on{background:rgba(96,165,250,.16);border-color:var(--acc2);color:#cfe3ff;font-weight:600}
+  .labbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 8px}
+  .labmeta{color:var(--dim);font-size:12.5px}
+  .labmeta b{color:var(--fg)}
+  .labctl{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+  .labctl select{background:var(--panel);border:1px solid var(--line);color:var(--fg);border-radius:8px;
+       padding:6px 10px;font-family:inherit;font-size:12.5px;outline:none}
+  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+  table.labtable{border-collapse:collapse;width:100%;font-size:13px;min-width:860px}
+  .labtable th{position:sticky;top:0;background:#111821;color:#9fb2c8;font-weight:600;font-size:12px;
+       text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);cursor:pointer;white-space:nowrap;user-select:none}
+  .labtable th:hover{color:#fff}
+  .labtable th .ar{opacity:.5;font-size:10px;margin-left:3px}
+  .labtable td{padding:8px 10px;border-bottom:1px solid #1d2530;white-space:nowrap;color:#c9d6e4}
+  .labtable tr:last-child td{border-bottom:0}
+  .labtable tbody tr:hover{background:#171f29}
+  .labtable .nm{font-weight:600;color:#fff}
+  .labtable .repo{color:var(--dim);font-size:11.5px;display:block}
+  .labtable .score{font-weight:700;color:#8ef0b4}
+  .labtable .dim{color:var(--dim)}
+  .st{font-size:11px;padding:1px 7px;border-radius:999px;border:1px solid var(--line)}
+  .st.playable{background:rgba(74,222,128,.13);border-color:rgba(74,222,128,.45);color:#b9f6cf}
+  .st.partial{background:rgba(245,158,11,.13);border-color:rgba(245,158,11,.4);color:#ffd9a3}
+  .st.no{background:rgba(107,114,128,.15);border-color:#3a4552;color:#9aa7b6}
+  .labnote{margin-top:12px;color:var(--dim);font-size:12px;line-height:1.9}
+  .labnote a{color:var(--acc2)}
   @media(max-width:640px){h1{font-size:19px;padding-right:0}.lang{position:static;margin-top:10px;width:max-content}
     .grid,.sgrid{grid-template-columns:1fr}}
 </style>
@@ -128,6 +158,11 @@
 </header>
 
 <main>
+  <div class="tabs" id="tabs">
+    <button class="tab on" data-view="repos"></button>
+    <button class="tab" data-view="lab"></button>
+  </div>
+  <div id="viewRepos">
   <div class="grid" id="grid"></div>
   <div class="empty" id="empty" style="display:none"></div>
 
@@ -141,6 +176,25 @@
     <b id="deadTitle"></b><br>
     <span>Belobug/VIctory-Belobug-AMD · avatarmanz/VIctory-7900XTX · ItsNotRexed/Leonida · realdody/americas-recomp ·
       anrq0/SeriesX-Emulator · Steinkoloss/port-of-the-americas · Zettrox/ztrx</span>
+  </div>
+  </div><!-- /viewRepos -->
+
+  <div id="viewLab" hidden>
+    <div class="labbar">
+      <div class="labmeta" id="labMeta"></div>
+      <div class="labctl">
+        <select id="labMode"></select>
+        <select id="labStage"></select>
+        <button class="btn" id="labRefresh"></button>
+      </div>
+    </div>
+    <div class="tablewrap">
+      <table class="labtable">
+        <thead><tr id="labHead"></tr></thead>
+        <tbody id="labBody"></tbody>
+      </table>
+    </div>
+    <div class="labnote" id="labNote"></div>
   </div>
 </main>
 
@@ -425,7 +479,7 @@ function applyLang(){
   document.getElementById('foot').innerHTML = L().foot.replace('%SRC%', SRC);
   empty.textContent = L().empty;
   document.querySelectorAll('#langBox button').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
-  render(); renderSites();
+  render(); renderSites(); if (typeof applyLabLabels === 'function') applyLabLabels();
 }
 
 function render(){
@@ -527,9 +581,165 @@ document.addEventListener('keydown', e => {
   if(e.key === 'Escape'){ const i = document.getElementById('q'); i.value=''; q=''; render(); }
 });
 
+/* ------------------------------ Lab tab ------------------------------ */
+const LAB_SNAPSHOT = [{"k":"victory-nvidia","n":"VIctory-NVIDIA","r":"trustno1-coder/VIctory-NVIDIA","st":"testing","s":57.9,"g":"playable","fo":12.1,"so":57.9,"fn":9.7,"sn":55.6,"v":13.7,"m":35,"t":675,"p":555,"e":81,"w":0.79,"c":1.02},{"k":"dexnom","n":"DexNom","r":"DexNom/VIctory","st":"testing","s":44.8,"g":"playable","fo":3.2,"so":44.8,"fn":null,"sn":30,"v":12.9,"m":18,"t":80,"p":56,"e":15,"w":0.41,"c":0.63},{"k":"foxhound","n":"foxhound","r":"readmet3xt-lab/foxhound","st":"testing","s":61.4,"g":"playable","fo":14.8,"so":61.4,"fn":12.5,"sn":61.2,"v":26.4,"m":28,"t":393,"p":329,"e":68,"w":0.84,"c":1.05},{"k":"slaktarnvi","n":"SlaktarnVI","r":"Slaktarn700/SlaktarnVI","st":"testing","s":30,"g":"playable","fo":null,"so":30,"fn":null,"sn":3,"v":null,"m":null,"t":25,"p":18,"e":9,"w":0.82,"c":0},{"k":"eikkapine-s-amd-victory-build","n":"Eikkapine's AMD Victory Build","r":"eikkapine/victory-amd","st":"testing","s":62.5,"g":"playable","fo":14.4,"so":62.5,"fn":7.2,"sn":50.6,"v":13.2,"m":27,"t":160,"p":132,"e":35,"w":0.83,"c":1.41},{"k":"gta6-engine","n":"GTA6-Engine","r":"StanixF/GTA6-Engine","st":"testing","s":27,"g":"world","fo":null,"so":27,"fn":null,"sn":3,"v":null,"m":null,"t":35,"p":23,"e":7,"w":0.43,"c":0.12},{"k":"victory-nvidia-hwrt","n":"VIctory-NVIDIA-HWRT","r":"Leslie-d-a/VIctory-NVIDIA-HWRT","st":"testing","s":3,"g":"groundwork","fo":null,"so":0,"fn":null,"sn":3,"v":null,"m":null,"t":3,"p":2,"e":2,"w":0,"c":null},{"k":"razda4a-xen","n":"RAZDA4A-XEN","r":"crossducking/RAZDA4A-XEN","st":"testing","s":3,"g":"groundwork","fo":null,"so":0,"fn":null,"sn":3,"v":null,"m":null,"t":4,"p":2,"e":1,"w":0,"c":null},{"k":"victory-xmem","n":"VIctory-xmem","r":"lobomfz/VIctory-xmem","st":"testing","s":0,"g":"groundwork","fo":null,"so":0,"fn":null,"sn":0,"v":null,"m":null,"t":2,"p":1,"e":0,"w":0,"c":null},{"k":"nvictory","n":"NVIctory","r":"n-romanovich/NVIctory","st":"testing","s":27,"g":"world","fo":null,"so":24,"fn":null,"sn":27,"v":null,"m":null,"t":13,"p":9,"e":4,"w":0.81,"c":0.62},{"k":"whiplash-amd","n":"Whiplash-AMD","r":null,"st":"testing","s":41.8,"g":"playable","fo":null,"so":30,"fn":6.2,"sn":41.8,"v":null,"m":null,"t":63,"p":38,"e":6,"w":0.66,"c":0.97},{"k":"whiplash-nvidia","n":"Whiplash-NVIDIA","r":null,"st":"testing","s":61.7,"g":"playable","fo":13.1,"so":54.1,"fn":12.6,"sn":61.7,"v":11.1,"m":28,"t":85,"p":49,"e":11,"w":0.66,"c":1.83},{"k":"vesper","n":"vesper","r":"monte-alt/vesper","st":"testing","s":21,"g":"menu","fo":null,"so":21,"fn":null,"sn":3,"v":null,"m":null,"t":11,"p":4,"e":1,"w":1,"c":null},{"k":"revictory","n":"ReVIctory","r":"ReTerryDavis/ReVIctory","st":"testing","s":15,"g":"boots","fo":null,"so":15,"fn":null,"sn":0,"v":null,"m":null,"t":9,"p":7,"e":3,"w":0.81,"c":null}];
+const LAB_SNAP_TIME = '2026-11-30 22:51 UTC';
+const LABT = {
+  zh:{tabRepos:'仓库列表', tabLab:'Lab 实测', modeOff:'光追关闭（默认）', modeOn:'光追开启',
+      stageAll:'全部阶段', stagePlayable:'可玩', stageNot:'未进世界',
+      meta:(t,r,u)=>`<b>${t}</b> 名测试者 · <b>${r}</b> 份报告 · 数据 <b>${u}</b> ｜ 统一口径：1440p→4K、<b>禁帧生成</b>`,
+      th:{n:'构建', s:'Lab 分', f:'fps', v:'显存', m:'内存', tp:'报告 / 证据', w:'可用率', c:'崩溃/时', g:'到达阶段'},
+      refresh:'刷新数据', live:'（已联网刷新）', snap:'（离线快照）',
+      note:'分数 = 证据加权后的 Lab 综合分；<b>fps 为同口径实测</b>，与各项目自述的“开帧生成/540p”数字不可直接比较。数据来自 <a href="https://portwatch-vi.xyz/lab/" target="_blank" rel="noopener">PortWatch Lab</a> 公开接口。',
+      empty:'没有符合条件的数据', err:'联网失败，显示离线快照'},
+  en:{tabRepos:'Repos', tabLab:'Lab results', modeOff:'Ray tracing off (default)', modeOn:'Ray tracing on',
+      stageAll:'All stages', stagePlayable:'Playable', stageNot:'Not in world',
+      meta:(t,r,u)=>`<b>${t}</b> testers · <b>${r}</b> reports · data <b>${u}</b> ｜ same protocol: 1440p→4K, <b>no frame generation</b>`,
+      th:{n:'Build', s:'Lab score', f:'fps', v:'VRAM', m:'RAM', tp:'Reports / evidence', w:'Works', c:'Crashes/h', g:'Reached'},
+      refresh:'Refresh', live:'(live)', snap:'(offline snapshot)',
+      note:'Score = evidence-weighted Lab total; <b>fps is measured under the same protocol</b> and is not comparable to the self-reported "frame-gen / 540p" numbers. Data from the public <a href="https://portwatch-vi.xyz/lab/" target="_blank" rel="noopener">PortWatch Lab</a> endpoint.',
+      empty:'Nothing matches', err:'Fetch failed — showing offline snapshot'},
+  ja:{tabRepos:'リポジトリ', tabLab:'Lab 実測', modeOff:'レイトレ OFF（既定）', modeOn:'レイトレ ON',
+      stageAll:'全ステージ', stagePlayable:'プレイ可能', stageNot:'ワールド未到達',
+      meta:(t,r,u)=>`<b>${t}</b> 名のテスター · <b>${r}</b> 件の報告 · データ <b>${u}</b> ｜ 同一条件：1440p→4K、<b>フレーム生成なし</b>`,
+      th:{n:'ビルド', s:'Lab スコア', f:'fps', v:'VRAM', m:'RAM', tp:'報告 / 証拠', w:'動作率', c:'クラッシュ/時', g:'到達'},
+      refresh:'更新', live:'（オンライン）', snap:'（オフラインスナップショット）',
+      note:'スコアは証拠で重み付けした Lab 総合値。<b>fps は同一条件の実測</b>で、各プロジェクトの「フレーム生成あり／540p」の自称値とは比較できません。データは <a href="https://portwatch-vi.xyz/lab/" target="_blank" rel="noopener">PortWatch Lab</a> の公開エンドポイントから。',
+      empty:'該当なし', err:'取得失敗：オフラインスナップショットを表示'},
+  ko:{tabRepos:'저장소', tabLab:'Lab 실측', modeOff:'레이트레이싱 끔(기본)', modeOn:'레이트레이싱 켬',
+      stageAll:'전체 단계', stagePlayable:'플레이 가능', stageNot:'월드 미도달',
+      meta:(t,r,u)=>`<b>${t}</b>명 테스터 · <b>${r}</b>건 보고 · 데이터 <b>${u}</b> ｜ 동일 기준: 1440p→4K, <b>프레임 생성 금지</b>`,
+      th:{n:'빌드', s:'Lab 점수', f:'fps', v:'VRAM', m:'RAM', tp:'보고 / 증거', w:'작동률', c:'크래시/시간', g:'도달'},
+      refresh:'새로고침', live:'(온라인)', snap:'(오프라인 스냅샷)',
+      note:'점수는 증거 가중 Lab 종합값이며 <b>fps는 동일 기준 실측</b>입니다. 각 프로젝트의 "프레임 생성/540p" 자체 주장과 직접 비교할 수 없습니다. 데이터: <a href="https://portwatch-vi.xyz/lab/" target="_blank" rel="noopener">PortWatch Lab</a> 공개 엔드포인트.',
+      empty:'해당 없음', err:'가져오기 실패 — 오프라인 스냅샷 표시'}
+};
+let labRows = null, labMode = 'off', labStage = 'all', labSort = {k:'s', dir:-1}, labLive = false, view = 'repos';
+const LB = () => LABT[lang] || LABT.en;
+
+function fmtTime(v){ const d = new Date(v); return isNaN(d) ? String(v) : d.toISOString().slice(0,16).replace('T',' ') + ' UTC'; }
+function fromCommunity(o){
+  const out = [];
+  for (const k of Object.keys(o.builds || {})){
+    const b = o.builds[k], off = (b.modes||{}).off || {}, on = (b.modes||{}).on || {};
+    out.push({k, n:b.name, r:b.repo, st:b.status, s:b.lab ? b.lab.score : null, g:b.lab ? b.lab.reached : null,
+      fo:off.fps ?? null, so:off.score ?? null, fn:on.fps ?? null, sn:on.score ?? null,
+      v:(b.gta||{}).vramGb ?? null, m:(b.gta||{}).ramGb ?? null,
+      t:b.testers||0, p:b.reports||0, e:b.withEvidence||0, w:b.worksShare, c:b.crashesPerHour});
+  }
+  return {rows:out, totals:o.totals, updated:fmtTime(o.updated)};
+}
+
+function stageCls(g){
+  if (g === 'playable') return 'playable';
+  if (g === 'world' || g === 'menu') return 'partial';
+  return 'no';
+}
+function fmt(n, d){ return (n === null || n === undefined || isNaN(n)) ? '—' : (d ? Number(n).toFixed(d) : Math.round(n)); }
+
+function renderLab(){
+  const t = LB(); if (!labRows) labRows = {rows:LAB_SNAPSHOT, totals:{testers:1183,reports:1603}, updated:LAB_SNAP_TIME};
+  const mode = labMode, stage = labStage;
+  const head = document.getElementById('labHead');
+  head.innerHTML = ['n','s','f','v','m','tp','w','c','g'].map(k =>
+    `<th data-k="${k}">${t.th[k]}<span class="ar">${labSort.k === k ? (labSort.dir < 0 ? '▼' : '▲') : ''}</span></th>`
+  ).join('');
+
+  let rows = labRows.rows.slice();
+  if (stage === 'playable') rows = rows.filter(r => r.g === 'playable');
+  if (stage === 'not') rows = rows.filter(r => r.g !== 'playable');
+  const keyf = r => {
+    switch(labSort.k){
+      case 'n': return r.n.toLowerCase();
+      case 's': return mode === 'on' ? (r.sn ?? -1) : (r.so ?? -1);
+      case 'f': return (mode === 'on' ? r.fn : r.fo) ?? -1;
+      case 'v': return r.v ?? -1;
+      case 'm': return r.m ?? -1;
+      case 'tp': return r.p;
+      case 'w': return r.w ?? -1;
+      case 'c': return r.c ?? -1;
+      case 'g': return ['playable','world','menu','boots','groundwork',''].indexOf(r.g || '');
+      default: return r.s ?? -1;
+    }
+  };
+  rows.sort((a,b) => { const x = keyf(a), y = keyf(b); return (x > y ? 1 : x < y ? -1 : 0) * labSort.dir; });
+
+  const body = document.getElementById('labBody');
+  if (!rows.length){ body.innerHTML = `<tr><td colspan="9" class="dim">${t.empty}</td></tr>`; }
+  else body.innerHTML = rows.map(r => {
+    const score = mode === 'on' ? r.sn : r.so;
+    const fps = mode === 'on' ? r.fn : r.fo;
+    return `<tr>
+      <td><span class="nm">${r.n}</span><span class="repo">${r.r || '—'}</span></td>
+      <td class="score">${fmt(score, 1)}</td>
+      <td>${fmt(fps, 1)}</td>
+      <td>${r.v ? fmt(r.v, 1) + ' GB' : '—'}</td>
+      <td>${r.m ? fmt(r.m, 0) + ' GB' : '—'}</td>
+      <td>${r.p} / ${r.e}</td>
+      <td>${r.w === null || r.w === undefined ? '—' : Math.round(r.w * 100) + '%'}</td>
+      <td>${fmt(r.c, 2)}</td>
+      <td><span class="st ${stageCls(r.g)}">${r.g || '—'}</span></td>
+    </tr>`;
+  }).join('');
+
+  const tot = labRows.totals || {};
+  document.getElementById('labMeta').innerHTML = t.meta(tot.testers, tot.reports, labRows.updated) + ' '
+    + `<span style="opacity:.75">${labLive ? t.live : t.snap}</span>`;
+  document.getElementById('labNote').innerHTML = t.note;
+
+  const ms = document.getElementById('labMode');
+  ms.innerHTML = `<option value="off">${t.modeOff}</option><option value="on">${t.modeOn}</option>`;
+  ms.value = labMode;
+  const ss = document.getElementById('labStage');
+  ss.innerHTML = `<option value="all">${t.stageAll}</option><option value="playable">${t.stagePlayable}</option><option value="not">${t.stageNot}</option>`;
+  ss.value = labStage;
+  document.getElementById('labRefresh').textContent = t.refresh;
+}
+
+async function loadLab(){
+  try {
+    const res = await fetch('https://portwatch-vi.xyz/data/community.json', {cache:'no-store'});
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    labRows = fromCommunity(await res.json());
+    labLive = true;
+  } catch (e) {
+    labRows = {rows:LAB_SNAPSHOT, totals:{testers:1183,reports:1603}, updated:LAB_SNAP_TIME};
+    labLive = false;
+  }
+  renderLab();
+}
+
+function applyLabLabels(){
+  document.querySelector('.tab[data-view="repos"]').textContent = LB().tabRepos;
+  document.querySelector('.tab[data-view="lab"]').textContent = LB().tabLab;
+  if (document.getElementById('viewLab') && !document.getElementById('viewLab').hidden) renderLab();
+  else if (labRows) renderLab();
+}
+
+document.getElementById('tabs').addEventListener('click', e => {
+  const b = e.target.closest('.tab'); if (!b) return;
+  view = b.dataset.view;
+  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === b));
+  document.getElementById('viewRepos').hidden = view !== 'repos';
+  document.getElementById('viewLab').hidden = view !== 'lab';
+  if (view === 'lab'){ if (!labRows) loadLab(); else renderLab(); }
+});
+document.getElementById('labHead').addEventListener('click', e => {
+  const th = e.target.closest('th'); if (!th) return;
+  const k = th.dataset.k;
+  labSort = (labSort.k === k) ? {k, dir: -labSort.dir} : {k, dir: (k === 'n' ? 1 : -1)};
+  renderLab();
+});
+document.getElementById('labMode').addEventListener('change', e => { labMode = e.target.value; renderLab(); });
+document.getElementById('labStage').addEventListener('change', e => { labStage = e.target.value; renderLab(); });
+document.getElementById('labRefresh').addEventListener('click', () => { labRows = null; loadLab(); });
 applyLang();
+loadLab();
 </script>
 </body>
 </html>
+
+
+
 
 
