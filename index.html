@@ -230,7 +230,7 @@ const T = {
     <b>判真三条</b>：①体积（runtime 是 MB 级）②结构（无 <code>.rpf</code>/<code>data/</code>）③哈希（与 Releases 页一致）。<br>
     <b>注意</b>：全部项目<b>不含游戏文件</b>，需自备。Whiplash 无 Release，底座是 DexNom/VIctory。<br>
     来源：%SRC%`,
-    pushed:'推送', removed:'直链已移除（合规版）'
+    pushed:'推送', removed:'直链已移除（合规版）', addrLabel:'地址（纯文本，可选中复制）', copyAddr:'复制地址'
   },
   en:{
     title:'GTA VI on PC · <span>Curated Repos</span>',
@@ -246,7 +246,7 @@ const T = {
     <b>Three checks</b>: ① size (a runtime is MB-scale) ② layout (no <code>.rpf</code>/<code>data/</code>) ③ hash (matches the Releases page).<br>
     <b>Note</b>: nothing here ships game files. Whiplash has no release; its base is DexNom/VIctory.<br>
     Sources: %SRC%`,
-    pushed:'pushed', removed:'direct link removed'
+    pushed:'pushed', removed:'direct link removed', addrLabel:'Address (plain text, selectable)', copyAddr:'Copy address'
   },
   ja:{
     title:'GTA VI PC 移植 · <span>厳選リポジトリ</span>',
@@ -262,7 +262,7 @@ const T = {
     <b>真偽の3点</b>：①サイズ（ランタイムは MB 単位）②構成（<code>.rpf</code>/<code>data/</code> が無い）③ハッシュ（Releases の値と一致）。<br>
     <b>注意</b>：いずれも<b>ゲームファイルを含みません</b>。Whiplash は Release 無し、土台は DexNom/VIctory。<br>
     出典：%SRC%`,
-    pushed:'プッシュ', removed:'直リンク削除済み'
+    pushed:'プッシュ', removed:'直リンク削除済み', addrLabel:'アドレス（テキスト・選択可）', copyAddr:'アドレスをコピー'
   },
   ko:{
     title:'GTA VI PC 이식 · <span>엄선 저장소</span>',
@@ -278,7 +278,7 @@ const T = {
     <b>진위 3가지</b>: ①크기(runtime은 MB 단위) ②구성(<code>.rpf</code>/<code>data/</code> 없음) ③해시(Releases 값과 일치).<br>
     <b>주의</b>: 모두 <b>게임 파일을 포함하지 않습니다</b>. Whiplash는 Release 없음, 토대는 DexNom/VIctory.<br>
     출처: %SRC%`,
-    pushed:'푸시', removed:'직접 링크 제거됨'
+    pushed:'푸시', removed:'직접 링크 제거됨', addrLabel:'주소(텍스트·선택 가능)', copyAddr:'주소 복사'
   }
 };
 const SRC = '<a href="https://portwatch-vi.xyz/" target="_blank" rel="noopener">PortWatch VI</a> · '
@@ -856,6 +856,7 @@ loadLab();
 </script>
 </body>
 </html>
+
 
 
 
