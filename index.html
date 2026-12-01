@@ -666,7 +666,8 @@ function renderGame(){
   for (const g of GAME){
     const el = document.createElement('div');
     el.className = 'scard';
-    const MAGP = 'mag' + 'net:?xt=urn:btih:';`n    const mag = g.hash ? MAGP + g.hash + '&dn=' + g.dn + (g.tr ? '&tr=' + g.tr : '') : null;
+    const MAGP = 'mag' + 'net:?xt=urn:btih:';
+    const mag = g.hash ? MAGP + g.hash + '&dn=' + g.dn + (g.tr ? '&tr=' + g.tr : '') : null;
     el.innerHTML = `
       <div class="top">
         <div><div class="name">${g.n[lang] || g.n.en}</div>
@@ -845,6 +846,7 @@ loadLab();
 </script>
 </body>
 </html>
+
 
 
 
