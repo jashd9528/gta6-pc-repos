@@ -115,6 +115,8 @@
   .st.playable{background:rgba(74,222,128,.13);border-color:rgba(74,222,128,.45);color:#b9f6cf}
   .st.partial{background:rgba(245,158,11,.13);border-color:rgba(245,158,11,.4);color:#ffd9a3}
   .st.no{background:rgba(107,114,128,.15);border-color:#3a4552;color:#9aa7b6}
+  .hashrow{margin:2px 0 0;padding:7px 10px;border:1px dashed #2b3b2f;border-radius:8px;background:#0f1712;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .hashrow code{font-size:11.5px;color:#a7f3c0;word-break:break-all;user-select:all;flex:1;min-width:180px}
   .addrbox{margin-top:2px;padding:8px 10px;border:1px dashed #3a4552;border-radius:8px;background:#101720;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
   .addrlbl{color:var(--dim);font-size:11.5px;white-space:nowrap}
   .addrbox code{font-size:12px;color:#cfe3ff;word-break:break-all;user-select:all;flex:1;min-width:180px}
@@ -230,7 +232,7 @@ const T = {
     <b>判真三条</b>：①体积（runtime 是 MB 级）②结构（无 <code>.rpf</code>/<code>data/</code>）③哈希（与 Releases 页一致）。<br>
     <b>注意</b>：全部项目<b>不含游戏文件</b>，需自备。Whiplash 无 Release，底座是 DexNom/VIctory。<br>
     来源：%SRC%`,
-    pushed:'推送', removed:'直链已移除（合规版）', addrLabel:'地址（纯文本，可选中复制）', copyAddr:'复制地址'
+    pushed:'推送', removed:'直链已移除（合规版）', addrLabel:'地址（纯文本，可选中复制）', copyAddr:'复制地址', hashLabel:'SHA-256 校验', copyHash:'复制哈希'
   },
   en:{
     title:'GTA VI on PC · <span>Curated Repos</span>',
@@ -246,7 +248,7 @@ const T = {
     <b>Three checks</b>: ① size (a runtime is MB-scale) ② layout (no <code>.rpf</code>/<code>data/</code>) ③ hash (matches the Releases page).<br>
     <b>Note</b>: nothing here ships game files. Whiplash has no release; its base is DexNom/VIctory.<br>
     Sources: %SRC%`,
-    pushed:'pushed', removed:'direct link removed', addrLabel:'Address (plain text, selectable)', copyAddr:'Copy address'
+    pushed:'pushed', removed:'direct link removed', addrLabel:'Address (plain text, selectable)', copyAddr:'Copy address', hashLabel:'SHA-256 verified', copyHash:'Copy hash'
   },
   ja:{
     title:'GTA VI PC 移植 · <span>厳選リポジトリ</span>',
@@ -262,7 +264,7 @@ const T = {
     <b>真偽の3点</b>：①サイズ（ランタイムは MB 単位）②構成（<code>.rpf</code>/<code>data/</code> が無い）③ハッシュ（Releases の値と一致）。<br>
     <b>注意</b>：いずれも<b>ゲームファイルを含みません</b>。Whiplash は Release 無し、土台は DexNom/VIctory。<br>
     出典：%SRC%`,
-    pushed:'プッシュ', removed:'直リンク削除済み', addrLabel:'アドレス（テキスト・選択可）', copyAddr:'アドレスをコピー'
+    pushed:'プッシュ', removed:'直リンク削除済み', addrLabel:'アドレス（テキスト・選択可）', copyAddr:'アドレスをコピー', hashLabel:'SHA-256 検証済み', copyHash:'ハッシュをコピー'
   },
   ko:{
     title:'GTA VI PC 이식 · <span>엄선 저장소</span>',
@@ -278,7 +280,7 @@ const T = {
     <b>진위 3가지</b>: ①크기(runtime은 MB 단위) ②구성(<code>.rpf</code>/<code>data/</code> 없음) ③해시(Releases 값과 일치).<br>
     <b>주의</b>: 모두 <b>게임 파일을 포함하지 않습니다</b>. Whiplash는 Release 없음, 토대는 DexNom/VIctory.<br>
     출처: %SRC%`,
-    pushed:'푸시', removed:'직접 링크 제거됨', addrLabel:'주소(텍스트·선택 가능)', copyAddr:'주소 복사'
+    pushed:'푸시', removed:'직접 링크 제거됨', addrLabel:'주소(텍스트·선택 가능)', copyAddr:'주소 복사', hashLabel:'SHA-256 검증됨', copyHash:'해시 복사'
   }
 };
 const SRC = '<a href="https://portwatch-vi.xyz/" target="_blank" rel="noopener">PortWatch VI</a> · '
@@ -295,7 +297,13 @@ const DLMAP = {
   'readmet3xt-lab/foxhound':       'v0.8.2 · 4.3 MB · zip',
   'eikkapine/victory-amd':         'v2026.11.30.8 · 58.4 MB · zip',
   'zortos293/XSEmu':               'v0.2.5 · 20 MB / 59 MB · exe + launcher',
-  'PastiiJay/klbf-lab':            'v26.11.19 · 7.5 MB · KLBF-Lab-win64.zip',
+'PastiiJay/klbf-lab':            'v26.11.19 · 7.5 MB · KLBF-Lab-win64.zip',
+  'ZigZagBoi1/ScarlettPort':       'v0.6.0 · 15.5 MB · zip + SHA256SUMS'
+};
+// 已下载并实测校验过的 SHA-256（版本与上面一致才显示）
+const HASHMAP = {
+  'ZigZagBoi1/ScarlettPort': {v:'v0.6.0', h:'45303cda7f43780e20b251555c01dcedf8688047b4531627ce0f1b83f7b105d9'},
+  'readmet3xt-lab/foxhound': {v:'v0.8.2', h:'cef02b7ced6347a59dde0e3088c14bb6e6255034d0451a3121804261908b72ee'}
 };
 
 /* ------------------------------- data ------------------------------- */
@@ -321,6 +329,12 @@ const DATA = [
   {n:"foxhound", o:"readmet3xt-lab", s:571, p:"11-30 08:02", c:"core", hot:{zh:"开箱即用", en:"Turnkey", ja:"すぐ使える", ko:"바로 사용"},
    d:{zh:"NVIDIA 专用 fork，预编译 4.31 MB；默认 DLSS Balanced + 30 fps；仅 Win11、32 GB 内存。", en:"NVIDIA-only fork with a 4.31 MB prebuilt; defaults to DLSS Balanced + 30 fps; Windows 11, 32 GB RAM.", ja:"NVIDIA 専用フォーク。ビルド済み 4.31 MB、既定は DLSS Balanced + 30 fps。Windows 11・32 GB 必須。", ko:"NVIDIA 전용 포크. 사전 빌드 4.31 MB, 기본 DLSS Balanced + 30 fps. Windows 11, 32 GB 필요."},
    t:{zh:["预编译","DLSS","帧生成"], en:["prebuilt","DLSS","frame gen"], ja:["ビルド済み","DLSS","フレーム生成"], ko:["사전 빌드","DLSS","프레임 생성"]}},
+  {n:"ScarlettPort", o:"ZigZagBoi1", s:1905, p:"11-30 19:23", c:"core", hot:{zh:"自带运行时", en:"Ships a runtime", ja:"ランタイム同梱", ko:"런타임 동봉"},
+   d:{zh:"包内自带启动器 + 运行时，装好即跑（免编译）；RTX 3060 上站立 16–17 fps、行走 11–13（CPU 瓶颈）。v0.6.0 换到 VIctory-NVIDIA 底座，从 3 fps 提到 16+。",
+      en:"Ships its own launcher and runtime — install and run, no compiling. On an RTX 3060: 16–17 fps standing, 11–13 walking (CPU-bound). v0.6.0 rebased on VIctory-NVIDIA: 3 → 16+ fps.",
+      ja:"ランチャーとランタイムを同梱し、ビルド不要でそのまま実行。RTX 3060 で立ち 16〜17 fps／歩行 11〜13 fps（CPU 律速）。v0.6.0 で VIctory-NVIDIA ベースに移行し 3 → 16+ fps。",
+      ko:"런처와 런타임을 동봉해 빌드 없이 바로 실행. RTX 3060에서 서서 16–17 fps, 걸으면 11–13(CPU 병목). v0.6.0에서 VIctory-NVIDIA 기반으로 옮겨 3 → 16+ fps."},
+   t:{zh:["预编译","有 SHA256","CPU 瓶颈"], en:["prebuilt","SHA-256","CPU-bound"], ja:["ビルド済み","SHA-256","CPU 律速"], ko:["사전 빌드","SHA-256","CPU 병목"]}},
   {n:"ReVIctory", o:"ReTerryDavis", s:172, p:"11-30 05:52", c:"fork",
    d:{zh:"AMD RDNA4 专项 fork，自述 25–30 fps（封顶 30）；无 Release、无视频、无截图。", en:"AMD RDNA4 fork claiming 25–30 fps (capped at 30); no release, no video, no screenshots.", ja:"AMD RDNA4 向けフォーク。自称 25〜30 fps（30 上限）だが Release・動画・画像は無し。", ko:"AMD RDNA4 특화 포크. 자체 주장 25–30 fps(30 상한)이나 Release·영상·스크린샷 없음."},
    t:{zh:["AMD","RDNA4","零证据"], en:["AMD","RDNA4","no evidence"], ja:["AMD","RDNA4","証拠なし"], ko:["AMD","RDNA4","증거 없음"]}},
@@ -536,8 +550,9 @@ function render(){
       <div class="tags">
         <span class="tag">${L().cats[x.c]}</span>
         ${(x.t[lang] || x.t.en).map(t=>`<span class="tag">${t}</span>`).join('')}
-        ${DLMAP[x.o + '/' + x.n] ? `<span class="tag" style="border-color:#3a4a5c;color:#cfe3ff">${DLMAP[x.o + '/' + x.n]}</span>` : ''}
+${DLMAP[x.o + '/' + x.n] ? `<span class="tag" style="border-color:#3a4a5c;color:#cfe3ff">${DLMAP[x.o + '/' + x.n]}</span>` : ''}
       </div>
+      ${HASHMAP[x.o + '/' + x.n] ? `<div class="hashrow"><span class="addrlbl">${L().hashLabel} ${HASHMAP[x.o + '/' + x.n].v}</span><code>${HASHMAP[x.o + '/' + x.n].h}</code><button class="btn" data-copy="${HASHMAP[x.o + '/' + x.n].h}">${L().copyHash}</button></div>` : ''}
       <div class="foot">
         <span class="dot ${isActive(x.p) ? 'live' : 'warm'}"></span>
         <span class="pushed">${L().pushed} ${x.p}</span>
@@ -856,6 +871,9 @@ loadLab();
 </script>
 </body>
 </html>
+
+
+
 
 
 
