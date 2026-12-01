@@ -309,7 +309,8 @@ const DLMAP = {
   'eikkapine/victory-amd':            'v2026.11.30.8 · 58.4 MB · VIctory-AMD-v2026.11.30.8.zip',
   'zortos293/XSEmu':                  'v0.2.5 · 59.0 MB · XSEmuLauncher-windows.zip',
   'PastiiJay/klbf-lab':               'v26.11.19 · 7.5 MB · KLBF-Lab.zip',
-  'ZigZagBoi1/ScarlettPort':          'v0.6.0 · 15.5 MB · ScarlettPort-v0.6.0-win64.zip'
+  'ZigZagBoi1/ScarlettPort':          'v0.6.0 · 15.5 MB · ScarlettPort-v0.6.0-win64.zip',
+  'spk-c/ViceHex':                    'v1.39.0 · 17.7 MB zip / 15.8 MB setup · 带 .sha256 + SBOM'
 };
 // 已下载并实测校验过的 SHA-256（版本与上面一致才显示）
 const HASHMAP = {
@@ -346,6 +347,24 @@ const DATA = [
       ja:"ランチャーとランタイムを同梱し、ビルド不要でそのまま実行。RTX 3060 で立ち 16〜17 fps／歩行 11〜13 fps（CPU 律速）。v0.6.0 で VIctory-NVIDIA ベースに移行し 3 → 16+ fps。",
       ko:"런처와 런타임을 동봉해 빌드 없이 바로 실행. RTX 3060에서 서서 16–17 fps, 걸으면 11–13(CPU 병목). v0.6.0에서 VIctory-NVIDIA 기반으로 옮겨 3 → 16+ fps."},
    t:{zh:["预编译","有 SHA256","CPU 瓶颈"], en:["prebuilt","SHA-256","CPU-bound"], ja:["ビルド済み","SHA-256","CPU 律速"], ko:["사전 빌드","SHA-256","CPU 병목"]}},
+  {n:"ViceHex", o:"spk-c", s:5, p:"11-29 22:53", c:"tool", hot:{zh:"存档工具", en:"Save tool", ja:"セーブツール", ko:"세이브 도구"},
+   d:{zh:"开源存档编辑器：改 PS5 / Xbox / VIctory / Whiplash 的存档，还能把 PS5 存档转成 Xbox 兼容格式（预览）。Win / Linux / macOS 三平台，发布包带 .sha256 与 CycloneDX SBOM。",
+      en:"Open-source save editor for PS5 / Xbox / VIctory / Whiplash saves, with PS5→Xbox format conversion (preview). Windows, Linux and macOS builds, each shipped with .sha256 and a CycloneDX SBOM.",
+      ja:"PS5 / Xbox / VIctory / Whiplash のセーブを編集できるオープンソースツール。PS5 セーブを Xbox 互換形式へ変換（プレビュー）。Win / Linux / macOS、各ビルドに .sha256 と CycloneDX SBOM 付き。",
+      ko:"PS5 / Xbox / VIctory / Whiplash 세이브 편집기. PS5 세이브를 Xbox 호환 형식으로 변환(프리뷰). Win/Linux/macOS, 각 빌드에 .sha256과 CycloneDX SBOM 포함."},
+   t:{zh:["存档编辑","PS5→Xbox","有 SBOM"], en:["save editing","PS5→Xbox","SBOM included"], ja:["セーブ編集","PS5→Xbox","SBOM 付き"], ko:["세이브 편집","PS5→Xbox","SBOM 포함"]}},
+  {n:"ProjectGTAC", o:"fx-shyla", s:279, p:"12-01 04:35", c:"core", hot:{zh:"⚠ 仅 README", en:"⚠ README only", ja:"⚠ README のみ", ko:"⚠ README만"},
+   d:{zh:"12-01 新建，4 小时涨到 279★，但仓库只有 5 KB、一个 README、0 Release、0 行代码。README 写的是原生 60 fps + DXR BLAS/TLAS 解码器 + D3D12MA 路线，与 11-30 的报道一致；声称“稳定后开源”。",
+      en:"Created on Dec 1 and up to 279★ in four hours — but the repo is 5 KB: one README, no release, no code. The README describes native 60 fps, a DXR BLAS/TLAS decoder and D3D12MA, matching the Nov 30 press; an open-source release is 'planned'.",
+      ja:"12-01 作成、4 時間で 279★。ただしリポジトリは 5 KB、README のみ、Release 0、コード 0 行。README は native 60 fps・DXR BLAS/TLAS デコーダ・D3D12MA の路線（11-30 の報道と一致）、「安定後にオープンソース化」と記載。",
+      ko:"12-01 생성, 4시간 만에 279★. 그러나 저장소는 5 KB, README 하나, Release 0, 코드 0줄. README는 네이티브 60 fps·DXR BLAS/TLAS 디코더·D3D12MA 노선(11-30 보도와 일치)을 설명하며 안정화 후 오픈소스화한다고 명시."},
+   t:{zh:["无代码","零 Release","造势仓"], en:["no code","no release","hype repo"], ja:["コードなし","Release 0","話題先行"], ko:["코드 없음","Release 0","화제성 위주"]}},
+  {n:"GTA6-PC-Port", o:"Coordinategriveil", s:48, p:"11-30 12:22", c:"recomp", hot:{zh:"⚠ 仅 README", en:"⚠ README only", ja:"⚠ README のみ", ko:"⚠ README만"},
+   d:{zh:"同为 4 KB 的空仓（只有一个 README），但 fork 数（51）反而多于星数（48）—— 这种比例通常意味着刷量。暂时没有代码、没有 Release。",
+      en:"Another 4 KB placeholder with only a README — and more forks (51) than stars (48), a ratio that usually means farming. No code, no releases.",
+      ja:"こちらも 4 KB の空リポジトリ（README のみ）。フォーク数（51）がスター数（48）を上回る不自然な比率で、水増しの可能性。コード・Release なし。",
+      ko:"역시 4 KB 빈 저장소(README만). 포크 수(51)가 스타 수(48)보다 많은 비정상 비율로 어뷰징 의심. 코드·Release 없음."},
+   t:{zh:["无代码","fork>star"], en:["no code","forks>stars"], ja:["コードなし","fork>star"], ko:["코드 없음","fork>star"]}},
   {n:"ReVIctory", o:"ReTerryDavis", s:172, p:"11-30 05:52", c:"fork",
    d:{zh:"AMD RDNA4 专项 fork，自述 25–30 fps（封顶 30）；无 Release、无视频、无截图。", en:"AMD RDNA4 fork claiming 25–30 fps (capped at 30); no release, no video, no screenshots.", ja:"AMD RDNA4 向けフォーク。自称 25〜30 fps（30 上限）だが Release・動画・画像は無し。", ko:"AMD RDNA4 특화 포크. 자체 주장 25–30 fps(30 상한)이나 Release·영상·스크린샷 없음."},
    t:{zh:["AMD","RDNA4","零证据"], en:["AMD","RDNA4","no evidence"], ja:["AMD","RDNA4","証拠なし"], ko:["AMD","RDNA4","증거 없음"]}},
@@ -900,6 +919,8 @@ loadLab();
 </script>
 </body>
 </html>
+
+
 
 
 
