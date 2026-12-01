@@ -169,6 +169,7 @@
     <button class="tab on" data-view="repos"></button>
     <button class="tab" data-view="lab"></button>
     <button class="tab" data-view="game"></button>
+    <button class="tab" data-view="trend"></button>
   </div>
   <div id="viewRepos">
   <div class="grid" id="grid"></div>
@@ -210,7 +211,15 @@
       <div class="labmeta" id="gameMeta"></div>
     </div>
     <div class="sgrid" id="gameGrid"></div>
-    <div class="labnote" id="gameNote"></div>
+<div class="labnote" id="gameNote"></div>
+  </div>
+
+  <div id="viewTrend" hidden>
+    <div class="labbar"><div class="labmeta" id="trendMeta"></div></div>
+    <div class="tablewrap" style="padding:14px;background:var(--panel)">
+      <img id="trendImg" src="lab-trend.png" alt="PortWatch Lab score trend" style="width:100%;height:auto;display:block;border-radius:10px">
+    </div>
+    <div class="labnote" id="trendNote"></div>
   </div>
 </main>
 
@@ -234,7 +243,7 @@ const T = {
     <b>判真三条</b>：①体积（runtime 是 MB 级）②结构（无 <code>.rpf</code>/<code>data/</code>）③哈希（与 Releases 页一致）。<br>
     <b>注意</b>：全部项目<b>不含游戏文件</b>，需自备。Whiplash 无 Release，底座是 DexNom/VIctory。<br>
     来源：%SRC%`,
-    pushed:'推送', removed:'直链已移除（合规版）', addrLabel:'地址（纯文本，可选中复制）', copyAddr:'复制地址', hashLabel:'SHA-256 校验', copyHash:'复制哈希', staleNote:'版本已更新，此哈希待复核'
+    pushed:'推送', removed:'直链已移除（合规版）', addrLabel:'地址（纯文本，可选中复制）', copyAddr:'复制地址', hashLabel:'SHA-256 校验', copyHash:'复制哈希', staleNote:'版本已更新，此哈希待复核', tabTrend:'Lab 趋势', trendMeta:(n,d)=>'<b>'+n+'</b> 个构建 ｜ 最新 <b>'+d+'</b> ｜ 数据来自 lab-history/*.json', trendNote:'每天自动抓一次 Lab 数据后重画。曲线越陡 = 该构建进步越快；起点 2026-11-30 为手工补录（仅有分数）。'
   },
   en:{
     title:'GTA VI on PC · <span>Curated Repos</span>',
@@ -250,7 +259,7 @@ const T = {
     <b>Three checks</b>: ① size (a runtime is MB-scale) ② layout (no <code>.rpf</code>/<code>data/</code>) ③ hash (matches the Releases page).<br>
     <b>Note</b>: nothing here ships game files. Whiplash has no release; its base is DexNom/VIctory.<br>
     Sources: %SRC%`,
-    pushed:'pushed', removed:'direct link removed', addrLabel:'Address (plain text, selectable)', copyAddr:'Copy address', hashLabel:'SHA-256 verified', copyHash:'Copy hash', staleNote:'version changed, hash pending re-check'
+    pushed:'pushed', removed:'direct link removed', addrLabel:'Address (plain text, selectable)', copyAddr:'Copy address', hashLabel:'SHA-256 verified', copyHash:'Copy hash', staleNote:'version changed, hash pending re-check', tabTrend:'Lab trend', trendMeta:(n,d)=>'<b>'+n+'</b> builds ｜ latest <b>'+d+'</b> ｜ built from lab-history/*.json', trendNote:'Redrawn after each daily Lab capture. Steeper = faster progress; the 2026-11-30 point is a hand-recorded score-only backfill.'
   },
   ja:{
     title:'GTA VI PC 移植 · <span>厳選リポジトリ</span>',
@@ -266,7 +275,7 @@ const T = {
     <b>真偽の3点</b>：①サイズ（ランタイムは MB 単位）②構成（<code>.rpf</code>/<code>data/</code> が無い）③ハッシュ（Releases の値と一致）。<br>
     <b>注意</b>：いずれも<b>ゲームファイルを含みません</b>。Whiplash は Release 無し、土台は DexNom/VIctory。<br>
     出典：%SRC%`,
-    pushed:'プッシュ', removed:'直リンク削除済み', addrLabel:'アドレス（テキスト・選択可）', copyAddr:'アドレスをコピー', hashLabel:'SHA-256 検証済み', copyHash:'ハッシュをコピー', staleNote:'バージョン更新済み・ハッシュ再確認待ち'
+    pushed:'プッシュ', removed:'直リンク削除済み', addrLabel:'アドレス（テキスト・選択可）', copyAddr:'アドレスをコピー', hashLabel:'SHA-256 検証済み', copyHash:'ハッシュをコピー', staleNote:'バージョン更新済み・ハッシュ再確認待ち', tabTrend:'Lab 推移', trendMeta:(n,d)=>'<b>'+n+'</b> ビルド ｜ 最新 <b>'+d+'</b>', trendNote:'毎日の Lab 取得後に再描画。傾きが急なほど伸びが速い。2026-11-30 はスコアのみの手動補録。'
   },
   ko:{
     title:'GTA VI PC 이식 · <span>엄선 저장소</span>',
@@ -282,7 +291,7 @@ const T = {
     <b>진위 3가지</b>: ①크기(runtime은 MB 단위) ②구성(<code>.rpf</code>/<code>data/</code> 없음) ③해시(Releases 값과 일치).<br>
     <b>주의</b>: 모두 <b>게임 파일을 포함하지 않습니다</b>. Whiplash는 Release 없음, 토대는 DexNom/VIctory.<br>
     출처: %SRC%`,
-    pushed:'푸시', removed:'직접 링크 제거됨', addrLabel:'주소(텍스트·선택 가능)', copyAddr:'주소 복사', hashLabel:'SHA-256 검증됨', copyHash:'해시 복사', staleNote:'버전 변경됨, 해시 재확인 필요'
+    pushed:'푸시', removed:'직접 링크 제거됨', addrLabel:'주소(텍스트·선택 가능)', copyAddr:'주소 복사', hashLabel:'SHA-256 검증됨', copyHash:'해시 복사', staleNote:'버전 변경됨, 해시 재확인 필요', tabTrend:'Lab 추세', trendMeta:(n,d)=>'<b>'+n+'</b>개 빌드 ｜ 최신 <b>'+d+'</b>', trendNote:'매일 Lab 수집 후 다시 그립니다. 기울기가 클수록 개선이 빠름. 2026-11-30은 점수만 수동 보충.'
   }
 };
 const SRC = '<a href="https://portwatch-vi.xyz/" target="_blank" rel="noopener">PortWatch VI</a> · '
@@ -845,6 +854,10 @@ function applyLabLabels(){
   document.querySelector('.tab[data-view="repos"]').textContent = LB().tabRepos;
   document.querySelector('.tab[data-view="lab"]').textContent = LB().tabLab;
   const gtab = document.querySelector('.tab[data-view="game"]'); if (gtab) gtab.textContent = (typeof GG === 'function' ? GG().tab : 'Game files');
+  const ttab = document.querySelector('.tab[data-view="trend"]'); if (ttab) ttab.textContent = (T[lang] || T.en).tabTrend || 'Lab trend';
+  const tmeta = document.getElementById('trendMeta');
+  if (tmeta) tmeta.innerHTML = ((T[lang] || T.en).trendMeta || function(){return '';})(LAB_SNAPSHOT.length, LAB_SNAP_TIME);
+  const tnote = document.getElementById('trendNote'); if (tnote) tnote.textContent = (T[lang] || T.en).trendNote || '';
   if (document.getElementById('viewLab') && !document.getElementById('viewLab').hidden) renderLab();
   else if (labRows) renderLab();
 }
@@ -856,6 +869,7 @@ document.getElementById('tabs').addEventListener('click', e => {
   document.getElementById('viewRepos').hidden = view !== 'repos';
   document.getElementById('viewLab').hidden = view !== 'lab';
   document.getElementById('viewGame').hidden = view !== 'game';
+  document.getElementById('viewTrend').hidden = view !== 'trend';
   if (view === 'lab'){ if (!labRows) loadLab(); else renderLab(); }
   if (view === 'game') renderGame();
 });
@@ -873,6 +887,12 @@ loadLab();
 </script>
 </body>
 </html>
+
+
+
+
+
+
 
 
 
