@@ -161,6 +161,7 @@
   <div class="tabs" id="tabs">
     <button class="tab on" data-view="repos"></button>
     <button class="tab" data-view="lab"></button>
+    <button class="tab" data-view="game"></button>
   </div>
   <div id="viewRepos">
   <div class="grid" id="grid"></div>
@@ -195,6 +196,14 @@
       </table>
     </div>
     <div class="labnote" id="labNote"></div>
+  </div>
+
+  <div id="viewGame" hidden>
+    <div class="labbar">
+      <div class="labmeta" id="gameMeta"></div>
+    </div>
+    <div class="sgrid" id="gameGrid"></div>
+    <div class="labnote" id="gameNote"></div>
   </div>
 </main>
 
@@ -593,6 +602,89 @@ document.addEventListener('keydown', e => {
   if(e.key === 'Escape'){ const i = document.getElementById('q'); i.value=''; q=''; render(); }
 });
 
+/* --------------------------- 游戏本体 / game files --------------------------- */
+const GAME = [
+  {k:'official', plat:'ps5', risk:'low',
+   n:{zh:'官方数字版（PS5 / Xbox Series X|S）', en:'Official digital copy (PS5 / Xbox Series X|S)', ja:'公式デジタル版（PS5 / Xbox Series X|S）', ko:'공식 디지털판(PS5 / Xbox Series X|S)'},
+   size:{zh:'约 100 GB+', en:'~100 GB+', ja:'約 100 GB+', ko:'약 100 GB+'}, files:{zh:'数字版', en:'digital', ja:'デジタル', ko:'디지털'},
+   fmt:{zh:'商店购买 / 主机安装', en:'store purchase / console install', ja:'ストア購入・本体インストール', ko:'스토어 구매·본체 설치'},
+   note:{zh:'这是唯一合法拿到游戏本体的方式，也是各项目 README 说的“自备 dump”。从自己主机导出才能避免版权问题。',
+         en:'The only lawful way to get the game itself — and what every project README means by "your own dump".',
+         ja:'ゲーム本体を合法に入手する唯一の方法で、各 README の「自分の dump」はこれ。',
+         ko:'게임 본체를 합법적으로 구하는 유일한 방법이며, 각 README의 "본인 dump"가 이것입니다.'},
+   links:[{t:'PlayStation Store', u:'https://store.playstation.com/'},{t:'Xbox Store', u:'https://www.xbox.com/games/store'}]},
+
+  {k:'repack', plat:'pc', risk:'high',
+   n:{zh:'泄露 Xbox Series 构建 · InsaneRamZes repack', en:'Leaked Xbox Series build · InsaneRamZes repack', ja:'流出 Xbox Series ビルド · InsaneRamZes repack', ko:'유출 Xbox Series 빌드 · InsaneRamZes repack'},
+   size:{zh:'213,779.6 MB', en:'213,779.6 MB', ja:'213,779.6 MB', ko:'213,779.6 MB'},
+   files:{zh:'111 个文件', en:'111 files', ja:'111 ファイル', ko:'111개 파일'},
+   fmt:{zh:'torrent（含 Game/ 与 Launcher/）', en:'torrent (Game/ + Launcher/)', ja:'torrent（Game/ と Launcher/）', ko:'torrent(Game/ + Launcher/)'},
+   hash:'2379d2a9a2451f33ff303560f7b5ebc1c2a7accc', dn:'GTA.6.Recomp-InsaneRamZes',
+   tr:'http://bt4.t-ru.org/ann',
+   peers:{zh:'实测 CN=40 / SD=2（活）', en:'measured CN=40 / SD=2 (alive)', ja:'実測 CN=40 / SD=2（稼働）', ko:'실측 CN=40 / SD=2(활성)'},
+   note:{zh:'<b>不是官方发布</b>。里面是泄露的 Xbox 构建 + 一个来源不明的 <code>Launcher/AmericasLauncher.exe</code>（155.4 MB，其来源项目已于 11-23 被 404）。体积 213.6 GB，实测 3–10 fps。下载后请先做哈希与病毒检查，或直接用各项目的 runtime 指向你自己 dump 的目录。',
+         en:'<b>Not an official release.</b> It is the leaked Xbox build plus an opaque <code>Launcher/AmericasLauncher.exe</code> (155.4 MB; its source project has been 404 since Nov 23). 213.6 GB, measured 3–10 fps. Hash it and scan it, or point a project runtime at your own dump instead.',
+         ja:'<b>公式配布ではありません</b>。流出 Xbox ビルドと素性不明の <code>Launcher/AmericasLauncher.exe</code>（155.4 MB、元プロジェクトは 11-23 に 404）。213.6 GB、実測 3〜10 fps。ハッシュとウイルス検査を。',
+         ko:'<b>공식 배포가 아닙니다</b>. 유출 Xbox 빌드와 출처 불명의 <code>Launcher/AmericasLauncher.exe</code>(155.4 MB, 원 프로젝트는 11-23 404). 213.6 GB, 실측 3–10 fps. 해시와 바이러스 검사를 하세요.'},
+   links:[]},
+
+  {k:'pspkg', plat:'ps5', risk:'high',
+   n:{zh:'PS5 PKG（越狱主机专用）', en:'PS5 PKG (jailbroken consoles only)', ja:'PS5 PKG（脱獄本体専用）', ko:'PS5 PKG(탈옥 본체 전용)'},
+   size:{zh:'未公开', en:'not published', ja:'非公開', ko:'미공개'},
+   files:{zh:'PKG', en:'PKG', ja:'PKG', ko:'PKG'},
+   fmt:{zh:'PS5 PKG 安装包', en:'PS5 PKG package', ja:'PS5 PKG パッケージ', ko:'PS5 PKG 패키지'},
+   note:{zh:'只能装到<b>越狱的 PS5 / PS5 Pro</b> 上，<b>对 PC 完全无用</b>；属非授权分发，站点声称 122 万次下载但无校验值。',
+         en:'Installs only on a <b>jailbroken PS5 / PS5 Pro</b> and is <b>useless on PC</b>; unauthorised distribution, the site claims 1.22M downloads with no checksums.',
+         ja:'<b>脱獄した PS5 / PS5 Pro</b> 専用で <b>PC では無意味</b>。非正規配布で、122 万 DL を主張するがチェックサム無し。',
+         ko:'<b>탈옥된 PS5 / PS5 Pro</b> 전용이며 <b>PC에서는 무의미</b>. 비정품 배포, 122만 다운로드 주장하나 체크섬 없음.'},
+   links:[]}
+];
+
+const GT = {
+  zh:{tab:'游戏本体', meta:(a)=>`<b>${a}</b> 条来源 ｜ 项目只提供 runtime，<b>游戏本体需自备</b> ｜ 哈希可用于下载后校验`,
+      copy:'复制 magnet', copied:'已复制 magnet', none:'暂无可直链来源',
+      note:'说明：①各项目 README 都要求“你自己的 dump”，因为分发游戏本体属侵权；②repack 不是官方发布，体积 213.6 GB 且含来源不明启动器，仅作信息记录；③magnet 由页面在点击时用 infohash 现场拼装。'},
+  en:{tab:'Game files', meta:(a)=>`<b>${a}</b> sources ｜ projects ship the runtime only — <b>you supply the game</b> ｜ hashes let you verify`,
+      copy:'Copy magnet', copied:'Magnet copied', none:'No direct source',
+      note:'Notes: (1) every project asks for your own dump, because distributing the game is infringement; (2) the repack is not an official release — 213.6 GB with an opaque launcher, recorded for information only; (3) the magnet is assembled in your browser from the infohash on click.'},
+  ja:{tab:'ゲーム本体', meta:(a)=>`<b>${a}</b> 件の入手元 ｜ 各プロジェクトは runtime のみ、<b>本体は自身で用意</b> ｜ ハッシュで検証可`,
+      copy:'magnet をコピー', copied:'magnet をコピーしました', none:'直リンクなし',
+      note:'注記：①各 README は「自分の dump」を要求（本体配布は権利侵害）②repack は公式ではなく 213.6 GB・素性不明のランチャー入り、情報記録のみ③magnet はクリック時に infohash から生成。'},
+  ko:{tab:'게임 본체', meta:(a)=>`<b>${a}</b>개 경로 ｜ 프로젝트는 runtime만, <b>본체는 직접 준비</b> ｜ 해시로 검증`,
+      copy:'magnet 복사', copied:'magnet 복사됨', none:'직접 링크 없음',
+      note:'설명: ①모든 README는 "본인 dump"를 요구(본체 배포는 침해) ②repack은 공식이 아니며 213.6 GB·출처 불명 런처 포함, 정보 기록용 ③magnet은 클릭 시 infohash로 생성됩니다.'}
+};
+const GG = () => GT[lang] || GT.en;
+
+function renderGame(){
+  const t = GG();
+  document.getElementById('gameMeta').innerHTML = t.meta(GAME.length);
+  document.getElementById('gameNote').innerHTML = t.note;
+  const box = document.getElementById('gameGrid');
+  box.innerHTML = '';
+  const RL = { low: {zh:'风险：低',en:'Risk: low',ja:'リスク：低',ko:'위험: 낮음'}, high: {zh:'风险：高',en:'Risk: high',ja:'リスク：高',ko:'위험: 높음'} };
+  for (const g of GAME){
+    const el = document.createElement('div');
+    el.className = 'scard';
+    const MAGP = 'mag' + 'net:?xt=urn:btih:';`n    const mag = g.hash ? MAGP + g.hash + '&dn=' + g.dn + (g.tr ? '&tr=' + g.tr : '') : null;
+    el.innerHTML = `
+      <div class="top">
+        <div><div class="name">${g.n[lang] || g.n.en}</div>
+        <div class="host">${(g.size[lang] || g.size.en)} · ${(g.files[lang] || g.files.en)}</div></div>
+        <span class="risk ${g.risk}">${RL[g.risk][lang] || RL[g.risk].en}</span>
+      </div>
+      <div class="desc">${(g.fmt[lang] || g.fmt.en)}${g.peers ? ' · ' + (g.peers[lang] || g.peers.en) : ''}</div>
+      <ul class="sfacts"><li>${g.note[lang] || g.note.en}</li>${g.hash ? `<li><code style="font-size:11.5px">${g.hash}</code></li>` : ''}</ul>
+      <div class="foot"><span class="btns">
+        ${mag ? `<button class="btn primary" data-mag="${mag}">${t.copy}</button>` : `<span class="tag" style="opacity:.65">${t.none}</span>`}
+        ${(g.links || []).map(l => `<button class="btn" data-open="${l.u}">${l.t}</button>`).join('')}
+      </span></div>`;
+    const mb = el.querySelector('[data-mag]');
+    if (mb) mb.onclick = () => { copy(mb.dataset.mag); showToast(t.copied); };
+    el.querySelectorAll('[data-open]').forEach(b => b.onclick = () => window.open(b.dataset.open, '_blank', 'noopener'));
+    box.appendChild(el);
+  }
+}
 /* ------------------------------ Lab tab ------------------------------ */
 const LAB_SNAPSHOT = [{"k":"victory-nvidia","n":"VIctory-NVIDIA","r":"trustno1-coder/VIctory-NVIDIA","st":"testing","s":57.9,"g":"playable","fo":12.1,"so":57.9,"fn":9.7,"sn":55.6,"v":13.7,"m":35,"t":675,"p":555,"e":81,"w":0.79,"c":1.02},{"k":"dexnom","n":"DexNom","r":"DexNom/VIctory","st":"testing","s":44.8,"g":"playable","fo":3.2,"so":44.8,"fn":null,"sn":30,"v":12.9,"m":18,"t":80,"p":56,"e":15,"w":0.41,"c":0.63},{"k":"foxhound","n":"foxhound","r":"readmet3xt-lab/foxhound","st":"testing","s":61.4,"g":"playable","fo":14.8,"so":61.4,"fn":12.5,"sn":61.2,"v":26.4,"m":28,"t":393,"p":329,"e":68,"w":0.84,"c":1.05},{"k":"slaktarnvi","n":"SlaktarnVI","r":"Slaktarn700/SlaktarnVI","st":"testing","s":30,"g":"playable","fo":null,"so":30,"fn":null,"sn":3,"v":null,"m":null,"t":25,"p":18,"e":9,"w":0.82,"c":0},{"k":"eikkapine-s-amd-victory-build","n":"Eikkapine's AMD Victory Build","r":"eikkapine/victory-amd","st":"testing","s":62.5,"g":"playable","fo":14.4,"so":62.5,"fn":7.2,"sn":50.6,"v":13.2,"m":27,"t":160,"p":132,"e":35,"w":0.83,"c":1.41},{"k":"gta6-engine","n":"GTA6-Engine","r":"StanixF/GTA6-Engine","st":"testing","s":27,"g":"world","fo":null,"so":27,"fn":null,"sn":3,"v":null,"m":null,"t":35,"p":23,"e":7,"w":0.43,"c":0.12},{"k":"victory-nvidia-hwrt","n":"VIctory-NVIDIA-HWRT","r":"Leslie-d-a/VIctory-NVIDIA-HWRT","st":"testing","s":3,"g":"groundwork","fo":null,"so":0,"fn":null,"sn":3,"v":null,"m":null,"t":3,"p":2,"e":2,"w":0,"c":null},{"k":"razda4a-xen","n":"RAZDA4A-XEN","r":"crossducking/RAZDA4A-XEN","st":"testing","s":3,"g":"groundwork","fo":null,"so":0,"fn":null,"sn":3,"v":null,"m":null,"t":4,"p":2,"e":1,"w":0,"c":null},{"k":"victory-xmem","n":"VIctory-xmem","r":"lobomfz/VIctory-xmem","st":"testing","s":0,"g":"groundwork","fo":null,"so":0,"fn":null,"sn":0,"v":null,"m":null,"t":2,"p":1,"e":0,"w":0,"c":null},{"k":"nvictory","n":"NVIctory","r":"n-romanovich/NVIctory","st":"testing","s":27,"g":"world","fo":null,"so":24,"fn":null,"sn":27,"v":null,"m":null,"t":13,"p":9,"e":4,"w":0.81,"c":0.62},{"k":"whiplash-amd","n":"Whiplash-AMD","r":null,"st":"testing","s":41.8,"g":"playable","fo":null,"so":30,"fn":6.2,"sn":41.8,"v":null,"m":null,"t":63,"p":38,"e":6,"w":0.66,"c":0.97},{"k":"whiplash-nvidia","n":"Whiplash-NVIDIA","r":null,"st":"testing","s":61.7,"g":"playable","fo":13.1,"so":54.1,"fn":12.6,"sn":61.7,"v":11.1,"m":28,"t":85,"p":49,"e":11,"w":0.66,"c":1.83},{"k":"vesper","n":"vesper","r":"monte-alt/vesper","st":"testing","s":21,"g":"menu","fo":null,"so":21,"fn":null,"sn":3,"v":null,"m":null,"t":11,"p":4,"e":1,"w":1,"c":null},{"k":"revictory","n":"ReVIctory","r":"ReTerryDavis/ReVIctory","st":"testing","s":15,"g":"boots","fo":null,"so":15,"fn":null,"sn":0,"v":null,"m":null,"t":9,"p":7,"e":3,"w":0.81,"c":null}];
 const LAB_SNAP_TIME = '2026-11-30 22:51 UTC';
@@ -724,6 +816,7 @@ async function loadLab(){
 function applyLabLabels(){
   document.querySelector('.tab[data-view="repos"]').textContent = LB().tabRepos;
   document.querySelector('.tab[data-view="lab"]').textContent = LB().tabLab;
+  const gtab = document.querySelector('.tab[data-view="game"]'); if (gtab) gtab.textContent = (typeof GG === 'function' ? GG().tab : 'Game files');
   if (document.getElementById('viewLab') && !document.getElementById('viewLab').hidden) renderLab();
   else if (labRows) renderLab();
 }
@@ -734,7 +827,9 @@ document.getElementById('tabs').addEventListener('click', e => {
   document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === b));
   document.getElementById('viewRepos').hidden = view !== 'repos';
   document.getElementById('viewLab').hidden = view !== 'lab';
+  document.getElementById('viewGame').hidden = view !== 'game';
   if (view === 'lab'){ if (!labRows) loadLab(); else renderLab(); }
+  if (view === 'game') renderGame();
 });
 document.getElementById('labHead').addEventListener('click', e => {
   const th = e.target.closest('th'); if (!th) return;
@@ -750,6 +845,10 @@ loadLab();
 </script>
 </body>
 </html>
+
+
+
+
 
 
 
