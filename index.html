@@ -360,6 +360,12 @@ const DATA = [
       ja:"ランチャーとランタイムを同梱し、ビルド不要でそのまま実行。RTX 3060 で立ち 16〜17 fps／歩行 11〜13 fps（CPU 律速）。v0.6.0 で VIctory-NVIDIA ベースに移行し 3 → 16+ fps。",
       ko:"런처와 런타임을 동봉해 빌드 없이 바로 실행. RTX 3060에서 서서 16–17 fps, 걸으면 11–13(CPU 병목). v0.6.0에서 VIctory-NVIDIA 기반으로 옮겨 3 → 16+ fps."},
    t:{zh:["预编译","有 SHA256","CPU 瓶颈"], en:["prebuilt","SHA-256","CPU-bound"], ja:["ビルド済み","SHA-256","CPU 律速"], ko:["사전 빌드","SHA-256","CPU 병목"]}},
+  {n:"XValkyrie", o:"sammwyy", s:250, p:"11-30 01:52", c:"recomp", hot:{zh:"通用兼容层", en:"General layer", ja:"汎用レイヤー", ko:"범용 계층"},
+   d:{zh:"C++20 写的通用 Xbox One / Series X|S 兼容层（不是 GTA VI 专用）。**52 个游戏试过：15 可玩、1 到游戏内、19 到菜单**；GTA VI 在它这里代号 “The Game”，**只到菜单**。有 Windows + Linux 预编译包。",
+      en:"A general-purpose Xbox One / Series X|S compatibility layer in C++20 (not GTA VI specific). **52 titles tried: 15 playable, 1 in-game, 19 menu**; GTA VI appears as 'The Game' and only reaches the **menu**. Ships prebuilt Windows and Linux packages.",
+      ja:"C++20 製の汎用 Xbox One / Series X|S 互換レイヤー（GTA VI 専用ではない）。**52 本試して 15 本がプレイ可能、1 本がゲーム内、19 本がメニュー**。GTA VI は「The Game」として登場し、**メニューまで**。Windows / Linux のビルド済みパッケージあり。",
+      ko:"C++20로 작성된 범용 Xbox One / Series X|S 호환 계층(GTA VI 전용 아님). **52개 타이틀 시도: 15개 플레이 가능, 1개 인게임, 19개 메뉴**. GTA VI는 'The Game'으로 등장하며 **메뉴까지만**. Windows/Linux 사전 빌드 제공."},
+   t:{zh:["通用","重编译","Win+Linux"], en:["general","recomp","Win+Linux"], ja:["汎用","リコンパイル","Win+Linux"], ko:["범용","리컴파일","Win+Linux"]}},
   {n:"ViceHex", o:"spk-c", s:5, p:"11-29 22:53", c:"tool", hot:{zh:"存档工具", en:"Save tool", ja:"セーブツール", ko:"세이브 도구"},
    d:{zh:"开源存档编辑器：改 PS5 / Xbox / VIctory / Whiplash 的存档，还能把 PS5 存档转成 Xbox 兼容格式（预览）。Win / Linux / macOS 三平台，发布包带 .sha256 与 CycloneDX SBOM。",
       en:"Open-source save editor for PS5 / Xbox / VIctory / Whiplash saves, with PS5→Xbox format conversion (preview). Windows, Linux and macOS builds, each shipped with .sha256 and a CycloneDX SBOM.",
@@ -971,6 +977,7 @@ loadLab();
 </script>
 </body>
 </html>
+
 
 
 
