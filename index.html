@@ -175,6 +175,7 @@
     <button class="tab" data-view="game"></button>
     <button class="tab" data-view="trend"></button>
     <button class="tab" data-view="leap"></button>
+    <button class="tab" data-view="lowvram"></button>
   </div>
   <div id="viewRepos">
   <div class="grid" id="grid"></div>
@@ -232,7 +233,18 @@
     <div class="tablewrap" style="padding:14px;background:var(--panel)">
       <img id="leapImg" src="lab-leap.png" alt="Lab three-day leap" style="width:100%;height:auto;display:block;border-radius:10px">
     </div>
-    <div class="labnote" id="leapNote"></div>
+<div class="labnote" id="leapNote"></div>
+  </div>
+
+  <div id="viewLow" hidden>
+    <div class="labbar"><div class="labmeta" id="lowMeta"></div></div>
+    <div class="tablewrap">
+      <table class="labtable">
+        <thead><tr id="lowHead"></tr></thead>
+        <tbody id="lowBody"></tbody>
+      </table>
+    </div>
+    <div class="labnote" id="lowNote"></div>
   </div>
 </main>
 
@@ -805,11 +817,11 @@ function renderGame(){
   }
 }
 /* ------------------------------ Lab tab ------------------------------ */
-const LAB_SNAPSHOT = [{"k":"foxhound","n":"foxhound","r":"readmet3xt-lab/foxhound","st":"testing","s":61.2,"g":"playable","fo":15.6,"so":61.2,"fn":14.7,"sn":59.5,"v":26.4,"m":28,"t":628,"p":505,"e":94,"w":0.84,"c":0.75},{"k":"slaktarnvi","n":"SlaktarnVI","r":"Slaktarn700/SlaktarnVI","st":"testing","s":56.4,"g":"playable","fo":null,"so":37.8,"fn":8.9,"sn":56.4,"v":13,"m":26,"t":54,"p":22,"e":12,"w":0.55,"c":3.04},{"k":"eikkapine-s-amd-victory-build","n":"Eikkapine's AMD Victory Build","r":"eikkapine/victory-amd","st":"testing","s":65.9,"g":"playable","fo":15.5,"so":65.9,"fn":7.6,"sn":51.7,"v":13.2,"m":27,"t":281,"p":235,"e":59,"w":0.88,"c":0.19},{"k":"victory-xmem","n":"VIctory-xmem","r":"lobomfz/VIctory-xmem","st":"testing","s":79.3,"g":"playable","fo":20.6,"so":79.3,"fn":17.9,"sn":75.6,"v":11.5,"m":15,"t":101,"p":53,"e":14,"w":0.87,"c":0.29},{"k":"nvictory","n":"NVIctory","r":"n-romanovich/NVIctory","st":"testing","s":41.1,"g":"playable","fo":null,"so":30,"fn":2.2,"sn":41.1,"v":13.6,"m":26,"t":58,"p":31,"e":13,"w":0.52,"c":0.93},{"k":"whiplash-amd","n":"Whiplash-AMD","r":null,"st":"testing","s":42.3,"g":"playable","fo":null,"so":30,"fn":6.4,"sn":42.3,"v":null,"m":null,"t":84,"p":49,"e":8,"w":0.61,"c":1.08},{"k":"whiplash-nvidia","n":"Whiplash-NVIDIA","r":null,"st":"testing","s":60.9,"g":"playable","fo":13,"so":60.9,"fn":12.5,"sn":59.9,"v":13.6,"m":27,"t":140,"p":63,"e":16,"w":0.82,"c":0.62},{"k":"northstar","n":"Northstar","r":"Zetsukae/Northstar","st":"testing","s":30,"g":"playable","fo":null,"so":9,"fn":null,"sn":30,"v":null,"m":null,"t":13,"p":4,"e":4,"w":0.93,"c":null},{"k":"vesper","n":"vesper","r":"monte-alt/vesper","st":"testing","s":58.1,"g":"playable","fo":null,"so":40.3,"fn":11,"sn":58.1,"v":13.1,"m":24,"t":66,"p":32,"e":8,"w":0.54,"c":0.05},{"k":"revictory","n":"ReVIctory","r":"ReTerryDavis/ReVIctory","st":"testing","s":70.4,"g":"playable","fo":16.2,"so":70.4,"fn":11.4,"sn":60.9,"v":12.1,"m":25,"t":130,"p":104,"e":36,"w":0.83,"c":0.17},{"k":"mandy","n":"mandy","r":"ProjectLeonida/mandy","st":"testing","s":70.6,"g":"playable","fo":16.2,"so":70.6,"fn":5.7,"sn":49.5,"v":12.7,"m":24,"t":149,"p":125,"e":33,"w":0.87,"c":1.77},{"k":"sixmoon","n":"sixmoon","r":"srmooon/sixmoon","st":"testing","s":30,"g":"playable","fo":null,"so":30,"fn":null,"sn":30,"v":null,"m":null,"t":21,"p":9,"e":6,"w":0.37,"c":0.05},{"k":"kuma","n":"kuma","r":"klong4/kuma","st":"testing","s":30,"g":"playable","fo":null,"so":30,"fn":null,"sn":30,"v":null,"m":null,"t":19,"p":10,"e":6,"w":0.88,"c":0.01},{"k":"leila","n":"Leila","r":"tshadofr/Leila","st":"testing","s":67.3,"g":"playable","fo":14.9,"so":67.3,"fn":6.1,"sn":42.1,"v":13.2,"m":24,"t":85,"p":68,"e":26,"w":0.94,"c":0.38},{"k":"vktory","n":"VKtory","r":"vktory6/VKtory","st":"testing","s":3,"g":"groundwork","fo":null,"so":3,"fn":null,"sn":3,"v":null,"m":null,"t":6,"p":2,"e":1,"w":0,"c":null},{"k":"minivi","n":"MiniVI","r":"Androtim/MiniVI","st":"testing","s":30,"g":"playable","fo":null,"so":30,"fn":null,"sn":30,"v":null,"m":null,"t":21,"p":8,"e":5,"w":0.97,"c":0.1},{"k":"hitman-v7","n":"HITMAN-V7","r":"composerdemon-design/HITMAN-V7","st":"testing","s":38.7,"g":"playable","fo":null,"so":38.7,"fn":null,"sn":3,"v":13.1,"m":22,"t":11,"p":9,"e":7,"w":0.95,"c":2.32},{"k":"longroad","n":"longroad","r":"Lesloo/longroad","st":"testing","s":30,"g":"playable","fo":null,"so":0,"fn":null,"sn":30,"v":null,"m":null,"t":5,"p":3,"e":2,"w":1,"c":null}];
-const LAB_SNAP_TIME = '2026-12-02 05:32 UTC';
+const LAB_SNAPSHOT = [{"k":"foxhound","n":"foxhound","r":"readmet3xt-lab/foxhound","st":"testing","s":65.3,"g":"playable","fo":15.8,"so":65.3,"fn":14.8,"sn":59.7,"v":14,"m":27,"t":649,"p":527,"e":97,"w":0.84,"c":0.71},{"k":"slaktarnvi","n":"SlaktarnVI","r":"Slaktarn700/SlaktarnVI","st":"testing","s":44.8,"g":"playable","fo":3.4,"so":44.8,"fn":null,"sn":37.9,"v":12.1,"m":29,"t":58,"p":39,"e":14,"w":0.69,"c":0.11},{"k":"eikkapine-s-amd-victory-build","n":"Eikkapine's AMD Victory Build","r":"eikkapine/victory-amd","st":"testing","s":66.4,"g":"playable","fo":15.5,"so":66.4,"fn":7.5,"sn":51.4,"v":13.1,"m":26,"t":286,"p":240,"e":60,"w":0.87,"c":0.21},{"k":"victory-xmem","n":"VIctory-xmem","r":"lobomfz/VIctory-xmem","st":"testing","s":78.3,"g":"playable","fo":20.2,"so":78.3,"fn":17.7,"sn":75.6,"v":12.3,"m":16,"t":121,"p":69,"e":17,"w":0.84,"c":0.32},{"k":"nvictory","n":"NVIctory","r":"n-romanovich/NVIctory","st":"testing","s":41.3,"g":"playable","fo":null,"so":30,"fn":2.3,"sn":41.3,"v":14,"m":26,"t":59,"p":31,"e":13,"w":0.58,"c":0.75},{"k":"whiplash-amd","n":"Whiplash-AMD","r":null,"st":"testing","s":49.3,"g":"playable","fo":10.1,"so":49.3,"fn":6.3,"sn":47.8,"v":null,"m":null,"t":88,"p":41,"e":4,"w":0.57,"c":3.86},{"k":"whiplash-nvidia","n":"Whiplash-NVIDIA","r":null,"st":"testing","s":61.1,"g":"playable","fo":13.1,"so":61.1,"fn":12.6,"sn":60.1,"v":13.6,"m":27,"t":140,"p":63,"e":16,"w":0.81,"c":0.7},{"k":"northstar","n":"Northstar","r":"Zetsukae/Northstar","st":"testing","s":30,"g":"playable","fo":null,"so":15,"fn":null,"sn":30,"v":null,"m":null,"t":15,"p":6,"e":5,"w":0.54,"c":0},{"k":"vesper","n":"vesper","r":"monte-alt/vesper","st":"testing","s":57.5,"g":"playable","fo":null,"so":40.3,"fn":10.7,"sn":57.5,"v":13.1,"m":24,"t":66,"p":32,"e":8,"w":0.54,"c":0.07},{"k":"revictory","n":"ReVIctory","r":"ReTerryDavis/ReVIctory","st":"testing","s":71,"g":"playable","fo":15.6,"so":71,"fn":12,"sn":61.8,"v":12,"m":20,"t":146,"p":114,"e":39,"w":0.85,"c":0.16},{"k":"mandy","n":"mandy","r":"ProjectLeonida/mandy","st":"testing","s":68.4,"g":"playable","fo":16.3,"so":68.4,"fn":6.6,"sn":52.9,"v":12,"m":26,"t":205,"p":174,"e":42,"w":0.85,"c":1.67},{"k":"sixmoon","n":"sixmoon","r":"srmooon/sixmoon","st":"testing","s":30,"g":"playable","fo":null,"so":30,"fn":null,"sn":30,"v":null,"m":null,"t":25,"p":10,"e":6,"w":0.5,"c":0.13},{"k":"kuma","n":"kuma","r":"klong4/kuma","st":"testing","s":30,"g":"playable","fo":null,"so":30,"fn":null,"sn":30,"v":null,"m":null,"t":21,"p":11,"e":6,"w":0.85,"c":0.02},{"k":"leila","n":"Leila","r":"tshadofr/Leila","st":"testing","s":66.4,"g":"playable","fo":14.5,"so":66.4,"fn":7.2,"sn":52.2,"v":13.2,"m":24,"t":116,"p":93,"e":33,"w":0.91,"c":0.47},{"k":"vktory","n":"VKtory","r":"vktory6/VKtory","st":"testing","s":30,"g":"playable","fo":null,"so":15,"fn":null,"sn":30,"v":null,"m":null,"t":10,"p":5,"e":2,"w":0.72,"c":null},{"k":"valhalla-xmem","n":"Valhalla-xmem","r":"Skrills68/Valhalla-xmem","st":"testing","s":0,"g":"groundwork","fo":null,"so":0,"fn":null,"sn":null,"v":null,"m":null,"t":1,"p":1,"e":1,"w":0,"c":null},{"k":"minivi","n":"MiniVI","r":"Androtim/MiniVI","st":"testing","s":61.7,"g":"playable","fo":12.2,"so":61.7,"fn":null,"sn":30,"v":11,"m":25,"t":47,"p":41,"e":21,"w":0.88,"c":0.09},{"k":"ivlime-1-0","n":"IVlime-1.0","r":"spwebfamily-crypto/IVlime-1.0","st":"testing","s":0,"g":"groundwork","fo":null,"so":0,"fn":null,"sn":null,"v":null,"m":null,"t":2,"p":2,"e":1,"w":0,"c":null},{"k":"victory-lite","n":"VIctory-LITE","r":"vix0e0e/VIctory-LITE","st":"testing","s":0,"g":"groundwork","fo":null,"so":0,"fn":null,"sn":null,"v":null,"m":null,"t":2,"p":2,"e":1,"w":0,"c":null},{"k":"hitman-v7","n":"HITMAN-V7","r":"composerdemon-design/HITMAN-V7","st":"testing","s":30,"g":"playable","fo":null,"so":30,"fn":null,"sn":3,"v":null,"m":null,"t":26,"p":22,"e":12,"w":0.74,"c":2.28},{"k":"victory-bogdy","n":"victory-bogdy","r":"ByBogdy/victory-bogdy","st":"testing","s":27,"g":"world","fo":null,"so":27,"fn":null,"sn":0,"v":null,"m":null,"t":6,"p":3,"e":3,"w":1,"c":null},{"k":"longroad","n":"longroad","r":"Lesloo/longroad","st":"testing","s":30,"g":"playable","fo":null,"so":30,"fn":null,"sn":30,"v":null,"m":null,"t":9,"p":5,"e":3,"w":1,"c":0}];
+const LAB_SNAP_TIME = '2026-12-02 14:57 UTC';
 // ---- BuildWatch 对照（由 refresh-buildwatch.ps1 自动写入）----
-const BW_UPDATED = '2026-12-01 21:02 UTC';
-const BW_SNAPSHOT = {"ReVIctory":83,"Vesper":80,"VIctory-xmem":78,"foxhound":73,"mandy":72,"VIctory-NVIDIA":71,"asda-nvidia":70,"VIvidia":69,"Leila":68,"Miranda":65,"KLBF Lab":64,"VIctory Bogdy":60,"hyphen":60,"Whiplash":55,"VIctory-RTX3050-4gb":54,"DexNom":47,"Kelvaroq":42};
+const BW_UPDATED = '2026-12-02 13:45 UTC';
+const BW_SNAPSHOT = {"VIctory-xmem":84,"ReVIctory":83,"Vesper":80,"foxhound":73,"mandy":72,"VIctory-NVIDIA":71,"asda-nvidia":70,"VIvidia":69,"Leila":68,"Miranda":65,"KLBF Lab":64,"VIctory Bogdy":60,"hyphen":60,"Whiplash":55,"VIctory-RTX3050-4gb":54,"DexNom":47,"Kelvaroq":42};
 const BW_ALIAS = {"Eikkapine's AMD Victory Build":"VIctory-AMD","vesper":"Vesper","Whiplash-NVIDIA":"Whiplash","Whiplash-AMD":"Whiplash"};
 function bwOf(r){ const n = BW_ALIAS[r.n] || r.n; const v = BW_SNAPSHOT[n]; return (v === undefined) ? null : v; }
 function bwCell(r, labScore){
@@ -952,6 +964,7 @@ function applyLabLabels(){
   document.querySelector('.tab[data-view="repos"]').textContent = LB().tabRepos;
   document.querySelector('.tab[data-view="lab"]').textContent = LB().tabLab;
   const gtab = document.querySelector('.tab[data-view="game"]'); if (gtab) gtab.textContent = (typeof GG === 'function' ? GG().tab : 'Game files');
+  const vtab = document.querySelector('.tab[data-view="lowvram"]'); if (vtab) vtab.textContent = LT().tab;
   const ltab = document.querySelector('.tab[data-view="leap"]'); if (ltab) ltab.textContent = (T[lang] || T.en).tabLeap || '3-day leap';
   const lmeta = document.getElementById('leapMeta'); if (lmeta) lmeta.innerHTML = ((T[lang] || T.en).leapMeta || function(){return '';})(LAB_SNAPSHOT.length ? '2026-11-30' : '');
   const lnote = document.getElementById('leapNote'); if (lnote) lnote.textContent = (T[lang] || T.en).leapNote || '';
@@ -963,6 +976,50 @@ function applyLabLabels(){
   else if (labRows) renderLab();
 }
 
+/* --------------------------- 8 GB 档对比 --------------------------- */
+const LOW_KEYS = ['minivi','foxhound','mandy','leila','klbf','victory-nvidia','victory-lite','victory-rtx3050'];
+const LOW_BW = {'miranda':70,'klbf-lab':64,'VIctory-RTX3050-4gb':54};
+const LOWT = {
+  zh:{tab:'8 GB 档', meta:'只列 8–14 GB 显存档的候选 ｜ 显存数字是 Lab 实测峰值，不是厂商宣传',
+      note:'关键读法：<b>Lab 报的显存峰值 11–14 GB</b> 说明多数"低端档"其实仍需 12 GB 以上；目前只有 MiniVI 压在 11 GB。真要 8 GB 卡能跑，还要等更激进的纹理裁剪。',
+      th:{n:'构建', s:'Lab 分', f:'fps（关/开光追）', v:'显存峰值', m:'内存', w:'可用率', c:'崩溃/时', e:'证据'}},
+  en:{tab:'8 GB tier', meta:'Candidates from 8–14 GB cards ｜ VRAM figures are Lab-measured peaks, not marketing numbers',
+      note:'How to read: <b>Lab peaks of 11–14 GB VRAM</b> mean most "low-end" profiles still need 12 GB+. Only MiniVI stays at 11 GB. Real 8 GB playability needs more aggressive texture trimming.',
+      th:{n:'Build', s:'Lab score', f:'fps (RT off/on)', v:'VRAM peak', m:'RAM', w:'Works', c:'Crashes/h', e:'Evidence'}},
+  ja:{tab:'8 GB 帯', meta:'8〜14 GB VRAM 向け候補 ｜ VRAM は Lab 実測ピーク（宣伝値ではない）',
+      note:'読み方：<b>Lab の実測ピーク 11〜14 GB</b> は、多くの「低スペック向け」が実際には 12 GB 以上必要なことを示す。11 GB に収まるのは MiniVI のみ。',
+      th:{n:'ビルド', s:'Lab スコア', f:'fps（RT 切/入）', v:'VRAM ピーク', m:'RAM', w:'動作率', c:'クラッシュ/時', e:'証拠'}},
+  ko:{tab:'8 GB 등급', meta:'8~14 GB VRAM 후보 ｜ VRAM은 Lab 실측 피크(홍보 수치 아님)',
+      note:'읽는 법: <b>Lab 실측 피크 11~14 GB</b>는 대부분의 "저사양" 프로필이 실제로 12 GB 이상 필요함을 의미. 11 GB에 들어가는 것은 MiniVI뿐.',
+      th:{n:'빌드', s:'Lab 점수', f:'fps(RT 끔/켬)', v:'VRAM 피크', m:'RAM', w:'작동률', c:'크래시/시간', e:'증거'}}
+};
+const LT = () => LOWT[lang] || LOWT.en;
+
+function renderLow(){
+  const t = LT();
+  document.getElementById('lowMeta').textContent = t.meta;
+  document.getElementById('lowNote').innerHTML = t.note;
+  const head = document.getElementById('lowHead');
+  head.innerHTML = ['n','s','f','v','m','w','c','e'].map(k => '<th>' + t.th[k] + '</th>').join('');
+  const src = labRows ? labRows.rows : LAB_SNAPSHOT;
+  let rows = src.filter(r => r.s != null && r.s > 0 && (r.v == null || r.v <= 14));
+  if (!rows.length) { rows = src.filter(r => r.s != null && r.s > 0); }
+  rows.sort((a,b) => (b.s||0) - (a.s||0));
+  const body = document.getElementById('lowBody');
+  body.innerHTML = rows.map(r => {
+    const f = (r.fo != null ? r.fo.toFixed(1) : '—') + ' / ' + (r.fn != null ? r.fn.toFixed(1) : '—');
+    return '<tr>' +
+      '<td><span class="nm">' + r.n + '</span><span class="repo">' + (r.r || '—') + '</span></td>' +
+      '<td class="score">' + (r.s != null ? r.s.toFixed(1) : '—') + '</td>' +
+      '<td>' + f + '</td>' +
+      '<td>' + (r.v ? r.v.toFixed(1) + ' GB' : '—') + '</td>' +
+      '<td>' + (r.m ? Math.round(r.m) + ' GB' : '—') + '</td>' +
+      '<td>' + (r.w != null ? Math.round(r.w * 100) + '%' : '—') + '</td>' +
+      '<td>' + (r.c != null ? r.c.toFixed(2) : '—') + '</td>' +
+      '<td>' + r.e + '</td>' +
+      '</tr>';
+  }).join('');
+}
 document.getElementById('tabs').addEventListener('click', e => {
   const b = e.target.closest('.tab'); if (!b) return;
   view = b.dataset.view;
@@ -972,7 +1029,9 @@ document.getElementById('tabs').addEventListener('click', e => {
   document.getElementById('viewGame').hidden = view !== 'game';
   document.getElementById('viewTrend').hidden = view !== 'trend';
   document.getElementById('viewLeap').hidden = view !== 'leap';
+  document.getElementById('viewLow').hidden = view !== 'lowvram';
   if (view === 'lab'){ if (!labRows) loadLab(); else renderLab(); }
+  if (view === 'lowvram') renderLow();
   if (view === 'game') renderGame();
 });
 document.getElementById('labHead').addEventListener('click', e => {
@@ -989,6 +1048,11 @@ loadLab();
 </script>
 </body>
 </html>
+
+
+
+
+
 
 
 
