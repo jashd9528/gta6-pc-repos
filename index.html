@@ -227,7 +227,8 @@
     <div class="tablewrap" style="padding:14px;background:var(--panel)">
       <img id="trendImg" src="lab-trend.png" alt="PortWatch Lab score trend" style="width:100%;height:auto;display:block;border-radius:10px">
       <img id="fluxImg" src="fluxer-trend.png" alt="Fluxer community size" style="width:100%;height:auto;display:block;border-radius:10px;margin-top:16px">
-<div class="labnote" id="trendNote"></div>
+</div>
+    <div class="labnote" id="trendNote"></div>
   </div>
 
   <div id="viewLeap" hidden>
@@ -530,7 +531,8 @@ const SITES = [
       ja:["213,779.6 MB / 111 ファイル","Game/ = 213.6 GB の流出 Xbox ビルド（levels.rpf 単体 72.6 GB）","Launcher/AmericasLauncher.exe 155.4 MB（元プロジェクトは 11-23 から 404）","実測 3〜10 fps"],
       ko:["213,779.6 MB / 111개 파일","Game/ = 213.6 GB 유출 Xbox 빌드(levels.rpf 72.6 GB)","Launcher/AmericasLauncher.exe 155.4 MB(원 프로젝트는 11-23부터 404)","실측 3–10 fps"]},
    addr:"https://www.skidrowreloaded.com/grand-theft-auto-vi-v1-0-2-1-recomp-p2p/",
-   u:null,mag:null},
+   u:"https://www.skidrowreloaded.com/grand-theft-auto-vi-v1-0-2-1-recomp-p2p/",
+   mag:"magnet:?xt=urn:btih:EN45FKNCIUPTH7ZQGVQPPNPLYHBKPLGM&dn=GTA.6.Recomp-InsaneRamZes&tr=http://bt4.t-ru.org/ann"},
 
   {n:{zh:"PSPKG · GTA VI PS5 PKG (Jailbreak)", en:"PSPKG · GTA VI PS5 PKG (Jailbreak)", ja:"PSPKG · GTA VI PS5 PKG（脱獄）", ko:"PSPKG · GTA VI PS5 PKG (탈옥)"},
    host:"pspkg.com", plat:"ps5",
@@ -702,17 +704,13 @@ function renderSites(){
       <ul class="sfacts">${(s.f[lang] || s.f.en).map(x=>`<li>${x}</li>`).join('')}</ul>
       <div class="foot">
         <span class="btns">
-          ${s.u
-            ? `<button class="btn primary" data-open="${s.u}">${L().open}</button>
-               ${s.mag ? `<button class="btn" data-copy="${s.mag}">${L().magnet}</button>` : ''}
-               <button class="btn" data-copy="${s.u}">${L().link}</button>`
-            : (s.addr ? '' : `<span class="tag" style="opacity:.65">${L().removed}</span>`)}
+          <button class="btn primary" data-open="${s.u}">${L().open}</button>
+          ${s.mag ? `<button class="btn" data-copy="${s.mag}">${L().magnet}</button>` : ''}
+          <button class="btn" data-copy="${s.u}">${L().link}</button>
         </span>
       </div>`;
-    if(s.u){
-      el.querySelector('[data-open]').onclick = () => window.open(s.u, '_blank', 'noopener');
-      el.querySelectorAll('[data-copy]').forEach(b => b.onclick = () => copy(b.dataset.copy));
-    }
+    el.querySelector('[data-open]').onclick = () => window.open(s.u, '_blank', 'noopener');
+    el.querySelectorAll('[data-copy]').forEach(b => b.onclick = () => copy(b.dataset.copy));
     sitesBox.appendChild(el);
   }
 }
