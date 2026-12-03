@@ -179,6 +179,7 @@
     <button class="tab" data-view="leap"></button>
     <button class="tab" data-view="lowvram"></button>
     <button class="tab" data-view="rigor"></button>
+    <button class="tab" data-view="ps5map"></button>
   </div>
   <div id="viewRepos">
   <div class="grid" id="grid"></div>
@@ -259,6 +260,16 @@
       </table>
     </div>
     <div class="labnote" id="rigNote"></div>
+  </div>
+  <div id="viewMap" hidden>
+    <div class="labbar"><div class="labmeta" id="mapMeta"></div></div>
+    <div class="tablewrap">
+      <table class="labtable">
+        <thead><tr id="mapHead"></tr></thead>
+        <tbody id="mapBody"></tbody>
+      </table>
+    </div>
+    <div class="labnote" id="mapNote"></div>
   </div>
 </main>
 
@@ -1034,6 +1045,7 @@ function applyLabLabels(){
   const gtab = document.querySelector('.tab[data-view="game"]'); if (gtab) gtab.textContent = (typeof GG === 'function' ? GG().tab : 'Game files');
   const vtab = document.querySelector('.tab[data-view="lowvram"]'); if (vtab) vtab.textContent = LT().tab;
   const rtab = document.querySelector('.tab[data-view="rigor"]'); if (rtab) rtab.textContent = RT().tab;
+  const mtab = document.querySelector('.tab[data-view="ps5map"]'); if (mtab) mtab.textContent = MT().tab;
   const ltab = document.querySelector('.tab[data-view="leap"]'); if (ltab) ltab.textContent = (T[lang] || T.en).tabLeap || '3-day leap';
   const lmeta = document.getElementById('leapMeta'); if (lmeta) lmeta.innerHTML = ((T[lang] || T.en).leapMeta || function(){return '';})(LAB_SNAPSHOT.length ? '2026-11-30' : '');
   const lnote = document.getElementById('leapNote'); if (lnote) lnote.textContent = (T[lang] || T.en).leapNote || '';
@@ -1045,6 +1057,84 @@ function applyLabLabels(){
   else if (labRows) renderLab();
 }
 
+
+
+/* --------------------------- PS5 payload 冲突图 --------------------------- */
+const PS5_RES = [
+  { r:'elfldr 端口 9021', who:'所有 payload', kind:'shared', note:'ELF 装载通道，不是冲突点（ps5debug / PS5 Payload Manager 都走它）' },
+  { r:'BSS 0xE7C6000', who:'MVFG', kind:'owned', note:'MVFG 的 reg_shared 数据；GTA6-FM 因此改为劫持闲置电台而不写 BSS' },
+  { r:'code cave 0x8F6A000–0x8F6C000', who:'MVFG', kind:'owned', note:'MVFG 占用后，GTA6-FM 跳过自己的 cave 安装' },
+  { r:'eboot+0x8f67550', who:'13.00 backport', kind:'owned', note:'写入 31 c0 c3；MVFG README 明确记载此偏移' },
+  { r:'RVA 0x9aaacc0', who:'True 1440p', kind:'owned', note:'显示模式只读常量 {3840,2160,60Hz}，约 116 处渲染尺寸计算读它' },
+  { r:'锁端口 47991', who:'VI-Patch', kind:'signal', note:'GTA6-FM 靠这个端口判断 VI-Patch 是否在跑' }
+];
+
+const PS5_PAIRS = [
+  { a:'GTA6-FM', b:'MVFG', v:'ok',   note:'可共存：歌名不显示，电台与音频正常' },
+  { a:'GTA6-FM', b:'VI-Patch', v:'warn', note:'需在 vipatch.txt 设 Custom radio=0，否则出现两个 Custom 台' },
+  { a:'MVFG', b:'VI-Patch', v:'ok',   note:'可共存，LPZ 组合包已实证' },
+  { a:'LPZ VM-Patch', b:'（内含 MVFG 类帧生成 + VI-Patch）', v:'ok', note:'官方合成包，菜单 L1+R1+Right' },
+  { a:'True 1440p', b:'任何改分辨率的补丁', v:'warn', note:'都改显示模式常量，建议不要叠' },
+  { a:'VI-Patch XML 版', b:'VI-Patch Payload 版', v:'no', note:'README 原文：Use either the XML or the payload, not both' },
+  { a:'Weather fix', b:'Weather fix Classic', v:'no', note:'二选一，不是叠加' },
+  { a:'PS5 Pro TAA', b:'PS5 Pro PSSR', v:'no', note:'Use only one' },
+  { a:'Ultrawide 21:9/32:9', b:'Third person FOV', v:'no', note:'明确标注 Not compatible' },
+  { a:'720p', b:'单独使用', v:'no', note:'必须配 60 FPS 才生效' },
+  { a:'1080p', b:'60 FPS', v:'ok', note:'可单用（30fps）也可配 60 FPS' },
+  { a:'60/40/Unlock FPS', b:'120 Hz 输出', v:'warn', note:'需在 PS Patch System 里强制 120 Hz' }
+];
+
+const MAPT = {
+  zh:{ tab:'PS5 冲突图', meta:'谁占了哪块内存、哪些补丁不能同时开 ｜ 数据来自各项目 README',
+      head:{r:'资源 / 组合', who:'占用者 / 另一项', note:'说明'},
+      secA:'① 独占资源（谁占了什么）', secB:'② 成对兼容（能不能一起开）',
+      legend:'✅ 可共存 ｜ ⚠️ 有条件 ｜ ❌ 不可同时',
+      note:'结论：PS5 侧真正的瓶颈不是功能，是<b>地址与端口的抢夺</b>。MVFG 一个人占了 BSS + 两段 cave；VI-Patch 用端口 47991 宣告存在；True 1440p 直接改只读常量。GTA6-FM 之所以值得注意，是因为它是<b>唯一一个主动适配别人</b>的 payload（先检测再决定策略）。' },
+  en:{ tab:'PS5 conflicts', meta:'Who owns which memory, and which patches cannot run together ｜ sourced from each project README',
+      head:{r:'Resource / pair', who:'Owner / other side', note:'Note'},
+      secA:'1. Exclusive resources', secB:'2. Pairwise compatibility',
+      legend:'✅ coexists ｜ ⚠️ conditional ｜ ❌ mutually exclusive',
+      note:'Takeaway: the real constraint on PS5 is not features but <b>fighting over addresses and ports</b>. MVFG alone claims BSS plus two cave ranges; VI-Patch announces itself on port 47991; True 1440p edits a read-only constant. GTA6-FM stands out because it is the <b>only payload that adapts to others</b> — it detects first, then chooses a strategy.' },
+  ja:{ tab:'PS5 競合図', meta:'誰がどのメモリを占有し、どのパッチが同時に使えないか ｜ 各 README 由来',
+      head:{r:'リソース / 組み合わせ', who:'占有者 / 相手', note:'説明'},
+      secA:'① 占有リソース', secB:'② 組み合わせ可否',
+      legend:'✅ 共存可 ｜ ⚠️ 条件付き ｜ ❌ 同時不可',
+      note:'結論：PS5 側の本当の制約は機能ではなく<b>アドレスとポートの取り合い</b>。MVFG は BSS と cave 2 区画を占有し、VI-Patch はポート 47991 で存在を主張、True 1440p は読み取り専用定数を書き換える。GTA6-FM が注目されるのは<b>他に合わせて適応する唯一の payload</b> だから（まず検出し、それから戦略を決める）。' },
+  ko:{ tab:'PS5 충돌도', meta:'누가 어느 메모리를 차지하고, 어떤 패치가 함께 실행될 수 없는지 ｜ 각 README 기반',
+      head:{r:'자원 / 조합', who:'점유자 / 상대', note:'설명'},
+      secA:'① 점유 자원', secB:'② 조합 호환',
+      legend:'✅ 공존 가능 ｜ ⚠️ 조건부 ｜ ❌ 동시 불가',
+      note:'결론: PS5 측의 진짜 제약은 기능이 아니라 <b>주소와 포트 쟁탈</b>이다. MVFG는 BSS와 cave 두 구간을 점유하고, VI-Patch는 포트 47991로 존재를 알리며, True 1440p는 읽기 전용 상수를 고친다. GTA6-FM이 주목받는 이유는 <b>다른 payload에 맞춰 적응하는 유일한 payload</b>이기 때문이다(먼저 감지하고 전략을 정한다).' }
+};
+const MT = () => MAPT[lang] || MAPT.en;
+
+function renderMap(){
+  const t = MT();
+  document.getElementById('mapMeta').textContent = t.meta;
+  document.getElementById('mapNote').innerHTML = t.note;
+  document.getElementById('mapHead').innerHTML =
+    '<th>' + t.head.r + '</th><th>' + t.head.who + '</th><th>' + t.head.note + '</th>';
+  const band = (txt) => '<tr class="bandrow"><td colspan="3" style="background:#1b2430;color:#9fb3c8;font-weight:700;letter-spacing:.04em">' + txt + '</td></tr>';
+  const colA = { shared:'#8ab4f8', owned:'#e8d48a', signal:'#b58ef0' };
+  let html = band(t.secA);
+  for (const r of PS5_RES) {
+    html += '<tr>' +
+      '<td><span style="font-family:var(--font-mono);font-size:11px;color:' + (colA[r.kind]||'#cfe3ff') + '">' + r.r + '</span></td>' +
+      '<td><b>' + r.who + '</b></td>' +
+      '<td style="font-size:12px;color:#b9c6d4">' + r.note + '</td></tr>';
+  }
+  html += band(t.secB);
+  const badge = v => v === 'ok' ? '<span style="color:#8ef0b4;font-weight:700">✅ ' + t.legend.split('｜')[0].trim() + '</span>'
+                    : v === 'warn' ? '<span style="color:#e8d48a;font-weight:700">⚠️ ' + t.legend.split('｜')[1].trim() + '</span>'
+                    : '<span style="color:#ffb4b4;font-weight:700">❌ ' + t.legend.split('｜')[2].trim() + '</span>';
+  for (const pr of PS5_PAIRS) {
+    html += '<tr>' +
+      '<td><b>' + pr.a + '</b><br><span style="font-size:11px;color:#7d8794">+ ' + pr.b + '</span></td>' +
+      '<td>' + badge(pr.v) + '</td>' +
+      '<td style="font-size:12px;color:#b9c6d4">' + pr.note + '</td></tr>';
+  }
+  document.getElementById('mapBody').innerHTML = html;
+}
 
 /* --------------------------- 发布规范度 --------------------------- */
 const RIG = [
@@ -1160,9 +1250,11 @@ document.getElementById('tabs').addEventListener('click', e => {
   document.getElementById('viewLeap').hidden = view !== 'leap';
   document.getElementById('viewLow').hidden = view !== 'lowvram';
   document.getElementById('viewRig').hidden = view !== 'rigor';
+  document.getElementById('viewMap').hidden = view !== 'ps5map';
   if (view === 'lab'){ if (!labRows) loadLab(); else renderLab(); }
   if (view === 'lowvram') renderLow();
   if (view === 'rigor') renderRig();
+  if (view === 'ps5map') renderMap();
   if (view === 'game') renderGame();
 });
 document.getElementById('labHead').addEventListener('click', e => {
