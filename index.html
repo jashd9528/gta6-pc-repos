@@ -353,6 +353,8 @@ const SRC = '<a href="https://portwatch-vi.xyz/" target="_blank" rel="noopener">
 const SNAP = '2026-12-02 21:40';
 
 const DLMAP = {
+  'ZiZc3/VI-Patch':                   'v1.9.1 · vi-patch.elf 956 KB / XML 18 KB',
+  'Lilpez/LPZ-Framegen':              'v1.3.1 · lpz_framegen.elf 4.8 MB',
   'mastersword64/GTA6-FM':            'v2.1 · 662 KB · gta6fm.elf',
   'ReTerryDavis/ReVIctory':           'v0.2.0 · 168.0 MB · victory.exe',
   'larpxiaohu/victory-xiaohu':        'v1.9.21 · 8.7 MB · Xiaohu-Victory-Nvidia-v1.9.21.zip',
@@ -414,6 +416,26 @@ const DATA = [
       ja:"脱獄 PS5 の GTA VI に**カスタムラジオ**を追加（ネットラジオ＋ローカル音楽、35 局以上）。要点は**他ペイロードとの共存**：MVFG の `/data/ps5-fg-mvfg` を検出すると BSS ではなく遊休局をハイジャック。VI-Patch はロックポート **47991** で判別し cave を再利用。**README なし・ライセンスなし・ハッシュなし**。7 時間前に作成、3 時間で 3 版。",
       ko:"탈옥 PS5의 GTA VI에 **커스텀 라디오** 추가(인터넷 라디오+로컬 음악, 35개 이상 내장). 핵심은 **다른 payload와의 공존**: MVFG의 `/data/ps5-fg-mvfg`를 감지하면 BSS 대신 유휴 방송국을 하이재킹. VI-Patch는 락 포트 **47991**로 식별해 cave 재사용. **README 없음·라이선스 없음·해시 없음**. 7시간 전 생성, 3시간에 3개 버전."},
    t:{zh:["payload 共存","无许可证","3 版/3 小时"], en:["payload coexistence","no licence","3 releases/3h"], ja:["payload 共存","ライセンスなし","3 版/3 時間"], ko:["payload 공존","라이선스 없음","3버전/3시간"]}},
+  {n:"VI-Patch", o:"ZiZc3", s:1126, p:"12-02 04:20", c:"ps5", hot:{zh:"PS5 中枢", en:"PS5 hub", ja:"PS5 中枢", ko:"PS5 중추"},
+   d:{zh:"**PS5 侧真正的核心**：25+ 个游戏补丁（解锁帧率 / 60 / 40 FPS / 1080p / 720p / 超宽 21:9·32:9 / 天气修复 / 第一人称 / 自由相机 / 陀螺仪瞄准 / 隐藏设置 / 去衣物 / 关闭景深·泛光·镜头光晕·动态模糊 / Custom 电台 / 换脸…）。两种运行方式：**XML**（配 PS Patch System）**或** payload（`vi-patch.elf`），**二者不可同时用**。v1.9.1 下载：elf 4,616 / XML 3,975。",
+      en:"**The real centre of the PS5 side**: 25+ game patches (unlock FPS / 60 / 40 FPS / 1080p / 720p / ultrawide 21:9 and 32:9 / weather fix / first person / freecam / gyro aim / hidden settings / no clothing / no DOF, bloom, lens flare, motion blur / Custom radio / face swaps and more). Two ways to run: **XML** (with PS Patch System) **or** the payload (`vi-patch.elf`) — **never both**. v1.9.1 downloads: elf 4,616 / XML 3,975.",
+      ja:"**PS5 側の真の中枢**：25 以上のゲームパッチ（FPS 解除 / 60 / 40 FPS / 1080p / 720p / ウルトラワイド 21:9・32:9 / 天候修正 / 一人称 / フリーカメラ / ジャイロ照準 / 隠し設定 / 服を脱ぐ / DOF・ブルーム・レンズフレア・モーションブラー除去 / Custom ラジオ / 顔差し替え 等）。実行方式は **XML**（PS Patch System 併用）か payload（`vi-patch.elf`）の**どちらか一方のみ**。v1.9.1 の DL：elf 4,616 / XML 3,975。",
+      ko:"**PS5 측의 진짜 중추**: 25개 이상의 게임 패치(FPS 해제 / 60 / 40 FPS / 1080p / 720p / 울트라와이드 21:9·32:9 / 날씨 수정 / 1인칭 / 프리캠 / 자이로 조준 / 숨겨진 설정 / 옷 제거 / DOF·블룸·렌즈플레어·모션블러 제거 / Custom 라디오 / 얼굴 교체 등). 실행 방식은 **XML**(PS Patch System 병용) 또는 payload(`vi-patch.elf`) **둘 중 하나만**. v1.9.1 DL: elf 4,616 / XML 3,975."},
+   t:{zh:["25+ 补丁","XML 或 payload","无许可证"], en:["25+ patches","XML or payload","no licence"], ja:["25+ パッチ","XML か payload","ライセンスなし"], ko:["25+ 패치","XML 또는 payload","라이선스 없음"]}},
+
+  {n:"LPZ-Framegen", o:"Lilpez", s:484, p:"12-02 12:29", c:"ps5", hot:{zh:"30→60 帧生成", en:"30→60 framegen", ja:"30→60 フレーム生成", ko:"30→60 프레임 생성"},
+   d:{zh:"**越狱 PS5 上的帧生成**：用 **MihawkGen + Guard** 把 30 帧补到 60。GPL-3.0。v1.3.1 发布 `lpz_framegen.elf`（4.8 MB，下载 4,365）与 `LPZ-Lossless-Builder.zip`（1.9 MB）。它是 LPZ VM-Patch 组合包的底座。",
+      en:"**Frame generation on a jailbroken PS5**: uses **MihawkGen + Guard** to take 30 to 60 fps. GPL-3.0. v1.3.1 ships `lpz_framegen.elf` (4.8 MB, 4,365 downloads) and `LPZ-Lossless-Builder.zip` (1.9 MB). It is the base of the LPZ VM-Patch bundle.",
+      ja:"**脱獄 PS5 でのフレーム生成**：**MihawkGen + Guard** で 30 → 60 fps。GPL-3.0。v1.3.1 は `lpz_framegen.elf`（4.8 MB、DL 4,365）と `LPZ-Lossless-Builder.zip`（1.9 MB）を配布。LPZ VM-Patch 統合版の土台。",
+      ko:"**탈옥 PS5 프레임 생성**: **MihawkGen + Guard**로 30 → 60 fps. GPL-3.0. v1.3.1은 `lpz_framegen.elf`(4.8 MB, DL 4,365)와 `LPZ-Lossless-Builder.zip`(1.9 MB) 배포. LPZ VM-Patch 통합판의 토대."},
+   t:{zh:["帧生成","GPL-3.0","MihawkGen"], en:["framegen","GPL-3.0","MihawkGen"], ja:["フレーム生成","GPL-3.0","MihawkGen"], ko:["프레임 생성","GPL-3.0","MihawkGen"]}},
+
+  {n:"PS Patch System", o:"illusionyy", s:478, p:"10-11 03:33", c:"ps5", hot:{zh:"补丁运行器", en:"Patch runner", ja:"パッチ実行者", ko:"패치 러너"},
+   d:{zh:"PS4/PS5 通用补丁系统（Apache-2.0，2026-06 起就在维护）。VI-Patch 的 **XML 版就靠它加载**。`patch-bundle-loader-prospero.elf` 累计下载 **17,003 次** —— PS5 侧下载量最大的一个组件。",
+      en:"A general PS4/PS5 patching system (Apache-2.0, maintained since June 2026). It is what loads **VI-Patch's XML edition**. `patch-bundle-loader-prospero.elf` has **17,003 downloads** — the most-downloaded component on the PS5 side.",
+      ja:"PS4/PS5 汎用パッチシステム（Apache-2.0、2026-06 から継続）。**VI-Patch の XML 版はこれで読み込む**。`patch-bundle-loader-prospero.elf` は累計 **17,003 DL** で PS5 側最大。",
+      ko:"PS4/PS5 범용 패치 시스템(Apache-2.0, 2026-06부터 유지). **VI-Patch의 XML 판을 이걸로 로드**. `patch-bundle-loader-prospero.elf` 누적 **17,003 DL**로 PS5 측 최대."},
+   t:{zh:["XML 加载器","Apache-2.0","17k 下载"], en:["XML loader","Apache-2.0","17k downloads"], ja:["XML ローダー","Apache-2.0","17k DL"], ko:["XML 로더","Apache-2.0","17k DL"]}},
 
   {n:"LPZ VM-Patch", o:"iMaxzy", s:0, p:"12-03 07:36", c:"ps5", hot:{zh:"合体补丁", en:"Combined patch", ja:"統合パッチ", ko:"통합 패치"},
    d:{zh:"把 **LPZ 帧生成 + VI-Patch 合成一个 payload**，VI-Patch 的所有选项搬进 LPZ 的游戏内菜单。自己构建补丁，署名齐全。针对游戏版本 **01.002.001**。",
