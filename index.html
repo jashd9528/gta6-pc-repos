@@ -56,6 +56,8 @@
   .btn{font-size:12.5px;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:#0f151c;color:#cfe0f2;cursor:pointer;font-family:inherit}
   .btn:hover{border-color:var(--acc2);color:#fff}
   .btn.primary{border-color:rgba(96,165,250,.5);background:rgba(96,165,250,.12)}
+  .ribbon-dead{background:rgba(239,68,68,.16);color:#ffb4b4;border:1px solid rgba(239,68,68,.45);border-top:none}
+  .card.dead-card .name{text-decoration:line-through;opacity:.7}
   .ribbon{position:absolute;top:-1px;right:14px;font-size:11px;padding:2px 8px;border-radius:0 0 8px 8px;
           background:rgba(74,222,128,.16);color:#b9f6cf;border:1px solid rgba(74,222,128,.35);border-top:none}
   .empty{color:var(--dim);text-align:center;padding:40px 0}
@@ -351,8 +353,9 @@ const DATA = [
   {n:"xcl", o:"xcl-dev", s:8902, p:"11-30 11:58", c:"core",
    d:{zh:"兼容层主流分支，RTX 5090 上实测 5–10 fps。", en:"Main compatibility-layer branch; 5–10 fps measured on an RTX 5090.", ja:"互換レイヤの主流ブランチ。RTX 5090 で実測 5〜10 fps。", ko:"호환 계층 주류 브랜치. RTX 5090에서 실측 5–10 fps."},
    t:{zh:["NVIDIA","DirectStorage"], en:["NVIDIA","DirectStorage"], ja:["NVIDIA","DirectStorage"], ko:["NVIDIA","DirectStorage"]}},
-  {n:"VIctory-NVIDIA", o:"trustno1-coder", s:10202, p:"11-29 22:54", c:"core", hot:{zh:"首选", en:"Top pick", ja:"一押し", ko:"최우선"},
-   d:{zh:"NVIDIA 主线，最新 v2026.11.29.05；光追 RTX 5070 上 25+ fps，下载 6.3 万。", en:"NVIDIA mainline, latest v2026.11.29.05; 25+ fps with RT on an RTX 5070, 63k downloads.", ja:"NVIDIA 主力、最新 v2026.11.29.05。RTX 5070 でレイトレ有効 25 fps 以上、DL 6.3 万。", ko:"NVIDIA 주력, 최신 v2026.11.29.05. RTX 5070에서 레이트레이싱 25 fps 이상, 다운로드 6.3만."},
+  {n:"VIctory-NVIDIA", o:"trustno1-coder", s:10202, p:"11-29 22:54", c:"core", dead:true,
+   hot:{zh:"⚠ 已被 DMCA", en:"⚠ DMCA'd", ja:"⚠ DMCA 対象", ko:"⚠ DMCA 됨"},
+   d:{zh:"NVIDIA 主线。**12-02 被 DMCA 下架（HTTP 451）**，Release 链接已死。生前 21 fps / 6.5 万下载；306 个 fork 或有存活副本，自行甄别。", en:"NVIDIA mainline. **DMCA-takedown on Dec 2 (HTTP 451)** — release links are dead. In its life: 21 fps / 65k downloads; among 306 forks some may still hold copies — verify before use.", ja:"NVIDIA 主力。**12-02 に DMCA で削除（HTTP 451）**、Release リンクは無効。生前 21 fps / DL 6.5 万。フォーク 306 に残存コピーの可能性あり、使用前要確認。", ko:"NVIDIA 주력. **12-02 DMCA로 삭제(HTTP 451)**, Release 링크 무효. 생전 21 fps / 다운로드 6.5만. 306개 포크에 사본 존재 가능, 사용 전 확인 필요."},
    t:{zh:["主线","光追","键鼠"], en:["mainline","ray tracing","KBM"], ja:["主力","レイトレ","キーボード対応"], ko:["주력","레이트레이싱","키보드 지원"]}},
   {n:"victory-fork", o:"fxceless", s:3399, p:"11-28 13:25", c:"core",
    d:{zh:"序章 + 首个船任务 7.5–8.5 fps（i7-14700KF / RTX 4070）。", en:"Prologue + first boat mission at 7.5–8.5 fps (i7-14700KF / RTX 4070).", ja:"プロローグ＋最初のボート任務で 7.5〜8.5 fps（i7-14700KF / RTX 4070）。", ko:"프롤로그＋첫 보트 임무 7.5–8.5 fps (i7-14700KF / RTX 4070)."},
@@ -641,9 +644,9 @@ function render(){
   for(const x of list){
     const url = `https://github.com/${x.o}/${x.n}`;
     const el = document.createElement('div');
-    el.className = 'card';
+    el.className = 'card' + (x.dead ? ' dead-card' : '');
     el.innerHTML = `
-      ${x.hot ? `<div class="ribbon">${x.hot[lang] || x.hot.en}</div>` : ''}
+      ${x.hot ? `<div class="ribbon ${x.dead ? 'ribbon-dead' : ''}">${x.hot[lang] || x.hot.en}</div>` : ''}
       <div class="top">
         <div>
           <div class="name">${x.n}</div>
@@ -655,14 +658,14 @@ function render(){
       <div class="tags">
         <span class="tag">${L().cats[x.c]}</span>
         ${(x.t[lang] || x.t.en).map(t=>`<span class="tag">${t}</span>`).join('')}
-${DLMAP[x.o + '/' + x.n] ? `<span class="tag" style="border-color:#3a4a5c;color:#cfe3ff">${DLMAP[x.o + '/' + x.n]}</span>` : ''}
+${(!x.dead && DLMAP[x.o + '/' + x.n]) ? `<span class="tag" style="border-color:#3a4a5c;color:#cfe3ff">${DLMAP[x.o + '/' + x.n]}</span>` : ''}
       </div>
       ${HASHMAP[x.o + '/' + x.n] ? (()=>{const _h=HASHMAP[x.o + '/' + x.n];return `<div class="hashrow ${_h.stale?'stale':''}"><span class="addrlbl">${L().hashLabel} ${_h.v}${_h.stale?' · '+L().staleNote:''}</span><code>${_h.h}</code><button class="btn" data-copy="${_h.h}">${L().copyHash}</button></div>`;})() : ''}
       <div class="foot">
         <span class="dot ${isActive(x.p) ? 'live' : 'warm'}"></span>
         <span class="pushed">${L().pushed} ${x.p}</span>
         <span class="btns">
-          ${DLMAP[x.o + '/' + x.n] ? `<button class="btn primary" data-dl="https://github.com/${x.o}/${x.n}/releases/latest">${L().download}</button>` : ''}
+          ${(!x.dead && DLMAP[x.o + '/' + x.n]) ? `<button class="btn primary" data-dl="https://github.com/${x.o}/${x.n}/releases/latest">${L().download}</button>` : ''}
           <button class="btn" data-open="${url}">${L().open}</button>
           <button class="btn" data-copy="git clone https://github.com/${x.o}/${x.n}.git">${L().clone}</button>
         </span>
@@ -1048,6 +1051,8 @@ loadLab();
 </script>
 </body>
 </html>
+
+
 
 
 
