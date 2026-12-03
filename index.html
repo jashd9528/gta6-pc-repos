@@ -330,6 +330,7 @@ const SRC = '<a href="https://portwatch-vi.xyz/" target="_blank" rel="noopener">
 const SNAP = '2026-12-02 21:40';
 
 const DLMAP = {
+  'tyr0nsur/Darner':                  '官方发布在 CodeFloe · 见卡片打开',
   'DoubleGhosty/cool_fox':            'v2026.12.02.01 · 4.2 MB · cool_fox-windows-x64.zip',
   'readmet3xt-lab/foxhound':          'v0.8.2 · 4.3 MB · foxhound-windows-x64.zip',
   'eikkapine/victory-amd':            'v2026.11.30.8 · 58.4 MB · VIctory-AMD-v2026.11.30.8.zip',
@@ -356,6 +357,12 @@ const DATA = [
    hot:{zh:"⚠ 已被 DMCA", en:"⚠ DMCA'd", ja:"⚠ DMCA 対象", ko:"⚠ DMCA 됨"},
    d:{zh:"NVIDIA 主线。**12-02 被 DMCA 下架（HTTP 451）**，Release 链接已死。生前 21 fps / 6.5 万下载；306 个 fork 或有存活副本，自行甄别。", en:"NVIDIA mainline. **DMCA-takedown on Dec 2 (HTTP 451)** — release links are dead. In its life: 21 fps / 65k downloads; among 306 forks some may still hold copies — verify before use.", ja:"NVIDIA 主力。**12-02 に DMCA で削除（HTTP 451）**、Release リンクは無効。生前 21 fps / DL 6.5 万。フォーク 306 に残存コピーの可能性あり、使用前要確認。", ko:"NVIDIA 주력. **12-02 DMCA로 삭제(HTTP 451)**, Release 링크 무효. 생전 21 fps / 다운로드 6.5만. 306개 포크에 사본 존재 가능, 사용 전 확인 필요."},
    t:{zh:["主线","光追","键鼠"], en:["mainline","ray tracing","KBM"], ja:["主力","レイトレ","キーボード対応"], ko:["주력","레이트레이싱","키보드 지원"]}},
+  {n:"Darner", o:"tyr0nsur", s:181, p:"12-03 02:00", c:"core", hot:{zh:"TMCA 续命作", en:"Post-DMCA heir", ja:"DMCA 後の継承", ko:"DMCA 이후 계승"},
+   d:{zh:"**VIctory-NVIDIA 被 DMCA 后的续命项目**：同作者迁到 **CodeFloe**（`codefloe.com/TrustNo1/Darner`）改名 Darner，此 GitHub 仓是**每小时同步的镜像**。BuildWatch 实测 **78% / verified / 26 fps**，画面一致性很好、无崩溃、F1 设置界面、键鼠支持。弱点：射击时掉到 4–5 fps，密集区驾驶掉帧。",
+      en:"**The post-DMCA successor to VIctory-NVIDIA**: the same author moved to **CodeFloe** (`codefloe.com/TrustNo1/Darner`) and renamed it Darner; this GitHub repo is an **hourly-synced mirror**. BuildWatch measures **78% / verified / 26 fps** — very good visual parity, no crashes, an F1 settings UI and keyboard/mouse. Weak spots: drops to 4–5 fps while shooting, and frame drops driving through dense areas.",
+      ja:"**VIctory-NVIDIA の DMCA 後の継承プロジェクト**。同一作者が **CodeFloe**（`codefloe.com/TrustNo1/Darner`）へ移り Darner に改名。この GitHub リポジトリは**毎時同期のミラー**。BuildWatch 実測 **78% / verified / 26 fps**、画面一致度が高くクラッシュなし、F1 設定 UI、キーボード・マウス対応。弱点は射撃時に 4〜5 fps まで低下、密集地の運転でフレーム落ち。",
+      ko:"**VIctory-NVIDIA의 DMCA 이후 계승 프로젝트**. 동일 작성자가 **CodeFloe**(`codefloe.com/TrustNo1/Darner`)로 옮겨 Darner로 개명. 이 GitHub 저장소는 **매시간 동기화되는 미러**. BuildWatch 실측 **78% / verified / 26 fps**, 화면 일치도 높음, 크래시 없음, F1 설정 UI, 키보드·마우스 지원. 약점: 사격 시 4~5 fps로 하락, 밀집 지역 주행 시 프레임 드랍."},
+   t:{zh:["DMCA 续命","CodeFloe 官方","每小时镜像"], en:["post-DMCA","CodeFloe official","hourly mirror"], ja:["DMCA 後","CodeFloe 公式","毎時ミラー"], ko:["DMCA 이후","CodeFloe 공식","매시간 미러"]}},
   {n:"victory-fork", o:"fxceless", s:3399, p:"11-28 13:25", c:"core",
    d:{zh:"序章 + 首个船任务 7.5–8.5 fps（i7-14700KF / RTX 4070）。", en:"Prologue + first boat mission at 7.5–8.5 fps (i7-14700KF / RTX 4070).", ja:"プロローグ＋最初のボート任務で 7.5〜8.5 fps（i7-14700KF / RTX 4070）。", ko:"프롤로그＋첫 보트 임무 7.5–8.5 fps (i7-14700KF / RTX 4070)."},
    t:{zh:["派生","入门"], en:["fork","starter"], ja:["派生","入門"], ko:["포크","입문"]}},
@@ -1050,6 +1057,8 @@ loadLab();
 </script>
 </body>
 </html>
+
+
 
 
 
