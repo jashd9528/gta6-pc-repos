@@ -331,6 +331,7 @@ const SRC = '<a href="https://portwatch-vi.xyz/" target="_blank" rel="noopener">
 const SNAP = '2026-12-02 21:40';
 
 const DLMAP = {
+  'larpxiaohu/victory-xiaohu':        'v1.9.21 · 8.7 MB · Xiaohu-Victory-Nvidia-v1.9.21.zip',
   'tyr0nsur/Darner':                  'v2026.12.02.02 · 19.0 MB · darner.exe',
   'DoubleGhosty/cool_fox':            'v2026.12.02.01 · 4.2 MB · cool_fox-windows-x64.zip',
   'readmet3xt-lab/foxhound':          'v0.8.2 · 4.3 MB · foxhound-windows-x64.zip',
@@ -370,6 +371,12 @@ const DATA = [
       ja:"**Eikkapine の第 2 プロジェクト**（既存の AMD 主力も継続）。**安定したフレームタイム**が主眼で、**NVIDIA 6.7 MB / AMD 58.5 MB** の 2 本立て。解凍して `jaxe Launcher.cmd` を実行し自分のゲームフォルダを選ぶだけ。NVIDIA 担当は **toto**、A カードは `amd` ブランチ。",
       ko:"**Eikkapine의 두 번째 프로젝트**(기존 AMD 주력도 유지). **안정적인 프레임 타임**이 핵심이며 **NVIDIA 6.7 MB / AMD 58.5 MB** 두 패키지로 배포. 압축 해제 후 `jaxe Launcher.cmd` 실행 → 자기 게임 폴더 선택. NVIDIA 담당은 **toto**, AMD는 `amd` 브랜치."},
    t:{zh:["双包发布","帧时间优先","GPL-3.0"], en:["dual package","frame pacing","GPL-3.0"], ja:["2 本立て","フレームタイム","GPL-3.0"], ko:["이중 패키지","프레임 타임","GPL-3.0"]}},
+  {n:"Xiaohu VIctory", o:"larpxiaohu", s:21, p:"12-03 04:15", c:"fork", hot:{zh:"DMCA 后复活", en:"Post-DMCA fork", ja:"DMCA 後の復活", ko:"DMCA 이후 부활"},
+   d:{zh:"**VIctory-NVIDIA 被删后 5 小时出现的新 fork**（账号 12-02 才建）。7 个半小时发了 **7 个版本**（v1.9.15→v1.9.21）。发布说明写到**根因级**（如“两个地形 shader 对 infinity 的处理”），并附 **ZIP SHA-256 + 签名密钥指纹** —— 这个规范度在整个圈子里极少见。需自备 dump。",
+      en:"**A new fork that appeared 5 hours after VIctory-NVIDIA was taken down** (account created Dec 2). **Seven releases in 7.5 hours** (v1.9.15→v1.9.21). Its notes reach root-cause level (\"two terrain shaders' handling of infinity\") and ship **ZIP SHA-256 plus a signing-key fingerprint** — a level of rigour that is rare in this scene. You supply your own dump.",
+      ja:"**VIctory-NVIDIA 削除から 5 時間後に現れた新フォーク**（アカウントは 12-02 作成）。7 時間半で **7 リリース**（v1.9.15→v1.9.21）。説明は根本原因レベル（「2 つの地形シェーダーの infinity 処理」）で、**ZIP の SHA-256 と署名鍵フィンガープリント**付き。この界隈では異例の厳格さ。dump は自前。",
+      ko:"**VIctory-NVIDIA 삭제 5시간 후 등장한 새 포크**(계정은 12-02 생성). 7시간 반 동안 **7개 릴리스**(v1.9.15→v1.9.21). 설명이 근본 원인 수준(두 지형 셰이더의 infinity 처리)이며 **ZIP SHA-256 + 서명 키 지문**을 첨부. 이 생태계에서 보기 드문 엄격함. dump는 본인 준비."},
+   t:{zh:["DMCA 后复活","7 版本/7.5 小时","有签名哈希"], en:["post-DMCA","7 releases/7.5h","signed hash"], ja:["DMCA 後","7 版/7.5 時間","署名ハッシュ"], ko:["DMCA 이후","7버전/7.5시간","서명 해시"]}},
   {n:"victory-fork", o:"fxceless", s:3399, p:"11-28 13:25", c:"core",
    d:{zh:"序章 + 首个船任务 7.5–8.5 fps（i7-14700KF / RTX 4070）。", en:"Prologue + first boat mission at 7.5–8.5 fps (i7-14700KF / RTX 4070).", ja:"プロローグ＋最初のボート任務で 7.5〜8.5 fps（i7-14700KF / RTX 4070）。", ko:"프롤로그＋첫 보트 임무 7.5–8.5 fps (i7-14700KF / RTX 4070)."},
    t:{zh:["派生","入门"], en:["fork","starter"], ja:["派生","入門"], ko:["포크","입문"]}},
@@ -1060,6 +1067,8 @@ loadLab();
 </script>
 </body>
 </html>
+
+
 
 
 
