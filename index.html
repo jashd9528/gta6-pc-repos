@@ -178,6 +178,7 @@
     <button class="tab" data-view="trend"></button>
     <button class="tab" data-view="leap"></button>
     <button class="tab" data-view="lowvram"></button>
+    <button class="tab" data-view="rigor"></button>
   </div>
   <div id="viewRepos">
   <div class="grid" id="grid"></div>
@@ -248,6 +249,16 @@
       </table>
     </div>
     <div class="labnote" id="lowNote"></div>
+  </div>
+  <div id="viewRig" hidden>
+    <div class="labbar"><div class="labmeta" id="rigMeta"></div></div>
+    <div class="tablewrap">
+      <table class="labtable">
+        <thead><tr id="rigHead"></tr></thead>
+        <tbody id="rigBody"></tbody>
+      </table>
+    </div>
+    <div class="labnote" id="rigNote"></div>
   </div>
 </main>
 
@@ -331,6 +342,7 @@ const SRC = '<a href="https://portwatch-vi.xyz/" target="_blank" rel="noopener">
 const SNAP = '2026-12-02 21:40';
 
 const DLMAP = {
+  'ReTerryDavis/ReVIctory':           'v0.2.0 · 168 MB · victory.exe + 50 MB pdb',
   'larpxiaohu/victory-xiaohu':        'v1.9.21 · 8.7 MB · Xiaohu-Victory-Nvidia-v1.9.21.zip',
   'tyr0nsur/Darner':                  'v2026.12.02.02 · 19.0 MB · darner.exe',
   'DoubleGhosty/cool_fox':            'v2026.12.02.01 · 4.2 MB · cool_fox-windows-x64.zip',
@@ -366,10 +378,10 @@ const DATA = [
       ko:"**VIctory-NVIDIA의 DMCA 이후 계승 프로젝트**. 동일 작성자가 **CodeFloe**(`codefloe.com/TrustNo1/Darner`)로 옮겨 Darner로 개명. 이 GitHub 저장소는 **매시간 동기화되는 미러**(CodeFloe 공식: ★98 / 38 fork / 117 issue, Release 3개). **Fluxer 커뮤니티 20,279명 / 2,569 온라인**(exe 배포 채널). BuildWatch 실측 **78% / verified / 26 fps**, 화면 일치도 높음, 크래시 없음, F1 설정 UI, 키보드·마우스 지원. 약점: 사격 시 4~5 fps로 하락, 밀집 지역 주행 시 프레임 드랍."},
    t:{zh:["DMCA 续命","CodeFloe 官方","每小时镜像"], en:["post-DMCA","CodeFloe official","hourly mirror"], ja:["DMCA 後","CodeFloe 公式","毎時ミラー"], ko:["DMCA 이후","CodeFloe 공식","매시간 미러"]}},
   {n:"jaxe", o:"eikkapine", s:1030, p:"12-03 03:10", c:"core", hot:{zh:"新主力", en:"New mainline", ja:"新主力", ko:"새 주력"},
-   d:{zh:"**Eikkapine 的第二个项目**（作者原有的 AMD 主线仍在）。主打**稳定帧时间**，一次发两个包：**NVIDIA 6.7 MB / AMD 58.5 MB**。解压后跑 `jaxe Launcher.cmd`，选自己的游戏目录即可。NVIDIA 部分署名 **toto**；A 卡走 `amd` 分支。",
-      en:"**Eikkapine's second project** (their original AMD mainline still runs). Focused on **stable frame pacing**, shipping two packages at once: **NVIDIA 6.7 MB / AMD 58.5 MB**. Unzip, run `jaxe Launcher.cmd`, pick your own game folder. The NVIDIA work is credited to **toto**; AMD cards use the `amd` branch.",
-      ja:"**Eikkapine の第 2 プロジェクト**（既存の AMD 主力も継続）。**安定したフレームタイム**が主眼で、**NVIDIA 6.7 MB / AMD 58.5 MB** の 2 本立て。解凍して `jaxe Launcher.cmd` を実行し自分のゲームフォルダを選ぶだけ。NVIDIA 担当は **toto**、A カードは `amd` ブランチ。",
-      ko:"**Eikkapine의 두 번째 프로젝트**(기존 AMD 주력도 유지). **안정적인 프레임 타임**이 핵심이며 **NVIDIA 6.7 MB / AMD 58.5 MB** 두 패키지로 배포. 압축 해제 후 `jaxe Launcher.cmd` 실행 → 자기 게임 폴더 선택. NVIDIA 담당은 **toto**, AMD는 `amd` 브랜치."},
+   d:{zh:"**eikkapine/victory-amd 改名而来**（同一仓库 id 1474496243，★1,043 是继承的）。主打**稳定帧时间**，一次发两个包：**NVIDIA 6.7 MB / AMD 58.5 MB**。解压后跑 `jaxe Launcher.cmd`，选自己的游戏目录即可。NVIDIA 部分署名 **toto**；A 卡走 `amd` 分支。",
+      en:"**The renamed eikkapine/victory-amd** (same repo id 1474496243; the 1,043 stars were inherited). Focused on **stable frame pacing**, shipping two packages at once: **NVIDIA 6.7 MB / AMD 58.5 MB**. Unzip, run `jaxe Launcher.cmd`, pick your own game folder. The NVIDIA work is credited to **toto**; AMD cards use the `amd` branch.",
+      ja:"**eikkapine/victory-amd の改名**（同一リポジトリ id 1474496243、★1,043 は引き継ぎ）。**安定したフレームタイム**が主眼で、**NVIDIA 6.7 MB / AMD 58.5 MB** の 2 本立て。解凍して `jaxe Launcher.cmd` を実行し自分のゲームフォルダを選ぶだけ。NVIDIA 担当は **toto**、A カードは `amd` ブランチ。",
+      ko:"**eikkapine/victory-amd 리네임**(동일 저장소 id 1474496243, ★1,043 상속). **안정적인 프레임 타임**이 핵심이며 **NVIDIA 6.7 MB / AMD 58.5 MB** 두 패키지로 배포. 압축 해제 후 `jaxe Launcher.cmd` 실행 → 자기 게임 폴더 선택. NVIDIA 담당은 **toto**, AMD는 `amd` 브랜치."},
    t:{zh:["双包发布","帧时间优先","GPL-3.0"], en:["dual package","frame pacing","GPL-3.0"], ja:["2 本立て","フレームタイム","GPL-3.0"], ko:["이중 패키지","프레임 타임","GPL-3.0"]}},
   {n:"Xiaohu VIctory", o:"larpxiaohu", s:21, p:"12-03 04:15", c:"fork", hot:{zh:"DMCA 后复活", en:"Post-DMCA fork", ja:"DMCA 後の復活", ko:"DMCA 이후 부활"},
    d:{zh:"**VIctory-NVIDIA 被删后 5 小时出现的新 fork**（账号 12-02 才建）。7 个半小时发了 **7 个版本**（v1.9.15→v1.9.21）。发布说明写到**根因级**（如“两个地形 shader 对 infinity 的处理”），并附 **ZIP SHA-256 + 签名密钥指纹** —— 这个规范度在整个圈子里极少见。需自备 dump。",
@@ -389,7 +401,9 @@ const DATA = [
   {n:"foxhound", o:"readmet3xt-lab", s:571, p:"11-30 08:02", c:"core", hot:{zh:"开箱即用", en:"Turnkey", ja:"すぐ使える", ko:"바로 사용"},
    d:{zh:"NVIDIA 专用 fork，预编译 4.31 MB；默认 DLSS Balanced + 30 fps；仅 Win11、32 GB 内存。", en:"NVIDIA-only fork with a 4.31 MB prebuilt; defaults to DLSS Balanced + 30 fps; Windows 11, 32 GB RAM.", ja:"NVIDIA 専用フォーク。ビルド済み 4.31 MB、既定は DLSS Balanced + 30 fps。Windows 11・32 GB 必須。", ko:"NVIDIA 전용 포크. 사전 빌드 4.31 MB, 기본 DLSS Balanced + 30 fps. Windows 11, 32 GB 필요."},
    t:{zh:["预编译","DLSS","帧生成"], en:["prebuilt","DLSS","frame gen"], ja:["ビルド済み","DLSS","フレーム生成"], ko:["사전 빌드","DLSS","프레임 생성"]}},
-  {n:"ScarlettPort", o:"ZigZagBoi1", s:1905, p:"11-30 19:23", c:"core", hot:{zh:"自带运行时", en:"Ships a runtime", ja:"ランタイム同梱", ko:"런타임 동봉"},
+  {n:"ScarlettPort", o:"ZigZagBoi1", s:1905, p:"11-30 19:23", c:"core", dead:true,
+   hot:{zh:"⚠ 已被 DMCA", en:"⚠ DMCA takedown", ja:"⚠ DMCA 対象", ko:"⚠ DMCA 삭제"},
+   deadNote:{zh:"12-03 起返回 HTTP 451", en:"HTTP 451 since Dec 3", ja:"12-03 より HTTP 451", ko:"12-03부터 HTTP 451"},
    d:{zh:"包内自带启动器 + 运行时，装好即跑（免编译）；RTX 3060 上站立 16–17 fps、行走 11–13（CPU 瓶颈）。v0.6.0 换到 VIctory-NVIDIA 底座，从 3 fps 提到 16+。",
       en:"Ships its own launcher and runtime — install and run, no compiling. On an RTX 3060: 16–17 fps standing, 11–13 walking (CPU-bound). v0.6.0 rebased on VIctory-NVIDIA: 3 → 16+ fps.",
       ja:"ランチャーとランタイムを同梱し、ビルド不要でそのまま実行。RTX 3060 で立ち 16〜17 fps／歩行 11〜13 fps（CPU 律速）。v0.6.0 で VIctory-NVIDIA ベースに移行し 3 → 16+ fps。",
@@ -984,6 +998,7 @@ function applyLabLabels(){
   document.querySelector('.tab[data-view="lab"]').textContent = LB().tabLab;
   const gtab = document.querySelector('.tab[data-view="game"]'); if (gtab) gtab.textContent = (typeof GG === 'function' ? GG().tab : 'Game files');
   const vtab = document.querySelector('.tab[data-view="lowvram"]'); if (vtab) vtab.textContent = LT().tab;
+  const rtab = document.querySelector('.tab[data-view="rigor"]'); if (rtab) rtab.textContent = RT().tab;
   const ltab = document.querySelector('.tab[data-view="leap"]'); if (ltab) ltab.textContent = (T[lang] || T.en).tabLeap || '3-day leap';
   const lmeta = document.getElementById('leapMeta'); if (lmeta) lmeta.innerHTML = ((T[lang] || T.en).leapMeta || function(){return '';})(LAB_SNAPSHOT.length ? '2026-11-30' : '');
   const lnote = document.getElementById('leapNote'); if (lnote) lnote.textContent = (T[lang] || T.en).leapNote || '';
@@ -993,6 +1008,66 @@ function applyLabLabels(){
   const tnote = document.getElementById('trendNote'); if (tnote) tnote.textContent = (T[lang] || T.en).trendNote || '';
   if (document.getElementById('viewLab') && !document.getElementById('viewLab').hidden) renderLab();
   else if (labRows) renderLab();
+}
+
+
+/* --------------------------- 发布规范度 --------------------------- */
+const RIG = [
+  { n:'Xiaohu VIctory', src:1, rel:'v1.9.21',          shaAsset:0, shaNote:1, lab:0, bw:0, st:'alive' },
+  { n:'MiniVI',         src:1, rel:'v2026.12.03.03',   shaAsset:1, shaNote:0, lab:1, bw:0, st:'alive' },
+  { n:'foxhound',       src:1, rel:'v0.8.2',           shaAsset:0, shaNote:1, lab:1, bw:1, st:'alive' },
+  { n:'Leila',          src:1, rel:'v1.0.0',           shaAsset:0, shaNote:1, lab:1, bw:1, st:'alive' },
+  { n:'ReVIctory',      src:1, rel:'v0.2.0',           shaAsset:0, shaNote:0, lab:1, bw:1, st:'alive' },
+  { n:'jaxe',           src:1, rel:'v2026.12.03.1',    shaAsset:0, shaNote:0, lab:0, bw:0, st:'alive' },
+  { n:'VIctory-xmem',   src:1, rel:'',                 shaAsset:0, shaNote:0, lab:1, bw:1, st:'alive' },
+  { n:'mandy',          src:1, rel:'',                 shaAsset:0, shaNote:0, lab:1, bw:1, st:'alive' },
+  { n:'XValkyrie',      src:1, rel:'0.1.0',            shaAsset:0, shaNote:0, lab:0, bw:0, st:'alive' },
+  { n:'VIctory-NVIDIA', src:1, rel:'',                 shaAsset:0, shaNote:0, lab:0, bw:0, st:'dead' },
+  { n:'ScarlettPort',   src:1, rel:'v0.6.0',           shaAsset:0, shaNote:1, lab:0, bw:0, st:'dead' }
+];
+const RIGT = {
+  zh:{ tab:'规范度', meta:'谁能被独立验证 | ✅=有  ✗=无  ☠=已被 DMCA',
+      note:'读法：三列全绿（<b>源码 + 哈希 + 第三方跑分</b>）的项目目前<b>一个都没有</b>。最接近的是 foxhound / MiniVI / Leila —— 它们各有两绿。VIctory-xmem 与 mandy 源码可读但零发行包，无法核对二进制。',
+      th:{n:'项目', src:'源码', rel:'最新发行', sha:'哈希', lab:'Lab 分', bw:'BW %', v:'证据等级'} },
+  en:{ tab:'Rigor', meta:'What can be independently verified ｜ ✅ = yes  ✗ = no  ☠ = DMCA takedown',
+      note:'How to read: <b>no project has all three green</b> (source + hash + third-party benchmark). Closest are foxhound / MiniVI / Leila with two each. VIctory-xmem and mandy publish source but no binaries, so the shipped code cannot be checked.',
+      th:{n:'Project', src:'Source', rel:'Latest release', sha:'Hash', lab:'Lab', bw:'BW %', v:'Evidence grade'} },
+  ja:{ tab:'規範度', meta:'独立検証できるか ｜ ✅=あり ✗=なし ☠=DMCA 削除',
+      note:'読み方：<b>3 列すべて緑</b>（ソース＋ハッシュ＋第三者スコア）の項目は<b>現時点でゼロ</b>。最も近いのは foxhound / MiniVI / Leila（各 2 列）。VIctory-xmem と mandy はソース公開だがバイナリ未配布のため、実物は照合できない。',
+      th:{n:'プロジェクト', src:'ソース', rel:'最新リリース', sha:'ハッシュ', lab:'Lab', bw:'BW %', v:'証拠等級'} },
+  ko:{ tab:'규범도', meta:'독립 검증 가능 여부 ｜ ✅=있음 ✗=없음 ☠=DMCA 삭제',
+      note:'읽는 법: <b>세 칸 모두 초록</b>(소스+해시+제3자 점수)인 항목은 <b>현재 하나도 없음</b>. 가장 가까운 것은 foxhound / MiniVI / Leila(각 2칸). VIctory-xmem과 mandy는 소스는 공개하지만 바이너리를 배포하지 않아 실물 대조 불가.',
+      th:{n:'프로젝트', src:'소스', rel:'최신 릴리스', sha:'해시', lab:'Lab', bw:'BW %', v:'증거 등급'} }
+};
+const RT = () => RIGT[lang] || RIGT.en;
+const mark = v => v ? '<span style="color:#8ef0b4">✅</span>' : '<span style="color:#7d8794">✗</span>';
+
+function renderRig(){
+  const t = RT();
+  document.getElementById('rigMeta').textContent = t.meta;
+  document.getElementById('rigNote').innerHTML = t.note;
+  document.getElementById('rigHead').innerHTML =
+    ['n','src','rel','sha','lab','bw','v'].map(k => '<th>' + t.th[k] + '</th>').join('');
+  const rows = RIG.slice().sort((a,b) => (b.src+b.shaNote+b.shaAsset+b.lab+b.bw) - (a.src+a.shaNote+a.shaAsset+a.lab+a.bw));
+  document.getElementById('rigBody').innerHTML = rows.map(r => {
+    const sha = (r.shaAsset || r.shaNote) ? '<span style="color:#8ef0b4">✅</span>' + (r.shaAsset ? ' <span class="dim">(.sha256)</span>' : '') : '<span style="color:#7d8794">✗</span>';
+    let grade, gc;
+    const total = r.src + (r.shaAsset || r.shaNote ? 1 : 0) + r.lab + r.bw;
+    if (r.st === 'dead') { grade = '☠ DMCA'; gc = '#ffb4b4'; }
+    else if (total >= 4) { grade = 'A'; gc = '#8ef0b4'; }
+    else if (total === 3) { grade = 'B'; gc = '#cfe3ff'; }
+    else if (total === 2) { grade = 'C'; gc = '#e8d48a'; }
+    else { grade = 'D'; gc = '#ffb4b4'; }
+    return '<tr' + (r.st === 'dead' ? ' class="deadrow"' : '') + '>' +
+      '<td><span class="nm">' + r.n + '</span></td>' +
+      '<td>' + mark(r.src) + '</td>' +
+      '<td>' + (r.rel ? '<span style="font-family:var(--font-mono);font-size:11px">' + r.rel + '</span>' : '<span style="color:#7d8794">—</span>') + '</td>' +
+      '<td>' + sha + '</td>' +
+      '<td>' + mark(r.lab) + '</td>' +
+      '<td>' + mark(r.bw) + '</td>' +
+      '<td><b style="color:' + gc + '">' + grade + '</b></td>' +
+      '</tr>';
+  }).join('');
 }
 
 /* --------------------------- 8 GB 档对比 --------------------------- */
@@ -1049,8 +1124,10 @@ document.getElementById('tabs').addEventListener('click', e => {
   document.getElementById('viewTrend').hidden = view !== 'trend';
   document.getElementById('viewLeap').hidden = view !== 'leap';
   document.getElementById('viewLow').hidden = view !== 'lowvram';
+  document.getElementById('viewRig').hidden = view !== 'rigor';
   if (view === 'lab'){ if (!labRows) loadLab(); else renderLab(); }
   if (view === 'lowvram') renderLow();
+  if (view === 'rigor') renderRig();
   if (view === 'game') renderGame();
 });
 document.getElementById('labHead').addEventListener('click', e => {
@@ -1067,6 +1144,8 @@ loadLab();
 </script>
 </body>
 </html>
+
+
 
 
 
