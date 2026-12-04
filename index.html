@@ -1215,30 +1215,31 @@ function renderGrave(){
 }
 
 /* --------------------------- 监控总览 --------------------------- */
-const MON_SNAP = '2026-12-04 03:07 UTC';
+const MON_SNAP = '2026-12-04 04:27 UTC';
 const MON = [
-  { n:'站点页面轮转',     f:'3 分钟',   last:'12-03 21:55', note:'6 个追踪站 44 个页面，只推 48 小时内的条目' },
-  { n:'游戏本体轮询',     f:'3 分钟',   last:'12-03 21:55', note:'VIPortLive / PortWatch / gtapcport 等首页与榜单' },
+  { n:'站点页面轮转',     f:'3 分钟',   last:'12-03 23:08', note:'6 个追踪站 44 个页面，只推 48 小时内的条目' },
+  { n:'游戏本体轮询',     f:'3 分钟',   last:'12-03 23:08', note:'VIPortLive / PortWatch / gtapcport 等首页与榜单' },
   { n:'gamegpu 新稿',     f:'3 分钟',   last:'12-03 21:51', note:'英文站新闻列表，出现新文章即报' },
-  { n:'Fluxer 平台状态',  f:'3 分钟',   last:'12-03 21:29', note:'官方 status page' },
+  { n:'Fluxer 平台状态',  f:'3 分钟',   last:'12-03 23:03', note:'官方 status page' },
   { n:'种子猎手',         f:'10 分钟',  last:'12-03 20:43', note:'skidrow 4 个查询 + limetorrents，抓新标题' },
   { n:'Whiplash Codeberg',f:'3 分钟',   last:'12-03 17:00', note:'提交 / release / 文件数' },
   { n:'Whiplash 种子健康',f:'30 分钟',  last:'11-30 22:28', note:'DHT 探测 peers/seeders — 已达 no-peers' },
   { n:'Kelvaroq 专属',    f:'30 分钟',  last:'11-30 19:45', note:'Release + PortWatch 评分' },
-  { n:'ReVIctory 专属',   f:'30 分钟',  last:'12-03 21:41', note:'release / README 媒体链接 / 仓库体积' },
+  { n:'ReVIctory 专属',   f:'30 分钟',  last:'12-03 23:18', note:'release / README 媒体链接 / 仓库体积' },
   { n:'khtracker FPKG',   f:'30 分钟',  last:'11-30 23:15', note:'PS5 FPKG 帖搜索（PPSA38500），新版 dump 会单独告警' },
   { n:'新仓发现',         f:'30 分钟',  last:'12-03 10:04', note:'15 个关键词 × 48 小时窗口' },
   { n:'BuildWatch 评分',  f:'30 分钟',  last:'12-03 08:11', note:'19 个项目，分数变动即报' },
   { n:'XValkyrie 状态',   f:'30 分钟',  last:'12-02 05:01', note:'README 里代号 "The Game" 的兼容状态 — 当前 Menu' },
-  { n:'Fluxer 人数',      f:'30 分钟',  last:'12-03 21:29', note:'Darner / Kelvaroq 成员数，跳变 ≥50 报警' },
+  { n:'Fluxer 人数',      f:'30 分钟',  last:'12-03 23:03', note:'Darner / Kelvaroq 成员数，跳变 ≥50 报警' },
   { n:'jaxe 收录状态',    f:'30 分钟',  last:'12-03 08:12', note:'LAB / EFFORT / CANDIDATE / IGNORED / BUILDWATCH 五态' },
   { n:'活种探测',         f:'30 分钟',  last:'12-03 00:53', note:'208.77 GiB 种子 DHT 探测，有做种立即落种' },
   { n:'Xiaohu 发布节奏',  f:'30 分钟',  last:'12-03 19:54', note:'一小时一版，超 6 小时无新版报警' },
   { n:'自动校验队列',     f:'30 分钟',  last:'12-03 22:02', note:'6 个项目：下载 → 算 SHA-256 → 与官方比对' },
-  { n:'FitGirl 页存活',   f:'30 分钟',  last:'12-03 11:00', note:'体积 / 分包数 / HTTP 状态（451=被下架）' },
+  { n:'FitGirl 页存活',   f:'30 分钟',  last:'12-03 11:00', note:'原始/Repack 体积 · 分包数 · <b>dateModified</b> · HTTP 状态（451=被下架）' },
   { n:'ProjectGTAC 长代码',f:'30 分钟', last:'—',           note:'检测是否出现 README 之外的文件 — 仓库已 404' },
-  { n:'git.gtahub.st',    f:'30 分钟',  last:'12-03 22:02', note:'Darner 发版 + 下载量 + 镜像站规模' },
-  { n:'仓库提交',         f:'30 分钟',  last:'12-03 21:42', note:'31 个 GitHub / Gitea 仓库的提交' }
+  { n:'git.gtahub.st',    f:'30 分钟',  last:'12-03 23:04', note:'Darner 发版 + 下载量 + 镜像站规模' },
+  { n:'git.leonida.now',  f:'30 分钟',  last:'12-03 22:59', note:'mandy 官方 Gitea：发版 + 下载量 + 仓数（14 个，含个人 fork）' },
+  { n:'仓库提交',         f:'30 分钟',  last:'12-03 23:13', note:'31 个 GitHub / Gitea 仓库的提交' }
 ];
 const MONT = {
   zh:{ tab:'监控总览', meta:'我在盯什么、多久一次、上次什么时候动过',
