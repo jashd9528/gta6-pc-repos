@@ -1281,14 +1281,20 @@ function renderLow(){
       '</tr>';
   }).join('');
 
-  // 未进 Lab、但明确为 8 GB 设计的项目（静态补充）
-  const extraRow = '<tr style="opacity:.95">' +
-    '<td><span class="nm">Nextena</span><span class="repo">xSavunBeyHD/Nextena · 未进 Lab</span></td>' +
-    '<td class="score" style="color:#7d8794">—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td>' +
-    '<td><span style="color:#8ef0b4;font-weight:700">专为此设计</span>' +
-    '<div style="font-size:11px;color:#7d8794;margin-top:2px">显存池上限 + 动态纹理缩放(1024/512/256) + 零黑屏低 mip 回退；需 RDNA2+</div></td>' +
-    '</tr>';
-  body.innerHTML += extraRow;
+  // 未进 Lab、但明确为小显存/老卡设计的项目（静态补充）
+  const NOTINLAB = [
+    { n:'Nextena', sub:'xSavunBeyHD/Nextena', tag:'新卡 · 8 GB 专攻',
+      note:'显存池上限 + 动态纹理缩放(1024/512/256) + 零黑屏低 mip 回退；需 RDNA2+' },
+    { n:'Old Wolf', sub:'bymsec/victory-rx580', tag:'老卡 · 无 Mesh Shader',
+      note:'RX 580 / Polaris 可跑（实测城市 10–13 fps、开阔区 15–18）；核显插帧 2x；需 32 GB 内存 + SSD 页面文件' }
+  ];
+  NOTINLAB.forEach(x => {
+    body.innerHTML += '<tr style="opacity:.95">' +
+      '<td><span class="nm">' + x.n + '</span><span class="repo">' + x.sub + ' · 未进 Lab</span></td>' +
+      '<td class="score" style="color:#7d8794">—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td>' +
+      '<td><span style="color:#8ef0b4;font-weight:700">' + x.tag + '</span>' +
+      '<div style="font-size:11px;color:#7d8794;margin-top:2px">' + x.note + '</div></td></tr>';
+  });
 }
 
 document.getElementById('tabs').addEventListener('click', e => {
