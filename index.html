@@ -353,6 +353,7 @@ const SRC = '<a href="https://portwatch-vi.xyz/" target="_blank" rel="noopener">
 const SNAP = '2026-12-02 21:40';
 
 const DLMAP = {
+  'xSavunBeyHD/Nextena':              'v0.7.3 · core 7.54 MB + framegen 19.8 + upscaler 32.2（解压到同一目录）',
   'ZiZc3/VI-Patch':                   'v1.9.2 · 990 KB · vi-patch.elf',
   'Lilpez/LPZ-Framegen':              'v1.3.3 · 4.7 MB · lpz_framegen.elf',
   'mastersword64/GTA6-FM':            'v2.1 · 662 KB · gta6fm.elf',
@@ -442,6 +443,12 @@ const DATA = [
       ja:"**TomBox + rage9** 路線の進捗リポジトリ。Xbox Series の dump を通常の Windows プロセスとして動かす Rust ランタイム。★1,840 / 119 fork / 56 issue、GPL-3.0。**11-25 以降完全に停止（8 日間）**。同氏の配信では RTX 5060 で平均 38 fps と主張したが、**コードは非公開**で Rumble 配信のみ。README を丸ごと複製したクローンが 3 件（PortWatch は ignored 扱い）。",
       ko:"**TomBox + rage9** 노선의 진행 저장소. Xbox Series dump를 일반 Windows 프로세스로 실행하는 Rust 런타임. ★1,840 / 119 fork / 56 issue, GPL-3.0. **11-25 이후 완전 동결(8일)**. 같은 시기 작성자는 RTX 5060에서 평균 38 fps라고 주장했지만 **코드는 비공개**, Rumble 방송뿐. README를 그대로 복사한 클론 3개(PortWatch는 ignored 처리)."},
    t:{zh:["Rust 运行时","TomBox+rage9","冻结 8 天"], en:["Rust runtime","TomBox+rage9","frozen 8 days"], ja:["Rust ランタイム","TomBox+rage9","8 日間停止"], ko:["Rust 런타임","TomBox+rage9","8일 동결"]}},
+  {n:"Nextena", o:"xSavunBeyHD", s:15, p:"12-03 19:21", c:"fork", hot:{zh:"8GB 专攻", en:"8 GB specialist", ja:"8GB 特化", ko:"8GB 특화"},
+   d:{zh:"**明确以 8 GB 显存 / 16 GB 内存为目标**的 VIctory fork（建在 `eikkapine/victory-amd` 即 jaxe 之上）。做了别家没做的事：DirectStorage **读合并**（HDD 上 256 KiB 合并、省 20 万次寻道）、**智能 HDD 电梯**、NVMe 覆盖层、**压力预算守卫**（防 8.5 GB WDDM 抖动）、**零黑屏低 mip 回退**（贴图降级而非黑块）、UI/HUD 全分辨率保护、共享命令分配器池（省 2–3 GB 内存）。附带 GUI 启动器与 CLI 管理器。**必须 RDNA2 / RX 6000+（缺硬件 Mesh Shader 的 RDNA1、Vega、Polaris 跑不了）**。",
+      en:"A VIctory fork **explicitly aimed at 8 GB VRAM / 16 GB RAM** (built on `eikkapine/victory-amd`, i.e. jaxe). It does what others do not: DirectStorage **read coalescing** (256 KiB merges on HDD, ~200,000 seeks saved), a **smart HDD elevator**, an NVMe overlay, a **pressure-budget guard** (prevents 8.5 GB WDDM thrashing), **zero-black low-mip fallback** (textures degrade instead of going black), full-res UI/HUD protection, and a shared command-allocator pool that saves 2–3 GB of RAM. Ships a GUI launcher and CLI manager. **Requires RDNA2 / RX 6000+** (RDNA1, Vega and Polaris lack hardware Mesh Shaders).",
+      ja:"**8 GB VRAM / 16 GB RAM を明確に狙った** VIctory フォーク（`eikkapine/victory-amd`＝jaxe 上に構築）。他にない施策：DirectStorage **読み取り合体**（HDD で 256 KiB 合体、シーク約 20 万回削減）、**スマート HDD エレベータ**、NVMe オーバーレイ、**圧力予算ガード**（8.5 GB WDDM スラッシング防止）、**黒画面にならない低ミップ・フォールバック**、UI/HUD 全解像度保護、共有コマンドアロケータプール（RAM 2〜3 GB 節約）。GUI ランチャーと CLI マネージャ同梱。**RDNA2 / RX 6000 以上必須**（RDNA1・Vega・Polaris はハード Mesh Shader 非対応）。",
+      ko:"**8 GB VRAM / 16 GB RAM을 명확히 겨냥한** VIctory 포크(`eikkapine/victory-amd`=jaxe 기반). 남들이 안 한 것: DirectStorage **읽기 병합**(HDD에서 256 KiB 병합, 시크 약 20만 회 절감), **스마트 HDD 엘리베이터**, NVMe 오버레이, **압력 예산 가드**(8.5 GB WDDM 스래싱 방지), **검은 화면 없는 저밉 폴백**, UI/HUD 전체 해상도 보호, 공유 커맨드 얼로케이터 풀(RAM 2~3 GB 절약). GUI 런처와 CLI 매니저 포함. **RDNA2 / RX 6000 이상 필수**(RDNA1·Vega·Polaris는 하드웨어 Mesh Shader 없음)."},
+   t:{zh:["8GB 目标","零黑屏回退","RDNA2+"], en:["8 GB target","no black textures","RDNA2+"], ja:["8GB 目標","黒画面回避","RDNA2+"], ko:["8GB 목표","검은화면 회피","RDNA2+"]}},
 
   {n:"LPZ VM-Patch", o:"iMaxzy", s:0, p:"12-03 07:36", c:"ps5", hot:{zh:"合体补丁", en:"Combined patch", ja:"統合パッチ", ko:"통합 패치"},
    d:{zh:"把 **LPZ 帧生成 + VI-Patch 合成一个 payload**，VI-Patch 的所有选项搬进 LPZ 的游戏内菜单。自己构建补丁，署名齐全。针对游戏版本 **01.002.001**。",
@@ -1299,6 +1306,7 @@ loadLab();
 </script>
 </body>
 </html>
+
 
 
 
