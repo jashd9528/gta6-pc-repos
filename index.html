@@ -181,6 +181,7 @@
     <button class="tab" data-view="rigor"></button>
     <button class="tab" data-view="ps5map"></button>
     <button class="tab" data-view="monitor"></button>
+    <button class="tab" data-view="grave"></button>
   </div>
   <div id="viewRepos">
   <div class="grid" id="grid"></div>
@@ -281,6 +282,16 @@
       </table>
     </div>
     <div class="labnote" id="monNote"></div>
+  </div>
+  <div id="viewGrave" hidden>
+    <div class="labbar"><div class="labmeta" id="graveMeta"></div></div>
+    <div class="tablewrap">
+      <table class="labtable">
+        <thead><tr id="graveHead"></tr></thead>
+        <tbody id="graveBody"></tbody>
+      </table>
+    </div>
+    <div class="labnote" id="graveNote"></div>
   </div>
 </main>
 
@@ -467,6 +478,12 @@ const DATA = [
       ja:"**ハードウェア Mesh Shader を持たない古い GPU**（RX 580 / Polaris）向けの VIctory フォーク。Nextena が除外した部分をちょうど埋める。ランタイムは **Simo（@Nharzallah）**、ランチャーは bymsec。**独自の工夫は CPU 内蔵 GPU によるフレーム生成**（Intel UHD 630 / AMD iGPU が中間フレームを挿入。画面上は約 2 倍滑らか、実 fps と入力遅延は不変）。数字は非常に正直：**RX 580 で市街 10〜13 fps、開けた場所 15〜18 fps**、**32 GB RAM + SSD ページファイル必須（16 GB では足りない）**と明記。",
       ko:"**하드웨어 Mesh Shader가 없는 구형 GPU**(RX 580 / Polaris)를 위한 VIctory 포크로, Nextena가 제외한 부분을 정확히 메운다. 런타임은 **Simo(@Nharzallah)**, 런처는 bymsec. **독창적 기법: CPU 내장 GPU로 프레임 생성**(Intel UHD 630 / AMD iGPU가 중간 프레임 삽입: 화면상 약 2배 부드럽고 실제 fps와 입력 지연은 동일). 수치가 매우 정직: **RX 580에서 시내 10~13 fps, 개활지 15~18 fps**, **32 GB RAM + SSD 페이지파일 필요(16 GB 부족)** 명시."},
    t:{zh:["核显帧生成","无 Mesh Shader","10–18 fps 实测"], en:["iGPU framegen","no mesh shaders","10–18 fps measured"], ja:["内蔵GPUフレーム生成","Mesh Shader 不要","実測 10〜18 fps"], ko:["내장GPU 프레임생성","Mesh Shader 불필요","실측 10~18 fps"]}},
+  {n:"lucia-portkit", o:"rmems", s:0, p:"11-30 22:30", c:"recomp", hot:{zh:"研究阶段", en:"Research stage", ja:"研究段階", ko:"연구 단계"},
+   d:{zh:"**PS5 → PC 互操作工具链**（Rust，Apache-2.0）。GTA VI 是首个研究目标，但作者明确写着 **gameplay is not supported yet（还不能玩）**。★0、已停更 4 天。名字里带 “lucia”，但它不是那个传闻中的 “Lucia Project” —— 它是真实存在、可读源码的研究型项目。",
+      en:"A **PS5 to PC interoperability toolchain** in Rust (Apache-2.0). GTA VI is the first research target, and the author states plainly that **gameplay is not supported yet**. Zero stars, no pushes for four days. It carries the name 'lucia' but it is not the rumoured 'Lucia Project' — it is a real, source-readable research effort.",
+      ja:"**PS5 → PC 相互運用ツールチェーン**（Rust、Apache-2.0）。GTA VI が最初の研究対象だが、作者は **gameplay is not supported yet（まだ遊べない）** と明記。★0、4 日間更新なし。名前に 'lucia' を含むが、噂の「Lucia Project」ではなく、実在しソースが読める研究プロジェクト。",
+      ko:"**PS5 → PC 상호운용 툴체인**(Rust, Apache-2.0). GTA VI가 첫 연구 대상이지만 작성자가 **gameplay is not supported yet(아직 플레이 불가)** 라고 명시. ★0, 4일째 업데이트 없음. 이름에 'lucia'가 있으나 소문의 'Lucia Project'가 아니라 실재하는 소스 공개 연구 프로젝트."},
+   t:{zh:["Rust","仅研究","Apache-2.0"], en:["Rust","research only","Apache-2.0"], ja:["Rust","研究のみ","Apache-2.0"], ko:["Rust","연구 단계","Apache-2.0"]}},
 
   {n:"LPZ VM-Patch", o:"iMaxzy", s:0, p:"12-03 07:36", c:"ps5", hot:{zh:"合体补丁", en:"Combined patch", ja:"統合パッチ", ko:"통합 패치"},
    d:{zh:"把 **LPZ 帧生成 + VI-Patch 合成一个 payload**，VI-Patch 的所有选项搬进 LPZ 的游戏内菜单。自己构建补丁，署名齐全。针对游戏版本 **01.002.001**。",
@@ -1100,6 +1117,7 @@ function applyLabLabels(){
   const rtab = document.querySelector('.tab[data-view="rigor"]'); if (rtab) rtab.textContent = RT().tab;
   const mtab = document.querySelector('.tab[data-view="ps5map"]'); if (mtab) mtab.textContent = MT().tab;
   const ntab = document.querySelector('.tab[data-view="monitor"]'); if (ntab) ntab.textContent = MT2().tab;
+  const grtab = document.querySelector('.tab[data-view="grave"]'); if (grtab) grtab.textContent = GT3().tab;
   const ltab = document.querySelector('.tab[data-view="leap"]'); if (ltab) ltab.textContent = (T[lang] || T.en).tabLeap || '3-day leap';
   const lmeta = document.getElementById('leapMeta'); if (lmeta) lmeta.innerHTML = ((T[lang] || T.en).leapMeta || function(){return '';})(LAB_SNAPSHOT.length ? '2026-11-30' : '');
   const lnote = document.getElementById('leapNote'); if (lnote) lnote.textContent = (T[lang] || T.en).leapNote || '';
@@ -1113,6 +1131,59 @@ function applyLabLabels(){
 
 
 
+
+
+/* --------------------------- 死亡名单 --------------------------- */
+const GRAVE = [
+  { n:'VIctory（根源上游）', repo:'Marvisak/VIctory',            at:'12-01', cause:'dmca', score:null,  testers:null, notice:'take-two-6.md' },
+  { n:'hyphennn（victory-gta6）', repo:'fxceless/victory-fork',  at:'12-01', cause:'dmca', score:null,  testers:null, notice:'take-two-8.md' },
+  { n:'VIctory-NVIDIA', repo:'trustno1-coder/VIctory-NVIDIA',    at:'12-01', cause:'dmca', score:60.6,  testers:782,  notice:'take-two-2.md' },
+  { n:'DexNom', repo:'DexNom/VIctory',                           at:'12-01', cause:'dmca', score:45.2,  testers:84,   notice:'take-two-6.md' },
+  { n:'RAZDA4A-XEN', repo:'crossducking/RAZDA4A-XEN',            at:'12-01', cause:'dmca', score:47.7,  testers:32,   notice:'take-two-6.md' },
+  { n:'VIctory-NVIDIA-HWRT', repo:'Leslie-d-a/VIctory-NVIDIA-HWRT', at:'12-01', cause:'dmca', score:null, testers:32,  notice:'take-two-2.md' },
+  { n:'VIctory-8GB', repo:'warpGTAIV/VIctory-8GB',               at:'12-01', cause:'dmca', score:null,  testers:18,   notice:'take-two-2.md' },
+  { n:'AnyXboxX', repo:'LooperSalty/AnyXboxX',                   at:'12-01', cause:'dmca', score:null,  testers:null, notice:'take-two-3.md' },
+  { n:'Belobug', repo:'Belobug/VIctory-Belobug-AMD',             at:'11-27', cause:'tos',  score:null,  testers:null, notice:'—' },
+  { n:'AvatarManz', repo:'avatarmanz/VIctory-7900XTX',           at:'11-27', cause:'tos',  score:null,  testers:null, notice:'—' },
+  { n:'mandy', repo:'ProjectLeonida/mandy',                       at:'12-03', cause:'dmca', score:70.4,  testers:null, notice:'take-two-4.md' },
+  { n:'ScarlettPort', repo:'ZigZagBoi1/ScarlettPort',             at:'12-03', cause:'dmca', score:null,  testers:null, notice:'—' }
+];
+const GRAVET = {
+  zh:{ tab:'死亡名单', meta:'被 Take-Two 清掉的仓库 ｜ 12-01 一天内用 8 份独立通知砍掉了整棵 VIctory 主树干',
+      th:{n:'项目', repo:'仓库', at:'日期', cause:'原因', score:'死前 Lab 分', t:'测试者'},
+      note:'读法：<b>12-01 是分水岭</b> —— 上游根仓 Marvisak/VIctory 和 fxceless/victory-fork 同一天被砍，主要分支被 8 份通知逐一点名。此后所有项目开始自建 Gitea（Darner→git.gtahub.st、mandy→git.leonida.now）。<b>仍然活着的是 11 月下旬之后才建的新仓</b>。' },
+  en:{ tab:'Graveyard', meta:'Repositories Take-Two removed ｜ on Dec 1 alone, eight separate notices cut down the whole VIctory trunk',
+      th:{n:'Project', repo:'Repository', at:'Date', cause:'Cause', score:'Last Lab score', t:'Testers'},
+      note:'How to read: <b>Dec 1 is the watershed</b> — the root upstream Marvisak/VIctory and fxceless/victory-fork were cut the same day, and the main branches were named in eight separate notices. Every project has since moved to self-hosted Gitea (Darner to git.gtahub.st, mandy to git.leonida.now). <b>What survives are repositories created in late November or later.</b>' },
+  ja:{ tab:'死亡リスト', meta:'Take-Two が削除したリポジトリ ｜ 12-01 の一日で 8 通の通知により VIctory の幹ごと伐採',
+      th:{n:'プロジェクト', repo:'リポジトリ', at:'日付', cause:'理由', score:'最後の Lab スコア', t:'テスター'},
+      note:'読み方：<b>12-01 が分水嶺</b>。上流の Marvisak/VIctory と fxceless/victory-fork が同日に削除され、主要ブランチが 8 通の通知で個別指名された。以後すべてのプロジェクトが自前 Gitea へ移行（Darner→git.gtahub.st、mandy→git.leonida.now）。<b>生き残っているのは 11 月下旬以降に作られた新しいリポジトリ</b>。' },
+  ko:{ tab:'사망 명단', meta:'Take-Two가 삭제한 저장소 ｜ 12-01 하루에 8건의 별도 통지로 VIctory 줄기를 통째로 베어냄',
+      th:{n:'프로젝트', repo:'저장소', at:'날짜', cause:'사유', score:'마지막 Lab 점수', t:'테스터'},
+      note:'읽는 법: <b>12-01이 분수령</b>. 상류 루트 Marvisak/VIctory와 fxceless/victory-fork가 같은 날 삭제되고 주요 브랜치가 8건의 통지로 개별 지목됨. 이후 모든 프로젝트가 자체 Gitea로 이동(Darner→git.gtahub.st, mandy→git.leonida.now). <b>살아남은 것은 11월 하순 이후 만들어진 새 저장소</b>.' }
+};
+const GT3 = () => GRAVET[lang] || GRAVET.en;
+
+function renderGrave(){
+  const t = GT3();
+  document.getElementById('graveMeta').textContent = t.meta;
+  document.getElementById('graveNote').innerHTML = t.note;
+  document.getElementById('graveHead').innerHTML =
+    ['n','repo','at','cause','score','t'].map(k => '<th>' + t.th[k] + '</th>').join('');
+  const causeBadge = c => c === 'dmca'
+    ? '<span style="color:#ffb4b4;font-weight:700">DMCA 451</span>'
+    : '<span style="color:#e8d48a;font-weight:700">ToS</span>';
+  document.getElementById('graveBody').innerHTML = GRAVE.map(g =>
+    '<tr style="opacity:.9">' +
+    '<td><span class="nm" style="text-decoration:line-through;opacity:.75">' + g.n + '</span></td>' +
+    '<td><span style="font-family:var(--font-mono);font-size:11px;color:#7d8794">' + g.repo + '</span></td>' +
+    '<td style="font-family:var(--font-mono);font-size:11px">' + g.at + '</td>' +
+    '<td>' + causeBadge(g.cause) + '</td>' +
+    '<td>' + (g.score != null ? g.score.toFixed(1) : '—') + '</td>' +
+    '<td>' + (g.testers != null ? g.testers : '—') + '</td>' +
+    '</tr>'
+  ).join('');
+}
 
 /* --------------------------- 监控总览 --------------------------- */
 const MON_SNAP = '2026-12-04 03:07 UTC';
@@ -1384,11 +1455,13 @@ document.getElementById('tabs').addEventListener('click', e => {
   document.getElementById('viewRig').hidden = view !== 'rigor';
   document.getElementById('viewMap').hidden = view !== 'ps5map';
   document.getElementById('viewMon').hidden = view !== 'monitor';
+  document.getElementById('viewGrave').hidden = view !== 'grave';
   if (view === 'lab'){ if (!labRows) loadLab(); else renderLab(); }
   if (view === 'lowvram') renderLow();
   if (view === 'rigor') renderRig();
   if (view === 'ps5map') renderMap();
   if (view === 'monitor') renderMon();
+  if (view === 'grave') renderGrave();
   if (view === 'game') renderGame();
 });
 document.getElementById('labHead').addEventListener('click', e => {
@@ -1405,6 +1478,8 @@ loadLab();
 </script>
 </body>
 </html>
+
+
 
 
 
