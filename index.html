@@ -1228,16 +1228,16 @@ const LOW_KEYS = ['minivi','foxhound','mandy','leila','klbf','victory-nvidia','v
 const LOW_BW = {'miranda':70,'klbf-lab':64,'VIctory-RTX3050-4gb':54};
 const LOWT = {
   zh:{tab:'8 GB 档', meta:'只列 8–14 GB 显存档的候选 ｜ 显存数字是 Lab 实测峰值，不是厂商宣传',
-      note:'关键读法：<b>Lab 报的显存峰值 11–14 GB</b> 说明多数"低端档"其实仍需 12 GB 以上；目前只有 MiniVI 压在 11 GB。真要 8 GB 卡能跑，还要等更激进的纹理裁剪。',
+      note:'颜色规则：<b style="color:#8ef0b4">≤12 GB 绿</b>（真·低配可见）｜<b style="color:#e8d48a">12–14 GB 黄</b>｜<b style="color:#ffb4b4">&gt;14 GB 红 ⚠</b>（名不副实）。内存 &gt;30 GB 也标红。<b>longroad</b> 是最典型的例子：Lab 分排前五，但显存已涨到 17.6 GB、内存 22 GB —— 它不属于低配叙事。',
       th:{n:'构建', s:'Lab 分', f:'fps（关/开光追）', v:'显存峰值', m:'内存', w:'可用率', c:'崩溃/时', e:'证据'}},
   en:{tab:'8 GB tier', meta:'Candidates from 8–14 GB cards ｜ VRAM figures are Lab-measured peaks, not marketing numbers',
-      note:'How to read: <b>Lab peaks of 11–14 GB VRAM</b> mean most "low-end" profiles still need 12 GB+. Only MiniVI stays at 11 GB. Real 8 GB playability needs more aggressive texture trimming.',
+      note:'Colours: <b style="color:#8ef0b4">≤12 GB green</b> (genuinely low-end) ｜ <b style="color:#e8d48a">12-14 GB amber</b> ｜ <b style="color:#ffb4b4">&gt;14 GB red ⚠</b> (mislabelled). RAM above 30 GB is also red. <b>longroad</b> is the clearest case: it sits in the Lab top five yet needs 17.6 GB VRAM and 22 GB RAM — it does not belong in a low-end story.',
       th:{n:'Build', s:'Lab score', f:'fps (RT off/on)', v:'VRAM peak', m:'RAM', w:'Works', c:'Crashes/h', e:'Evidence'}},
   ja:{tab:'8 GB 帯', meta:'8〜14 GB VRAM 向け候補 ｜ VRAM は Lab 実測ピーク（宣伝値ではない）',
-      note:'読み方：<b>Lab の実測ピーク 11〜14 GB</b> は、多くの「低スペック向け」が実際には 12 GB 以上必要なことを示す。11 GB に収まるのは MiniVI のみ。',
+      note:'色分け：<b style="color:#8ef0b4">≤12 GB 緑</b>（本当に低スペック向け）｜<b style="color:#e8d48a">12〜14 GB 黄</b>｜<b style="color:#ffb4b4">&gt;14 GB 赤 ⚠</b>（名前負け）。RAM 30 GB 超も赤。<b>longroad</b> が典型例：Lab 上位だが VRAM 17.6 GB / RAM 22 GB で低スペックの話には属さない。',
       th:{n:'ビルド', s:'Lab スコア', f:'fps（RT 切/入）', v:'VRAM ピーク', m:'RAM', w:'動作率', c:'クラッシュ/時', e:'証拠'}},
   ko:{tab:'8 GB 등급', meta:'8~14 GB VRAM 후보 ｜ VRAM은 Lab 실측 피크(홍보 수치 아님)',
-      note:'읽는 법: <b>Lab 실측 피크 11~14 GB</b>는 대부분의 "저사양" 프로필이 실제로 12 GB 이상 필요함을 의미. 11 GB에 들어가는 것은 MiniVI뿐.',
+      note:'색상 규칙: <b style="color:#8ef0b4">≤12 GB 녹색</b>(진짜 저사양)｜<b style="color:#e8d48a">12~14 GB 노랑</b>｜<b style="color:#ffb4b4">&gt;14 GB 빨강 ⚠</b>(이름값 못함). RAM 30 GB 초과도 빨강. <b>longroad</b>가 대표적: Lab 상위지만 VRAM 17.6 GB / RAM 22 GB로 저사양 서사에 속하지 않음.',
       th:{n:'빌드', s:'Lab 점수', f:'fps(RT 끔/켬)', v:'VRAM 피크', m:'RAM', w:'작동률', c:'크래시/시간', e:'증거'}}
 };
 const LT = () => LOWT[lang] || LOWT.en;
@@ -1249,7 +1249,7 @@ function renderLow(){
   const head = document.getElementById('lowHead');
   head.innerHTML = ['n','s','f','v','m','w','c','e'].map(k => '<th>' + t.th[k] + '</th>').join('');
   const src = labRows ? labRows.rows : LAB_SNAPSHOT;
-  let rows = src.filter(r => r.s != null && r.s > 0 && (r.v == null || r.v <= 14));
+  let rows = src.filter(r => r.s != null && r.s > 0 && (r.v == null || r.v <= 18));
   if (!rows.length) { rows = src.filter(r => r.s != null && r.s > 0); }
   rows.sort((a,b) => (b.s||0) - (a.s||0));
   const body = document.getElementById('lowBody');
@@ -1259,8 +1259,8 @@ function renderLow(){
       '<td><span class="nm">' + r.n + '</span><span class="repo">' + (r.r || '—') + '</span></td>' +
       '<td class="score">' + (r.s != null ? r.s.toFixed(1) : '—') + '</td>' +
       '<td>' + f + '</td>' +
-      '<td>' + (r.v ? r.v.toFixed(1) + ' GB' : '—') + '</td>' +
-      '<td>' + (r.m ? Math.round(r.m) + ' GB' : '—') + '</td>' +
+      '<td>' + (r.v ? ('<span style="color:' + (r.v <= 12 ? '#8ef0b4' : (r.v <= 14 ? '#e8d48a' : '#ffb4b4')) + '">' + r.v.toFixed(1) + ' GB' + (r.v > 14 ? ' ⚠' : '') + '</span>') : '—') + '</td>' +
+      '<td>' + (r.m ? ('<span style="color:' + (r.m > 30 ? '#ffb4b4' : '#c9d6e4') + '">' + Math.round(r.m) + ' GB' + (r.m > 30 ? ' ⚠' : '') + '</span>') : '—') + '</td>' +
       '<td>' + (r.w != null ? Math.round(r.w * 100) + '%' : '—') + '</td>' +
       '<td>' + (r.c != null ? r.c.toFixed(2) : '—') + '</td>' +
       '<td>' + r.e + '</td>' +
