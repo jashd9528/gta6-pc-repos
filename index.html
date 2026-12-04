@@ -353,6 +353,7 @@ const SRC = '<a href="https://portwatch-vi.xyz/" target="_blank" rel="noopener">
 const SNAP = '2026-12-02 21:40';
 
 const DLMAP = {
+  'bymsec/victory-rx580':             'v0.2.9.1 · 67.43 MB · OldWolf-rx580-simo.zip（需 .NET 8）',
   'xSavunBeyHD/Nextena':              'v0.7.3 · 7.5 MB · Nextena-v0.7.3-core-windows-x64.zip',
   'ZiZc3/VI-Patch':                   'v1.9.2 · 990 KB · vi-patch.elf',
   'Lilpez/LPZ-Framegen':              'v1.3.3 · 4.7 MB · lpz_framegen.elf',
@@ -449,6 +450,12 @@ const DATA = [
       ja:"**8 GB VRAM / 16 GB RAM を明確に狙った** VIctory フォーク（`eikkapine/victory-amd`＝jaxe 上に構築）。他にない施策：DirectStorage **読み取り合体**（HDD で 256 KiB 合体、シーク約 20 万回削減）、**スマート HDD エレベータ**、NVMe オーバーレイ、**圧力予算ガード**（8.5 GB WDDM スラッシング防止）、**黒画面にならない低ミップ・フォールバック**、UI/HUD 全解像度保護、共有コマンドアロケータプール（RAM 2〜3 GB 節約）。GUI ランチャーと CLI マネージャ同梱。**RDNA2 / RX 6000 以上必須**（RDNA1・Vega・Polaris はハード Mesh Shader 非対応）。",
       ko:"**8 GB VRAM / 16 GB RAM을 명확히 겨냥한** VIctory 포크(`eikkapine/victory-amd`=jaxe 기반). 남들이 안 한 것: DirectStorage **읽기 병합**(HDD에서 256 KiB 병합, 시크 약 20만 회 절감), **스마트 HDD 엘리베이터**, NVMe 오버레이, **압력 예산 가드**(8.5 GB WDDM 스래싱 방지), **검은 화면 없는 저밉 폴백**, UI/HUD 전체 해상도 보호, 공유 커맨드 얼로케이터 풀(RAM 2~3 GB 절약). GUI 런처와 CLI 매니저 포함. **RDNA2 / RX 6000 이상 필수**(RDNA1·Vega·Polaris는 하드웨어 Mesh Shader 없음)."},
    t:{zh:["8GB 目标","零黑屏回退","RDNA2+"], en:["8 GB target","no black textures","RDNA2+"], ja:["8GB 目標","黒画面回避","RDNA2+"], ko:["8GB 목표","검은화면 회피","RDNA2+"]}},
+  {n:"Old Wolf (RX 580)", o:"bymsec", s:147, p:"12-03 22:40", c:"fork", hot:{zh:"无 Mesh Shader 也能跑", en:"Runs without mesh shaders", ja:"Mesh Shader 不要", ko:"Mesh Shader 없이 실행"},
+   d:{zh:"**专为没有硬件 Mesh Shader 的老卡**（RX 580 / Polaris）做的 VIctory fork —— 正好补上 Nextena 排除的那块。运行时由 **Simo（@Nharzallah）**做，bymsec 出启动器。**独创点：用 CPU 内的核显做帧生成**（Intel UHD 630 / AMD iGPU 插中间帧，2x 视觉更顺、真实 fps 与输入延迟不变）。数据极诚实：**RX 580 上城市 10–13 fps、开阔区 15–18 fps**，明说「需要 32 GB 内存 + SSD 页面文件，16 GB 不够」。",
+      en:"A VIctory fork **built for older cards without hardware mesh shaders** (RX 580 / Polaris) — exactly the gap Nextena excludes. Runtime by **Simo (@Nharzallah)**, launcher by bymsec. **Its original trick: frame generation on the CPU's integrated GPU** (Intel UHD 630 / AMD iGPU interpolates in-between frames: ~2x smoother on screen while real fps and input lag stay the same). The numbers are honest: **RX 580 gets 10–13 fps in the city and 15–18 in open areas**, and it states plainly that you need **32 GB of RAM plus an SSD page file — 16 GB is not enough**.",
+      ja:"**ハードウェア Mesh Shader を持たない古い GPU**（RX 580 / Polaris）向けの VIctory フォーク。Nextena が除外した部分をちょうど埋める。ランタイムは **Simo（@Nharzallah）**、ランチャーは bymsec。**独自の工夫は CPU 内蔵 GPU によるフレーム生成**（Intel UHD 630 / AMD iGPU が中間フレームを挿入。画面上は約 2 倍滑らか、実 fps と入力遅延は不変）。数字は非常に正直：**RX 580 で市街 10〜13 fps、開けた場所 15〜18 fps**、**32 GB RAM + SSD ページファイル必須（16 GB では足りない）**と明記。",
+      ko:"**하드웨어 Mesh Shader가 없는 구형 GPU**(RX 580 / Polaris)를 위한 VIctory 포크로, Nextena가 제외한 부분을 정확히 메운다. 런타임은 **Simo(@Nharzallah)**, 런처는 bymsec. **독창적 기법: CPU 내장 GPU로 프레임 생성**(Intel UHD 630 / AMD iGPU가 중간 프레임 삽입: 화면상 약 2배 부드럽고 실제 fps와 입력 지연은 동일). 수치가 매우 정직: **RX 580에서 시내 10~13 fps, 개활지 15~18 fps**, **32 GB RAM + SSD 페이지파일 필요(16 GB 부족)** 명시."},
+   t:{zh:["核显帧生成","无 Mesh Shader","10–18 fps 实测"], en:["iGPU framegen","no mesh shaders","10–18 fps measured"], ja:["内蔵GPUフレーム生成","Mesh Shader 不要","実測 10〜18 fps"], ko:["내장GPU 프레임생성","Mesh Shader 불필요","실측 10~18 fps"]}},
 
   {n:"LPZ VM-Patch", o:"iMaxzy", s:0, p:"12-03 07:36", c:"ps5", hot:{zh:"合体补丁", en:"Combined patch", ja:"統合パッチ", ko:"통합 패치"},
    d:{zh:"把 **LPZ 帧生成 + VI-Patch 合成一个 payload**，VI-Patch 的所有选项搬进 LPZ 的游戏内菜单。自己构建补丁，署名齐全。针对游戏版本 **01.002.001**。",
@@ -1316,6 +1323,7 @@ loadLab();
 </script>
 </body>
 </html>
+
 
 
 
