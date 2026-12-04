@@ -472,6 +472,24 @@ const DATA = [
       ja:"**8 GB VRAM / 16 GB RAM を明確に狙った** VIctory フォーク（`eikkapine/victory-amd`＝jaxe 上に構築）。他にない施策：DirectStorage **読み取り合体**（HDD で 256 KiB 合体、シーク約 20 万回削減）、**スマート HDD エレベータ**、NVMe オーバーレイ、**圧力予算ガード**（8.5 GB WDDM スラッシング防止）、**黒画面にならない低ミップ・フォールバック**、UI/HUD 全解像度保護、共有コマンドアロケータプール（RAM 2〜3 GB 節約）。GUI ランチャーと CLI マネージャ同梱。**RDNA2 / RX 6000 以上必須**（RDNA1・Vega・Polaris はハード Mesh Shader 非対応）。",
       ko:"**8 GB VRAM / 16 GB RAM을 명확히 겨냥한** VIctory 포크(`eikkapine/victory-amd`=jaxe 기반). 남들이 안 한 것: DirectStorage **읽기 병합**(HDD에서 256 KiB 병합, 시크 약 20만 회 절감), **스마트 HDD 엘리베이터**, NVMe 오버레이, **압력 예산 가드**(8.5 GB WDDM 스래싱 방지), **검은 화면 없는 저밉 폴백**, UI/HUD 전체 해상도 보호, 공유 커맨드 얼로케이터 풀(RAM 2~3 GB 절약). GUI 런처와 CLI 매니저 포함. **RDNA2 / RX 6000 이상 필수**(RDNA1·Vega·Polaris는 하드웨어 Mesh Shader 없음)."},
    t:{zh:["8GB 目标","零黑屏回退","RDNA2+"], en:["8 GB target","no black textures","RDNA2+"], ja:["8GB 目標","黒画面回避","RDNA2+"], ko:["8GB 목표","검은화면 회피","RDNA2+"]}},
+  {n:"mandy", o:"ProjectLeonida", s:5356, p:"12-03 04:28", c:"core", dead:true,
+   home:"https://git.leonida.now/leonida/mandy",
+   hot:{zh:"⚠ GitHub 已被 DMCA", en:"⚠ DMCA on GitHub", ja:"⚠ GitHub は DMCA 済", ko:"⚠ GitHub DMCA 완료"},
+   deadNote:{zh:"真身在 git.leonida.now", en:"real home: git.leonida.now", ja:"本体は git.leonida.now", ko:"실체는 git.leonida.now"},
+   d:{zh:"**GitHub 上 12-03 18:07 被 DMCA（HTTP 451），但项目没停**：真身是 **`git.leonida.now/leonida/mandy`（Gitea）**，被下架后 5 小时照样发布 v1.0.1。Leonida 血统的延续（NotRexed 的 Leonida → Leonida Continued → mandy），自带 `leonida.exe` D3D12 运行时，启动前自行编译并翻译全部 shader。BuildWatch 实测 **18 fps 均值**（序章 20 最高 34 / 开放世界 16 最高 22），「最快的 N 卡构建」、画面干净、零崩溃。",
+      en:"**DMCA'd on GitHub at 18:07 on Dec 3 (HTTP 451) — but the project did not stop**: the real home is **`git.leonida.now/leonida/mandy` (Gitea)**, and it shipped v1.0.1 five hours after the takedown. A continuation of the Leonida line (NotRexed's Leonida → Leonida Continued → mandy) with its own `leonida.exe` D3D12 runtime that builds itself and translates every shader before launch. BuildWatch measured **18 fps average** (20 in the prologue, up to 34; 16 open world, up to 22), calling it the fastest NVIDIA build with a clean picture and no crashes.",
+      ja:"**GitHub では 12-03 18:07 に DMCA（HTTP 451）だが、プロジェクトは止まっていない**：本体は **`git.leonida.now/leonida/mandy`（Gitea）** で、削除の 5 時間後に v1.0.1 を公開した。Leonida 系譜の継続（NotRexed の Leonida → Leonida Continued → mandy）。独自の `leonida.exe` D3D12 ランタイムが起動前に自己ビルドし全シェーダーを変換。BuildWatch 実測は**平均 18 fps**（序章 20・最大 34／オープンワールド 16・最大 22）で「最速の NVIDIA ビルド」、画質も良好、クラッシュなし。",
+      ko:"**GitHub에서는 12-03 18:07에 DMCA(HTTP 451)됐지만 프로젝트는 멈추지 않았다**: 실체는 **`git.leonida.now/leonida/mandy`(Gitea)**이며 삭제 5시간 후 v1.0.1을 배포했다. Leonida 계보의 연속(NotRexed의 Leonida → Leonida Continued → mandy). 자체 `leonida.exe` D3D12 런타임이 실행 전 스스로 빌드하고 모든 셰이더를 변환. BuildWatch 실측 **평균 18 fps**(프롤로그 20·최대 34 / 오픈월드 16·최대 22), 「가장 빠른 NVIDIA 빌드」, 화질 깔끔, 크래시 없음."},
+   t:{zh:["Gitea 真身","18 fps 实测","零崩溃"], en:["Gitea home","18 fps measured","zero crashes"], ja:["Gitea が本体","実測 18 fps","クラッシュなし"], ko:["Gitea 실체","실측 18 fps","크래시 없음"]}},
+
+  {n:"Mandy-MacOS", o:"ProjectLeonida", s:55, p:"12-04 02:53", c:"linux",
+   hot:{zh:"首个 macOS 移植", en:"First macOS port", ja:"初の macOS 移植", ko:"첫 macOS 포팅"},
+   d:{zh:"**全场第一个 macOS 移植**：把 VIctory 系的运行时搬到 Mac 上。GPL-3.0，12.8 MB，**不含任何游戏文件**。同一个组织下主仓（mandy）在 GitHub 被 DMCA，而这个 Mac 版**仍然存活并在 12-04 02:53 还有推送**。",
+      en:"**The first macOS port in this scene**: brings the VIctory-family runtime to the Mac. GPL-3.0, 12.8 MB, **contains no game files**. While the sibling repo (mandy) was DMCA'd on GitHub, this Mac build **is still alive and was pushed as recently as 02:53 on Dec 4**.",
+      ja:"**この界隈で初の macOS 移植**。VIctory 系ランタイムを Mac へ。GPL-3.0、12.8 MB、**ゲームファイルは一切含まない**。同じ組織の mandy が GitHub で DMCA された一方、この Mac 版は**存続し 12-04 02:53 にも push されている**。",
+      ko:"**이 생태계 최초의 macOS 포팅**: VIctory 계열 런타임을 Mac으로. GPL-3.0, 12.8 MB, **게임 파일 미포함**. 같은 조직의 mandy가 GitHub에서 DMCA된 반면 이 Mac 버전은 **살아 있고 12-04 02:53에도 푸시됨**."},
+   t:{zh:["macOS","GPL-3.0","仍存活"], en:["macOS","GPL-3.0","still alive"], ja:["macOS","GPL-3.0","存続中"], ko:["macOS","GPL-3.0","여전히 생존"]}},
+
   {n:"Old Wolf (RX 580)", o:"bymsec", s:147, p:"12-03 22:40", c:"fork", hot:{zh:"无 Mesh Shader 也能跑", en:"Runs without mesh shaders", ja:"Mesh Shader 不要", ko:"Mesh Shader 없이 실행"},
    d:{zh:"**专为没有硬件 Mesh Shader 的老卡**（RX 580 / Polaris）做的 VIctory fork —— 正好补上 Nextena 排除的那块。运行时由 **Simo（@Nharzallah）**做，bymsec 出启动器。**独创点：用 CPU 内的核显做帧生成**（Intel UHD 630 / AMD iGPU 插中间帧，2x 视觉更顺、真实 fps 与输入延迟不变）。数据极诚实：**RX 580 上城市 10–13 fps、开阔区 15–18 fps**，明说「需要 32 GB 内存 + SSD 页面文件，16 GB 不够」。",
       en:"A VIctory fork **built for older cards without hardware mesh shaders** (RX 580 / Polaris) — exactly the gap Nextena excludes. Runtime by **Simo (@Nharzallah)**, launcher by bymsec. **Its original trick: frame generation on the CPU's integrated GPU** (Intel UHD 630 / AMD iGPU interpolates in-between frames: ~2x smoother on screen while real fps and input lag stay the same). The numbers are honest: **RX 580 gets 10–13 fps in the city and 15–18 in open areas**, and it states plainly that you need **32 GB of RAM plus an SSD page file — 16 GB is not enough**.",
@@ -792,7 +810,7 @@ function render(){
   empty.style.display = list.length ? 'none' : 'block';
 
   for(const x of list){
-    const url = `https://github.com/${x.o}/${x.n}`;
+    const url = x.home ? x.home : `https://github.com/${x.o}/${x.n}`;
     const el = document.createElement('div');
     el.className = 'card' + (x.dead ? ' dead-card' : '');
     el.innerHTML = `
@@ -893,7 +911,18 @@ links:[{t:'PS5（US）', u:'https://www.playstation.com/en-us/games/grand-theft-
           {t:'Xbox 终极版', u:'https://www.xbox.com/en-US/games/store/grand-theft-auto-vi-ultimate-edition/9NNZSNHLR63L'},
           {t:'Rockstar Store', u:'https://store.rockstargames.com/'}]},
 
-  {k:'repack', plat:'pc', risk:'high',
+  {k:'fitgirl', plat:'pc', risk:'high',
+  n:{zh:'FitGirl Repack #7381（传播面最广的渠道）', en:'FitGirl Repack #7381 (widest-reach channel)', ja:'FitGirl Repack #7381（最も広く流通）', ko:'FitGirl Repack #7381(가장 넓은 유통)'},
+  size:{zh:'147.4 GB（原始 208.8 GB）', en:'147.4 GB (from 208.8 GB)', ja:'147.4 GB（元 208.8 GB）', ko:'147.4 GB(원본 208.8 GB)'},
+  files:{zh:'456 个 .rar 分包', en:'456 .rar parts', ja:'456 個の .rar', ko:'456개 .rar 분할'},
+  fmt:{zh:'网盘直链（DataNodes / FuckingFast / FileKeeper）· 无 torrent', en:'file-hoster direct links (DataNodes / FuckingFast / FileKeeper) · no torrent', ja:'ファイルホスト直リンク（DataNodes / FuckingFast / FileKeeper）· torrent なし', ko:'파일호스트 직링크(DataNodes / FuckingFast / FileKeeper) · torrent 없음'},
+  note:{zh:'FitGirl 是这个圈子受众最广的 repacker（百万级）。这是同一份 Xbox Series dump 的压缩版，压缩掉 61.4 GB。<b>风险：含 AmericasLauncher.exe（155 MB，来源项目已 404）</b>；456 个分包、<b>无哈希清单</b>；同源构建 Lab 实测只有 3–10 fps。FitGirl 自己在每页顶上警示「唯一官网，别信冒充者」。—— 记录存在，不建议使用。',
+     en:'FitGirl is the widest-reach repacker in this scene (millions of users). This is the same Xbox Series dump, compressed by 61.4 GB. <b>Risk: it bundles AmericasLauncher.exe (155 MB, whose source project is 404)</b>; 456 parts with <b>no hash manifest</b>; sibling builds measure 3–10 fps in the Lab. FitGirl herself warns on every page that this is the only official site. Recorded for reference, not recommended.',
+     ja:'FitGirl はこの界隈で最も広く使われる repacker（数百万人）。同一の Xbox Series dump を 61.4 GB 圧縮したもの。<b>リスク：AmericasLauncher.exe（155 MB、元プロジェクトは 404）を含む</b>。456 分割で<b>ハッシュ一覧なし</b>。同源ビルドの Lab 実測は 3〜10 fps。FitGirl 自身が毎ページで「唯一の公式サイト」と警告している。記録のみ、推奨しない。',
+     ko:'FitGirl는 이 생태계에서 가장 널리 쓰이는 repacker(수백만 사용자). 동일한 Xbox Series dump를 61.4 GB 압축한 것. <b>위험: AmericasLauncher.exe(155 MB, 원본 프로젝트 404) 포함</b>, 456개 분할에 <b>해시 목록 없음</b>, 동일 소스 빌드는 Lab 실측 3~10 fps. FitGirl 본인이 모든 페이지에서 「유일한 공식 사이트」라고 경고. 기록용이며 권장하지 않음.'},
+  links:[{t:'Repack #7381', u:'https://fitgirl-repacks.site/grand-theft-auto-6-xbox-recompile/'}]},
+
+ {k:'repack', plat:'pc', risk:'high',
    n:{zh:'泄露 Xbox Series 构建 · InsaneRamZes repack', en:'Leaked Xbox Series build · InsaneRamZes repack', ja:'流出 Xbox Series ビルド · InsaneRamZes repack', ko:'유출 Xbox Series 빌드 · InsaneRamZes repack'},
    size:{zh:'213,779.6 MB', en:'213,779.6 MB', ja:'213,779.6 MB', ko:'213,779.6 MB'},
    files:{zh:'111 个文件', en:'111 files', ja:'111 ファイル', ko:'111개 파일'},
@@ -1478,6 +1507,7 @@ loadLab();
 </script>
 </body>
 </html>
+
 
 
 
