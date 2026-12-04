@@ -180,6 +180,7 @@
     <button class="tab" data-view="lowvram"></button>
     <button class="tab" data-view="rigor"></button>
     <button class="tab" data-view="ps5map"></button>
+    <button class="tab" data-view="monitor"></button>
   </div>
   <div id="viewRepos">
   <div class="grid" id="grid"></div>
@@ -270,6 +271,16 @@
       </table>
     </div>
     <div class="labnote" id="mapNote"></div>
+  </div>
+  <div id="viewMon" hidden>
+    <div class="labbar"><div class="labmeta" id="monMeta"></div></div>
+    <div class="tablewrap">
+      <table class="labtable">
+        <thead><tr id="monHead"></tr></thead>
+        <tbody id="monBody"></tbody>
+      </table>
+    </div>
+    <div class="labnote" id="monNote"></div>
   </div>
 </main>
 
@@ -1088,6 +1099,7 @@ function applyLabLabels(){
   const vtab = document.querySelector('.tab[data-view="lowvram"]'); if (vtab) vtab.textContent = LT().tab;
   const rtab = document.querySelector('.tab[data-view="rigor"]'); if (rtab) rtab.textContent = RT().tab;
   const mtab = document.querySelector('.tab[data-view="ps5map"]'); if (mtab) mtab.textContent = MT().tab;
+  const ntab = document.querySelector('.tab[data-view="monitor"]'); if (ntab) ntab.textContent = MT2().tab;
   const ltab = document.querySelector('.tab[data-view="leap"]'); if (ltab) ltab.textContent = (T[lang] || T.en).tabLeap || '3-day leap';
   const lmeta = document.getElementById('leapMeta'); if (lmeta) lmeta.innerHTML = ((T[lang] || T.en).leapMeta || function(){return '';})(LAB_SNAPSHOT.length ? '2026-11-30' : '');
   const lnote = document.getElementById('leapNote'); if (lnote) lnote.textContent = (T[lang] || T.en).leapNote || '';
@@ -1100,6 +1112,68 @@ function applyLabLabels(){
 }
 
 
+
+
+/* --------------------------- 监控总览 --------------------------- */
+const MON_SNAP = '2026-12-04 03:07 UTC';
+const MON = [
+  { n:'站点页面轮转',     f:'3 分钟',   last:'12-03 21:55', note:'6 个追踪站 44 个页面，只推 48 小时内的条目' },
+  { n:'游戏本体轮询',     f:'3 分钟',   last:'12-03 21:55', note:'VIPortLive / PortWatch / gtapcport 等首页与榜单' },
+  { n:'gamegpu 新稿',     f:'3 分钟',   last:'12-03 21:51', note:'英文站新闻列表，出现新文章即报' },
+  { n:'Fluxer 平台状态',  f:'3 分钟',   last:'12-03 21:29', note:'官方 status page' },
+  { n:'种子猎手',         f:'10 分钟',  last:'12-03 20:43', note:'skidrow 4 个查询 + limetorrents，抓新标题' },
+  { n:'Whiplash Codeberg',f:'3 分钟',   last:'12-03 17:00', note:'提交 / release / 文件数' },
+  { n:'Whiplash 种子健康',f:'30 分钟',  last:'11-30 22:28', note:'DHT 探测 peers/seeders — 已达 no-peers' },
+  { n:'Kelvaroq 专属',    f:'30 分钟',  last:'11-30 19:45', note:'Release + PortWatch 评分' },
+  { n:'ReVIctory 专属',   f:'30 分钟',  last:'12-03 21:41', note:'release / README 媒体链接 / 仓库体积' },
+  { n:'khtracker FPKG',   f:'30 分钟',  last:'11-30 23:15', note:'PS5 FPKG 帖搜索（PPSA38500），新版 dump 会单独告警' },
+  { n:'新仓发现',         f:'30 分钟',  last:'12-03 10:04', note:'15 个关键词 × 48 小时窗口' },
+  { n:'BuildWatch 评分',  f:'30 分钟',  last:'12-03 08:11', note:'19 个项目，分数变动即报' },
+  { n:'XValkyrie 状态',   f:'30 分钟',  last:'12-02 05:01', note:'README 里代号 "The Game" 的兼容状态 — 当前 Menu' },
+  { n:'Fluxer 人数',      f:'30 分钟',  last:'12-03 21:29', note:'Darner / Kelvaroq 成员数，跳变 ≥50 报警' },
+  { n:'jaxe 收录状态',    f:'30 分钟',  last:'12-03 08:12', note:'LAB / EFFORT / CANDIDATE / IGNORED / BUILDWATCH 五态' },
+  { n:'活种探测',         f:'30 分钟',  last:'12-03 00:53', note:'208.77 GiB 种子 DHT 探测，有做种立即落种' },
+  { n:'Xiaohu 发布节奏',  f:'30 分钟',  last:'12-03 19:54', note:'一小时一版，超 6 小时无新版报警' },
+  { n:'自动校验队列',     f:'30 分钟',  last:'12-03 22:02', note:'6 个项目：下载 → 算 SHA-256 → 与官方比对' },
+  { n:'FitGirl 页存活',   f:'30 分钟',  last:'12-03 11:00', note:'体积 / 分包数 / HTTP 状态（451=被下架）' },
+  { n:'ProjectGTAC 长代码',f:'30 分钟', last:'—',           note:'检测是否出现 README 之外的文件 — 仓库已 404' },
+  { n:'git.gtahub.st',    f:'30 分钟',  last:'12-03 22:02', note:'Darner 发版 + 下载量 + 镜像站规模' },
+  { n:'仓库提交',         f:'30 分钟',  last:'12-03 21:42', note:'31 个 GitHub / Gitea 仓库的提交' }
+];
+const MONT = {
+  zh:{ tab:'监控总览', meta:'我在盯什么、多久一次、上次什么时候动过',
+      th:{n:'监控项', f:'频率', last:'上次活动', note:'说明'},
+      note:'说明：多数监控块<b>只在状态变化时写日志</b>，所以"上次活动"很旧通常代表<b>没有变化</b>，而不是出错。真正需要注意的三个：<b>活种探测</b>（11-30 后一直 no-peers）、<b>Whiplash 种子</b>（已死）、<b>ProjectGTAC</b>（仓库已删）。' },
+  en:{ tab:'Monitor', meta:'What I watch, how often, and when it last fired',
+      th:{n:'Monitor', f:'Frequency', last:'Last activity', note:'What it does'},
+      note:'Note: most blocks <b>only log when something changes</b>, so an old "last activity" usually means <b>no change</b>, not a failure. Three to watch: <b>live-swarm probe</b> (no-peers since Nov 30), <b>Whiplash torrent</b> (dead), <b>ProjectGTAC</b> (repo deleted).' },
+  ja:{ tab:'監視一覧', meta:'何を・どの頻度で・最後いつ動いたか',
+      th:{n:'監視項目', f:'頻度', last:'最終動作', note:'内容'},
+      note:'注：多くのブロックは<b>変化があった時だけログを書く</b>ため、「最終動作」が古いのは通常<b>変化なし</b>を意味し、故障ではない。要注意は 3 つ：<b>生存シード探査</b>（11-30 以降 no-peers）、<b>Whiplash シード</b>（死亡）、<b>ProjectGTAC</b>（リポジトリ削除済み）。' },
+  ko:{ tab:'모니터링', meta:'무엇을, 얼마나 자주, 마지막으로 언제 동작했는지',
+      th:{n:'모니터', f:'주기', last:'최근 동작', note:'내용'},
+      note:'참고: 대부분의 블록은 <b>변화가 있을 때만 로그를 남기므로</b> "최근 동작"이 오래된 것은 보통 <b>변화 없음</b>을 뜻하며 고장이 아니다. 주의할 세 가지: <b>생존 시드 탐색</b>(11-30 이후 no-peers), <b>Whiplash 시드</b>(사망), <b>ProjectGTAC</b>(저장소 삭제됨).' }
+};
+const MT2 = () => MONT[lang] || MONT.en;
+
+function renderMon(){
+  const t = MT2();
+  document.getElementById('monMeta').textContent = t.meta + '  ·  快照 ' + MON_SNAP;
+  document.getElementById('monNote').innerHTML = t.note;
+  document.getElementById('monHead').innerHTML =
+    ['n','f','last','note'].map(k => '<th>' + t.th[k] + '</th>').join('');
+  const stale = (s) => /^(11-30|12-0[12])/.test(s) && s < '12-03 12:00';
+  document.getElementById('monBody').innerHTML = MON.map(m => {
+    const old = m.last === '—' || stale(m.last);
+    const col = m.last === '—' ? '#7d8794' : (old ? '#e8d48a' : '#8ef0b4');
+    return '<tr>' +
+      '<td><span class="nm">' + m.n + '</span></td>' +
+      '<td style="font-family:var(--font-mono);font-size:11px">' + m.f + '</td>' +
+      '<td><span style="font-family:var(--font-mono);font-size:11px;color:' + col + '">' + m.last + '</span></td>' +
+      '<td style="font-size:12px;color:#b9c6d4">' + m.note + '</td>' +
+      '</tr>';
+  }).join('');
+}
 
 /* --------------------------- PS5 payload 冲突图 --------------------------- */
 const PS5_RES = [
@@ -1309,10 +1383,12 @@ document.getElementById('tabs').addEventListener('click', e => {
   document.getElementById('viewLow').hidden = view !== 'lowvram';
   document.getElementById('viewRig').hidden = view !== 'rigor';
   document.getElementById('viewMap').hidden = view !== 'ps5map';
+  document.getElementById('viewMon').hidden = view !== 'monitor';
   if (view === 'lab'){ if (!labRows) loadLab(); else renderLab(); }
   if (view === 'lowvram') renderLow();
   if (view === 'rigor') renderRig();
   if (view === 'ps5map') renderMap();
+  if (view === 'monitor') renderMon();
   if (view === 'game') renderGame();
 });
 document.getElementById('labHead').addEventListener('click', e => {
