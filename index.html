@@ -1233,12 +1233,13 @@ const MON = [
   { n:'Fluxer 人数',      f:'30 分钟',  last:'12-03 23:03', note:'Darner / Kelvaroq 成员数，跳变 ≥50 报警' },
   { n:'jaxe 收录状态',    f:'30 分钟',  last:'12-03 08:12', note:'LAB / EFFORT / CANDIDATE / IGNORED / BUILDWATCH 五态' },
   { n:'活种探测',         f:'30 分钟',  last:'12-03 00:53', note:'208.77 GiB 种子 DHT 探测，有做种立即落种' },
-  { n:'Xiaohu 发布节奏',  f:'30 分钟',  last:'12-03 19:54', note:'一小时一版，超 6 小时无新版报警' },
-  { n:'自动校验队列',     f:'30 分钟',  last:'12-03 22:02', note:'6 个项目：下载 → 算 SHA-256 → 与官方比对' },
+  { n:'Xiaohu 发布节奏',  f:'10 分钟',  last:'12-03 19:54', note:'一小时一版，超 6 小时无新版报警' },
+  { n:'自动校验队列',     f:'10 分钟',  last:'12-03 22:02', note:'6 个项目：下载 → 算 SHA-256 → 与官方比对' },
   { n:'FitGirl 页存活',   f:'30 分钟',  last:'12-03 11:00', note:'原始/Repack 体积 · 分包数 · <b>dateModified</b> · HTTP 状态（451=被下架）' },
   { n:'ProjectGTAC 长代码',f:'30 分钟', last:'—',           note:'检测是否出现 README 之外的文件 — 仓库已 404' },
-  { n:'git.gtahub.st',    f:'30 分钟',  last:'12-03 23:04', note:'Darner 发版 + 下载量 + 镜像站规模' },
-  { n:'git.leonida.now',  f:'30 分钟',  last:'12-03 22:59', note:'mandy 官方 Gitea：发版 + 下载量 + 仓数（14 个，含个人 fork）' },
+  { n:'git.gtahub.st',    f:'10 分钟',  last:'12-03 23:04', note:'Darner 发版 + 下载量 + 镜像站规模' },
+  { n:'git.leonida.now',  f:'10 分钟',  last:'12-03 22:59', note:'mandy 官方 Gitea：发版 + 下载量 + 仓数（14 个，含个人 fork）' },
+  { n:'高频项目热轮询',   f:'10 分钟',  last:'12-03 23:13', note:'Xiaohu VIctory 与 MiniVI 单独提频 —— 一天发 10 版，30 分钟会漏中间版本' },
   { n:'仓库提交',         f:'30 分钟',  last:'12-03 23:13', note:'31 个 GitHub / Gitea 仓库的提交' }
 ];
 const MONT = {
