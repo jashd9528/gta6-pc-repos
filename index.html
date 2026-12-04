@@ -1273,7 +1273,17 @@ function renderLow(){
       '<td>' + r.e + '</td>' +
       '</tr>';
   }).join('');
+
+  // 未进 Lab、但明确为 8 GB 设计的项目（静态补充）
+  const extraRow = '<tr style="opacity:.95">' +
+    '<td><span class="nm">Nextena</span><span class="repo">xSavunBeyHD/Nextena · 未进 Lab</span></td>' +
+    '<td class="score" style="color:#7d8794">—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td>' +
+    '<td><span style="color:#8ef0b4;font-weight:700">专为此设计</span>' +
+    '<div style="font-size:11px;color:#7d8794;margin-top:2px">显存池上限 + 动态纹理缩放(1024/512/256) + 零黑屏低 mip 回退；需 RDNA2+</div></td>' +
+    '</tr>';
+  body.innerHTML += extraRow;
 }
+
 document.getElementById('tabs').addEventListener('click', e => {
   const b = e.target.closest('.tab'); if (!b) return;
   view = b.dataset.view;
