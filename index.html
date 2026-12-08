@@ -741,8 +741,8 @@ u:"https://codeberg.org/fheiofhoehio/whipcream"},
 
   {n:{zh:"Kelvaroq 项目站", en:"Kelvaroq project site", ja:"Kelvaroq プロジェクトサイト", ko:"Kelvaroq 프로젝트 사이트"},
    host:"kelvaroq.eu", plat:"pc", platName:{zh:"官方项目站", en:"Official site", ja:"公式サイト", ko:"공식 사이트"},
-   risk:"low", riskName:{zh:"风险：低", en:"Risk: low", ja:"リスク：低", ko:"위험: 낮음"},
-   d:{zh:"唯一有公司实体的项目（Stellarr Studio SAS，法国 / EU 托管）：Rust + D3D12，主打混合内存（UMA 对 PC 双内存）。EN/FR 双语，含互操作性法务声明、隐私与安全披露页。",
+   risk:"mid", riskName:{zh:"⚠ GitHub 已 451", en:"⚠ GitHub 451", ja:"⚠ GitHub 451", ko:"⚠ GitHub 451"},
+   d:{zh:"**GitHub 仓库 12-03 18:05 被 DMCA 下架（141 个仓含父仓）**，但 kelvaroq.eu 与 stellarrstudio.com 均为 200。唯一有公司实体的项目（Stellarr Studio SAS，法国 / EU 托管）：Rust + D3D12，主打混合内存（UMA 对 PC 双内存）。EN/FR 双语，含互操作性法务声明、隐私与安全披露页。",
       en:"The only project with a company behind it (Stellarr Studio SAS, France / EU-hosted): Rust + D3D12, focused on hybrid memory (UMA vs PC's two pools). EN/FR, with interoperability legal notice, privacy and responsible-disclosure pages.",
       ja:"企業が運営する唯一のプロジェクト（Stellarr Studio SAS、フランス／EU ホスト）。Rust + D3D12 でハイブリッドメモリ（UMA 対 PC の2プール）が主眼。EN/FR、相互運用性の法務告知・プライバシー・脆弱性開示ページあり。",
       ko:"기업이 운영하는 유일한 프로젝트(Stellarr Studio SAS, 프랑스/EU 호스팅). Rust + D3D12, 하이브리드 메모리(UMA 대 PC 2풀)가 핵심. EN/FR, 상호운용성 법적 고지·개인정보·취약점 신고 페이지 제공."},
@@ -880,13 +880,17 @@ function renderSites(){
       <ul class="sfacts">${(s.f[lang] || s.f.en).map(x=>`<li>${x}</li>`).join('')}</ul>
       <div class="foot">
         <span class="btns">
-          <button class="btn primary" data-open="${s.u}">${L().open}</button>
-          ${s.mag ? `<button class="btn" data-copy="${s.mag}">${L().magnet}</button>` : ''}
-          <button class="btn" data-copy="${s.u}">${L().link}</button>
+          ${s.u
+            ? `<button class="btn primary" data-open="${s.u}">${L().open}</button>
+               ${s.mag ? `<button class="btn" data-copy="${s.mag}">${L().magnet}</button>` : ''}
+               <button class="btn" data-copy="${s.u}">${L().link}</button>`
+            : (s.addr ? '' : `<span class="tag" style="opacity:.65">${L().removed}</span>`)}
         </span>
       </div>`;
-    el.querySelector('[data-open]').onclick = () => window.open(s.u, '_blank', 'noopener');
-    el.querySelectorAll('[data-copy]').forEach(b => b.onclick = () => copy(b.dataset.copy));
+    if(s.u){
+      el.querySelector('[data-open]').onclick = () => window.open(s.u, '_blank', 'noopener');
+      el.querySelectorAll('[data-copy]').forEach(b => b.onclick = () => copy(b.dataset.copy));
+    }
     sitesBox.appendChild(el);
   }
 }
@@ -1407,7 +1411,8 @@ const GRAVE = [
   { n:'Street-Trash-III-Dezombifie（非移植，GTA VI 里的街机重制）', repo:'—', at:'12-01', cause:'dmca', score:null, testers:null, fork:'—' },
   { n:'Belobug', repo:'Belobug/VIctory-Belobug-AMD', at:'11-27', cause:'tos', score:null, testers:null, fork:'—' },
   { n:'AvatarManz', repo:'avatarmanz/VIctory-7900XTX', at:'11-27', cause:'tos', score:null, testers:null, fork:'—' },
-  { n:'mandy', repo:'ProjectLeonida/mandy', at:'12-03', cause:'dmca', score:70.4, testers:null, fork:'—' }
+  { n:'mandy', repo:'ProjectLeonida/mandy', at:'12-03', cause:'dmca', score:70.4, testers:null, fork:'—' },
+  { n:'Kelvaroq（法国公司 Stellarr Studio SAS）', repo:'stellarr-studio/kelvaroq', at:'12-03', cause:'dmca', score:null, testers:null, fork:'141' }
 ];
 const FAKE = [
   { n:'exascholarstrike/GTA6-Vice-City-Windows-Project', s:112, f:27, files:2, at:'12-04', lure:'gitapp.best' },
