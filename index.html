@@ -183,6 +183,7 @@
     <button class="tab" data-view="monitor"></button>
     <button class="tab" data-view="grave"></button>
     <button class="tab" data-view="whiplash"></button>
+    <button class="tab" data-view="larp"></button>
   </div>
   <div id="viewRepos">
   <div class="grid" id="grid"></div>
@@ -300,6 +301,13 @@
       <div id="whipBody"></div>
     </div>
     <div class="labnote" id="whipNote"></div>
+  </div>
+  <div id="viewLarp" hidden>
+    <div class="labbar"><div class="labmeta" id="larpMeta"></div></div>
+    <div class="tablewrap" style="padding:18px;background:var(--panel)">
+      <div id="larpBody"></div>
+    </div>
+    <div class="labnote" id="larpNote"></div>
   </div>
 </main>
 
@@ -1156,6 +1164,7 @@ function applyLabLabels(){
   const ntab = document.querySelector('.tab[data-view="monitor"]'); if (ntab) ntab.textContent = MT2().tab;
   const grtab = document.querySelector('.tab[data-view="grave"]'); if (grtab) grtab.textContent = GT3().tab;
   const wtab = document.querySelector('.tab[data-view="whiplash"]'); if (wtab) wtab.textContent = WT().tab;
+  const lrtab = document.querySelector('.tab[data-view="larp"]'); if (lrtab) lrtab.textContent = LT4().tab;
   const ltab = document.querySelector('.tab[data-view="leap"]'); if (ltab) ltab.textContent = (T[lang] || T.en).tabLeap || '3-day leap';
   const lmeta = document.getElementById('leapMeta'); if (lmeta) lmeta.innerHTML = ((T[lang] || T.en).leapMeta || function(){return '';})(LAB_SNAPSHOT.length ? '2026-11-30' : '');
   const lnote = document.getElementById('leapNote'); if (lnote) lnote.textContent = (T[lang] || T.en).leapNote || '';
@@ -1171,6 +1180,101 @@ function applyLabLabels(){
 
 
 
+
+
+/* --------------------------- larp 谱系 --------------------------- */
+const LARP = {
+  tree: [
+    { lv:0, n:'Marvisak/VIctory', tag:'根源上游', s:'☠ 12-01 DMCA', c:'#ffb4b4',
+      note:'整个生态的起点。10 月建仓，12-01 被 Take-Two 用 11 份通知之一封杀。' },
+    { lv:1, n:'trustno1-coder/VIctory-NVIDIA', tag:'N 卡主力', s:'☠ 12-01 DMCA', c:'#ffb4b4',
+      note:'生前 Lab 60.6 分 / 782 测试者 / 3.4k fork。死前最后版本 v2026.12.01.01-test。' },
+    { lv:1, n:'fxceless/victory-fork（hyphennn）', tag:'victory-gta6', s:'☠ 12-01 DMCA', c:'#ffb4b4',
+      note:'1k fork。Omonkey、suri 都建在它上面。' },
+    { lv:2, n:'CNF 的 larp（原始）', tag:'CNF-Larp 基座', s:'⚠ 代码未公开', c:'#e8d48a',
+      note:'LarpCity 自述「它不是 CNF 原始的 larp，只是从它起步」。CNF 那条线仍闭源。' },
+    { lv:2, n:'larpcity/larp', tag:'LarpCity（独立项目）', s:'★9,552 · BW 93%', c:'#8ef0b4',
+      note:'12-05 建仓，3 天 9.5k 星。v1.2.5 单资产 12,586 下载、v1.2.4 单资产 63,135 下载。GPL-3.0，自带 sha256.txt。' },
+    { lv:3, n:'iceboerg00/larp-amd', tag:'AMD 特化', s:'★2,313 · Lab 89.0 (#1)', c:'#8ef0b4',
+      note:'唯一在 Lab 拿第一的分支。v4.6 专门修 RX 9000 的 amdxc64.dll 崩溃。' },
+    { lv:3, n:'RicerBoy/DropItLikeItsHot', tag:'= larp-dilih', s:'★114 · BW 90%', c:'#8ef0b4',
+      note:'BuildWatch 里叫 larp-dilih，仓库名完全不同（DropItLikeItsHot）。' },
+    { lv:3, n:'v1.2.4-linux', tag:'Linux/Proton', s:'分支 tag', c:'#cfe3ff',
+      note:'larpcity 仓库内的 linux 分支发布，不是独立仓。' },
+    { lv:2, n:'VIda-LARP', tag:'待查', s:'?', c:'#7d8794',
+      note:'LarpCity README 点名提到，但未在 GitHub 找到对应仓。' },
+    { lv:2, n:'Darner（TrustNo1）', tag:'原作者续命', s:'★? · Lab 75.6 / 92 证据', c:'#8ef0b4',
+      note:'GitHub 镜像 + git.gtahub.st 官方。Fluxer 46,894 人。' }
+  ],
+  reddit: [
+    '**Radicle P2P 镜像**：`rad:z2nvNqdyYH5xcH1zYiBKDdUS7C2cn` —— GitHub 挂了也能 clone',
+    '**Fluxer 社区**：`fluxer.gg/AIsq2bg7`（他们自己的，不是 Darner 的）',
+    '**Discussions** 承担 Q&A，Issues 只收带 zip-logs 的 bug',
+    '**发布通道**：Stable vs AMD 两条，FULL vs UPDATE 两种 zip',
+    '**版本识别**：标题栏显示 `LarpCity vX.Y.Z`；自己编译显示 `LarpCity dev`',
+    '**保留旧名**：程序仍叫 `larp.exe`、文件夹仍叫 `Larp\\`、环境变量仍是 `LARP_*`'
+  ],
+  why: [
+    { k:'为什么它能活', v:'自建 Radicle P2P 镜像 + 独立 Fluxer + 改名不复用 VIctory 的字号' },
+    { k:'为什么 Lab 第 2', v:'CNF 的 shader 翻译器是唯一做到「99.6% 翻完」的（12-01 上游数据）' },
+    { k:'为什么下载量最高', v:'v1.2.4 单资产 63,135 次 —— 因为它提供 UPDATE 包（17 MB），不必重下 127 MB' },
+    { k:'为什么值得注意', v:'它是唯一一个「防 DMCA 架构」做到 P2P 层面的项目' }
+  ]
+};
+
+const LARPT = {
+  zh:{ tab:'larp 谱系', title:'larp 系谱系图 —— 12-01 大清算之后长出来的新主干',
+      meta:'核实时间 2026-12-08 02:45 UTC ｜ 全部数据来自 GitHub API 与项目 README',
+      hTree:'血统树', hRed:'抗封设计', hWhy:'四个为什么',
+      note:'关键结论：<b>larpcity 不是 CNF 的 larp</b>。它的 README 明确写「这是独立项目，不是 CNF 原始的 larp，也不是其他 fork」。它保留了程序名（larp.exe / Larp\\ / LARP_* 变量）但换了版本标识 —— 这是<b>有意的「兼容旧名、划清血统」策略</b>。' },
+  en:{ tab:'larp lineage', title:'The larp family tree — the new trunk that grew after the Dec 1 purge',
+      meta:'Verified 2026-12-08 02:45 UTC ｜ all figures from the GitHub API and project READMEs',
+      hTree:'Lineage', hRed:'Anti-takedown design', hWhy:'Four whys',
+      note:'Key finding: <b>larpcity is not CNF\'s larp</b>. Its README states plainly that it is its own project — not CNF\'s original larp and not one of the other forks. It keeps the program name (larp.exe / Larp\\ / LARP_* variables) but changes the version identity: a deliberate <b>"keep the name, draw a clean lineage"</b> strategy.' },
+  ja:{ tab:'larp 系譜', title:'larp 系の系譜図 — 12-01 の大掃除後に伸びた新しい幹',
+      meta:'確認 2026-12-08 02:45 UTC ｜ 数値は GitHub API と各 README 由来',
+      hTree:'血統樹', hRed:'削除対策', hWhy:'4 つの理由',
+      note:'要点：<b>larpcity は CNF の larp ではない</b>。README に「独立したプロジェクトであり、CNF の元の larp でも他のフォークでもない」と明記。プログラム名（larp.exe / Larp\\ / LARP_* 変数）は維持しつつ版标识を変える — <b>「名前は残し血統を切る」戦略</b>。' },
+  ko:{ tab:'larp 계보', title:'larp 계보도 — 12-01 대청소 이후 자라난 새 줄기',
+      meta:'확인 2026-12-08 02:45 UTC ｜ 수치는 GitHub API와 각 README 기반',
+      hTree:'혈통수', hRed:'삭제 방어 설계', hWhy:'네 가지 이유',
+      note:'핵심: <b>larpcity는 CNF의 larp가 아니다</b>. README에 「독자 프로젝트이며 CNF 원본 larp도 다른 포크도 아니다」라고 명시. 프로그램 이름(larp.exe / Larp\\ / LARP_* 변수)은 유지하되 버전 표기는 바꿈 — <b>「이름은 유지하고 혈통은 끊는다」 전략</b>.' }
+};
+const LT4 = () => LARPT[lang] || LARPT.en;
+
+function renderLarp(){
+  const t = LT4();
+  document.getElementById('larpMeta').textContent = t.meta;
+  document.getElementById('larpNote').innerHTML = t.note;
+
+  let html = '<div style="font-size:15px;font-weight:700;margin-bottom:16px;color:#8ef0b4">' + t.title + '</div>';
+
+  html += '<div style="font-weight:700;margin:10px 0 10px;color:#9fb3c8">① ' + t.hTree + '</div>';
+  for (const n of LARP.tree) {
+    const pad = 14 + n.lv * 26;
+    html += '<div style="padding:9px 0 9px ' + pad + 'px;border-left:' + (n.lv ? '2px solid #26303c' : 'none') + ';margin-left:' + (n.lv * 8) + 'px">' +
+      '<div style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap">' +
+      '<span style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:#cfe3ff">' + n.n + '</span>' +
+      '<span style="font-size:10px;color:#7d8794;border:1px solid #26303c;padding:1px 6px;border-radius:4px">' + n.tag + '</span>' +
+      '<span style="font-size:11px;font-weight:700;color:' + n.c + '">' + n.s + '</span></div>' +
+      '<div style="font-size:11.5px;color:#8b9bb0;margin-top:3px;line-height:1.6">' + n.note + '</div></div>';
+  }
+
+  html += '<div style="font-weight:700;margin:20px 0 10px;color:#9fb3c8">② ' + t.hRed + '</div>';
+  html += '<ul style="font-size:12px;color:#b9c6d4;line-height:2;margin:0;padding-left:18px">';
+  for (const r of LARP.reddit) html += '<li>' + r + '</li>';
+  html += '</ul>';
+
+  html += '<div style="font-weight:700;margin:20px 0 10px;color:#9fb3c8">③ ' + t.hWhy + '</div>';
+  html += '<table class="labtable"><tbody>';
+  for (const w of LARP.why) {
+    html += '<tr><td style="width:190px;color:#cfe3ff;font-weight:700">' + w.k + '</td>' +
+            '<td style="font-size:12px;color:#b9c6d4">' + w.v + '</td></tr>';
+  }
+  html += '</tbody></table>';
+
+  document.getElementById('larpBody').innerHTML = html;
+}
 
 /* --------------------------- Whiplash 档案 --------------------------- */
 const WHIP = {
@@ -1616,6 +1720,7 @@ document.getElementById('tabs').addEventListener('click', e => {
   document.getElementById('viewMon').hidden = view !== 'monitor';
   document.getElementById('viewGrave').hidden = view !== 'grave';
   document.getElementById('viewWhiplash').hidden = view !== 'whiplash';
+  document.getElementById('viewLarp').hidden = view !== 'larp';
   if (view === 'lab'){ if (!labRows) loadLab(); else renderLab(); }
   if (view === 'lowvram') renderLow();
   if (view === 'rigor') renderRig();
@@ -1623,6 +1728,7 @@ document.getElementById('tabs').addEventListener('click', e => {
   if (view === 'monitor') renderMon();
   if (view === 'grave') renderGrave();
   if (view === 'whiplash') renderWhiplash();
+  if (view === 'larp') renderLarp();
   if (view === 'game') renderGame();
 });
 document.getElementById('labHead').addEventListener('click', e => {
