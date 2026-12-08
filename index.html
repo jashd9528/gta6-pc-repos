@@ -1164,31 +1164,38 @@ function applyLabLabels(){
 
 /* --------------------------- 死亡名单 --------------------------- */
 const GRAVE = [
-  { n:'VIctory（根源上游）', repo:'Marvisak/VIctory',            at:'12-01', cause:'dmca', score:null,  testers:null, notice:'take-two-6.md' },
-  { n:'hyphennn（victory-gta6）', repo:'fxceless/victory-fork',  at:'12-01', cause:'dmca', score:null,  testers:null, notice:'take-two-8.md' },
-  { n:'VIctory-NVIDIA', repo:'trustno1-coder/VIctory-NVIDIA',    at:'12-01', cause:'dmca', score:60.6,  testers:782,  notice:'take-two-2.md' },
-  { n:'DexNom', repo:'DexNom/VIctory',                           at:'12-01', cause:'dmca', score:45.2,  testers:84,   notice:'take-two-6.md' },
-  { n:'RAZDA4A-XEN', repo:'crossducking/RAZDA4A-XEN',            at:'12-01', cause:'dmca', score:47.7,  testers:32,   notice:'take-two-6.md' },
-  { n:'VIctory-NVIDIA-HWRT', repo:'Leslie-d-a/VIctory-NVIDIA-HWRT', at:'12-01', cause:'dmca', score:null, testers:32,  notice:'take-two-2.md' },
-  { n:'VIctory-8GB', repo:'warpGTAIV/VIctory-8GB',               at:'12-01', cause:'dmca', score:null,  testers:18,   notice:'take-two-2.md' },
-  { n:'AnyXboxX', repo:'LooperSalty/AnyXboxX',                   at:'12-01', cause:'dmca', score:null,  testers:null, notice:'take-two-3.md' },
-  { n:'Belobug', repo:'Belobug/VIctory-Belobug-AMD',             at:'11-27', cause:'tos',  score:null,  testers:null, notice:'—' },
-  { n:'AvatarManz', repo:'avatarmanz/VIctory-7900XTX',           at:'11-27', cause:'tos',  score:null,  testers:null, notice:'—' },
-  { n:'mandy', repo:'ProjectLeonida/mandy',                       at:'12-03', cause:'dmca', score:70.4,  testers:null, notice:'take-two-4.md' },
-  { n:'ScarlettPort', repo:'ZigZagBoi1/ScarlettPort',             at:'12-03', cause:'dmca', score:null,  testers:null, notice:'—' }
+  { n:'VIctory（根源上游）', repo:'Marvisak/VIctory', at:'12-01', cause:'dmca', score:null, testers:null, fork:'2.7k' },
+  { n:'hyphennn（victory-gta6）', repo:'fxceless/victory-fork', at:'12-01', cause:'dmca', score:null, testers:null, fork:'1k' },
+  { n:'VIctory-NVIDIA', repo:'trustno1-coder/VIctory-NVIDIA', at:'12-01', cause:'dmca', score:60.6, testers:782, fork:'3.4k' },
+  { n:'VIctory-macOS（Apple Silicon）', repo:'halfwave50/VIctory-macOS-halfwave50', at:'12-01', cause:'dmca', score:null, testers:null, fork:'—' },
+  { n:'DexNom', repo:'DexNom/VIctory', at:'12-01', cause:'dmca', score:45.2, testers:84, fork:'随 VIctory 网络' },
+  { n:'RAZDA4A-XEN', repo:'crossducking/RAZDA4A-XEN', at:'12-01', cause:'dmca', score:47.7, testers:32, fork:'随胜利网络' },
+  { n:'VIctory-NVIDIA-HWRT', repo:'Leslie-d-a/VIctory-NVIDIA-HWRT', at:'12-01', cause:'dmca', score:null, testers:32, fork:'随 N 卡网络' },
+  { n:'VIctory-8GB', repo:'warpGTAIV/VIctory-8GB', at:'12-01', cause:'dmca', score:null, testers:18, fork:'随 VIctory 网络' },
+  { n:'VIctoryNVIDIALINUX', repo:'（未确认真实地址）', at:'12-01', cause:'dmca', score:null, testers:null, fork:'随 N 卡网络' },
+  { n:'AnyXboxX', repo:'LooperSalty/AnyXboxX', at:'12-01', cause:'dmca', score:null, testers:null, fork:'—' },
+  { n:'Vice-Tay', repo:'TaynanGT/Vice-Tay', at:'12-01', cause:'dmca', score:null, testers:null, fork:'—' },
+  { n:'vilocity', repo:'voidopcode/vilocity', at:'12-01', cause:'dmca', score:null, testers:null, fork:'—' },
+  { n:'VI-BR-PORT', repo:'edsuuu/VI-BR-PORT', at:'12-01', cause:'dmca', score:null, testers:null, fork:'—' },
+  { n:'klbf-lab', repo:'PastiiJay/klbf-lab', at:'12-01', cause:'dmca', score:null, testers:null, fork:'—' },
+  { n:'ScarlettPort', repo:'ZigZagBoi1/ScarlettPort', at:'12-01', cause:'dmca', score:null, testers:null, fork:'—' },
+  { n:'Street-Trash-III-Dezombifie（非移植，GTA VI 里的街机重制）', repo:'—', at:'12-01', cause:'dmca', score:null, testers:null, fork:'—' },
+  { n:'Belobug', repo:'Belobug/VIctory-Belobug-AMD', at:'11-27', cause:'tos', score:null, testers:null, fork:'—' },
+  { n:'AvatarManz', repo:'avatarmanz/VIctory-7900XTX', at:'11-27', cause:'tos', score:null, testers:null, fork:'—' },
+  { n:'mandy', repo:'ProjectLeonida/mandy', at:'12-03', cause:'dmca', score:70.4, testers:null, fork:'—' }
 ];
 const GRAVET = {
   zh:{ tab:'死亡名单', meta:'被 Take-Two 清掉的仓库 ｜ 12-01 一天内用 8 份独立通知砍掉了整棵 VIctory 主树干',
-      th:{n:'项目', repo:'仓库', at:'日期', cause:'原因', score:'死前 Lab 分', t:'测试者'},
-      note:'读法：<b>12-01 是分水岭</b> —— 上游根仓 Marvisak/VIctory 和 fxceless/victory-fork 同一天被砍，主要分支被 8 份通知逐一点名。此后所有项目开始自建 Gitea（Darner→git.gtahub.st、mandy→git.leonida.now）。<b>仍然活着的是 11 月下旬之后才建的新仓</b>。' },
+      th:{n:'项目', repo:'仓库', at:'日期', cause:'原因', score:'死前 Lab 分', t:'测试者', fk:'fork 规模'},
+      note:'读法：<b>12-01 傍晚 18:43–19:00 UTC，Take-Two 递交 11 份 DMCA 通知</b>，GitHub 一并执行并对整个 fork 网络生效 —— 合计约 <b>7,900 个仓库</b>，其中 <b>九成属于 VIctory 家族</b>。VIctory-NVIDIA 的网络最大（<b>3.4k</b>）、VIctory <b>2.7k</b>、victory-fork <b>1k</b>。注意：<b>11 份通知里有 9 份，GitHub 明确表示「反规避主张证据不足」，但因其他版权主张成立仍照删不误</b>。另有 4 个项目（DexNom、RAZDA4A-XEN、VIctory-NVIDIA-HWRT、VIctory-8GB）<b>没被点名</b>，只因身处 fork 网络而被连带清除。第 11 份通知与移植无关，针对的是 GTA VI 里那款街机游戏的重制。' },
   en:{ tab:'Graveyard', meta:'Repositories Take-Two removed ｜ on Dec 1 alone, eight separate notices cut down the whole VIctory trunk',
-      th:{n:'Project', repo:'Repository', at:'Date', cause:'Cause', score:'Last Lab score', t:'Testers'},
+      th:{n:'Project', repo:'Repository', at:'Date', cause:'Cause', score:'Last Lab score', t:'Testers', fk:'Forks'},
       note:'How to read: <b>Dec 1 is the watershed</b> — the root upstream Marvisak/VIctory and fxceless/victory-fork were cut the same day, and the main branches were named in eight separate notices. Every project has since moved to self-hosted Gitea (Darner to git.gtahub.st, mandy to git.leonida.now). <b>What survives are repositories created in late November or later.</b>' },
   ja:{ tab:'死亡リスト', meta:'Take-Two が削除したリポジトリ ｜ 12-01 の一日で 8 通の通知により VIctory の幹ごと伐採',
-      th:{n:'プロジェクト', repo:'リポジトリ', at:'日付', cause:'理由', score:'最後の Lab スコア', t:'テスター'},
+      th:{n:'プロジェクト', repo:'リポジトリ', at:'日付', cause:'理由', score:'最後の Lab スコア', t:'テスター', fk:'フォーク数'},
       note:'読み方：<b>12-01 が分水嶺</b>。上流の Marvisak/VIctory と fxceless/victory-fork が同日に削除され、主要ブランチが 8 通の通知で個別指名された。以後すべてのプロジェクトが自前 Gitea へ移行（Darner→git.gtahub.st、mandy→git.leonida.now）。<b>生き残っているのは 11 月下旬以降に作られた新しいリポジトリ</b>。' },
   ko:{ tab:'사망 명단', meta:'Take-Two가 삭제한 저장소 ｜ 12-01 하루에 8건의 별도 통지로 VIctory 줄기를 통째로 베어냄',
-      th:{n:'프로젝트', repo:'저장소', at:'날짜', cause:'사유', score:'마지막 Lab 점수', t:'테스터'},
+      th:{n:'프로젝트', repo:'저장소', at:'날짜', cause:'사유', score:'마지막 Lab 점수', t:'테스터', fk:'포크 규모'},
       note:'읽는 법: <b>12-01이 분수령</b>. 상류 루트 Marvisak/VIctory와 fxceless/victory-fork가 같은 날 삭제되고 주요 브랜치가 8건의 통지로 개별 지목됨. 이후 모든 프로젝트가 자체 Gitea로 이동(Darner→git.gtahub.st, mandy→git.leonida.now). <b>살아남은 것은 11월 하순 이후 만들어진 새 저장소</b>.' }
 };
 const GT3 = () => GRAVET[lang] || GRAVET.en;
@@ -1198,7 +1205,7 @@ function renderGrave(){
   document.getElementById('graveMeta').textContent = t.meta;
   document.getElementById('graveNote').innerHTML = t.note;
   document.getElementById('graveHead').innerHTML =
-    ['n','repo','at','cause','score','t'].map(k => '<th>' + t.th[k] + '</th>').join('');
+    ['n','repo','at','cause','score','t','fk'].map(k => '<th>' + t.th[k] + '</th>').join('');
   const causeBadge = c => c === 'dmca'
     ? '<span style="color:#ffb4b4;font-weight:700">DMCA 451</span>'
     : '<span style="color:#e8d48a;font-weight:700">ToS</span>';
@@ -1209,7 +1216,7 @@ function renderGrave(){
     '<td style="font-family:var(--font-mono);font-size:11px">' + g.at + '</td>' +
     '<td>' + causeBadge(g.cause) + '</td>' +
     '<td>' + (g.score != null ? g.score.toFixed(1) : '—') + '</td>' +
-    '<td>' + (g.testers != null ? g.testers : '—') + '</td>' +
+    '<td>' + (g.testers != null ? g.testers : '—') + '</td>' + '<td style="font-family:var(--font-mono);font-size:11px;color:#7d8794">' + (g.fork || '—') + '</td>' +
     '</tr>'
   ).join('');
 }
