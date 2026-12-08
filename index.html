@@ -1193,8 +1193,14 @@ const WHIP = {
     { d:'12-01~', t:'作者 Gear 公布 v2 路线图（M0–M6，含 1000+ 自动跑分），但无任何公开仓库' }
   ],
   local: [
-    '本地已存：whiplash/Whiplash/ — 1,382 个文件 / 53.3 MB（含 PROVENANCE.txt 血统链）',
-    '本地已存：drops/a46e75b9feff01bbf4cd6542c279d514f533cb4a.torrent'
+    'whiplash/Whiplash/ — 1,296 个文件 / 48.64 MB（三个分支：AMD 282 / NVIDIA 370 / Launcher 39）',
+    'drops/a46e75b9feff01bbf4cd6542c279d514f533cb4a.torrent — 原始种子元数据'
+  ],
+  downloads: [
+    { n:'Whiplash-source-clean.zip', size:'6.23 MB', sha:'61b6de5613f9195f7b21ebd846d1d1aa33b94b7c712c430806c9cd81e4148d6b',
+      note:'仅三个分支的源码与文档（691 文件 / 21.36 MB 解压）', rec:true },
+    { n:'Whiplash-source-archive.zip', size:'6.32 MB', sha:'3caa6033edb8ca7f081af1351bf98cb3968d611f06a2ef40c6031ea1a90bc3a3',
+      note:'完整归档，含 .pad/（605 个填充文件，27 MB 解压后）', rec:false }
   ],
   successors: [
     { n:'Darner', who:'原 VIctory-NVIDIA 作者 TrustNo1', size:'Fluxer 38,114 人', where:'git.gtahub.st/TrustNo1/Darner', ok:true },
@@ -1206,19 +1212,19 @@ const WHIP = {
 const WHIPT = {
   zh:{ tab:'Whiplash 档案', title:'Whiplash — 这场移植竞赛里唯一「从未发布过任何构建」的项目',
       meta:'状态核实时间 2026-12-08 02:11 UTC ｜ 全部条目均已实测',
-      hState:'现状', hTime:'时间线', hLocal:'我方留档', hSucc:'技术路线的继承者',
+      hState:'现状', hTime:'时间线', hLocal:'我方留档', hDl:'下载（我方打包，非官方发布）', hDlName:'文件', hDlSize:'大小', hDlCopy:'复制哈希', hSucc:'技术路线的继承者',
       note:'结论：Whiplash 已经不是一个「可加入的项目」。源码仓还在但停在 11-30，零 Release，种子做种者归零，社区无有效入口。它在 11 月底被宣传为「1:1 兼容主机、内存只要 74 GB」的领跑者，但<b>整个生命周期里没有发布过一个可运行构建</b>。它倒下之后，继承同一技术路线的 Darner / foxhound / Xiaohu 反而都活得好。' },
   en:{ tab:'Whiplash file', title:'Whiplash — the only project in this race that never shipped a single build',
       meta:'Status verified 2026-12-08 02:11 UTC ｜ every row measured',
-      hState:'Current state', hTime:'Timeline', hLocal:'Our archive', hSucc:'Heirs to the code line',
+      hState:'Current state', hTime:'Timeline', hLocal:'Our archive', hDl:'Downloads (our packaging, not an official release)', hDlName:'File', hDlSize:'Size', hDlCopy:'Copy hash', hSucc:'Heirs to the code line',
       note:'Verdict: Whiplash is no longer a joinable project. The source repo still returns 200 but stopped on Nov 30, there are zero releases, the torrent has no seeders, and there is no working community invite. In late November it was billed as the leader — "1:1 console parity, 74 GB of RAM" — yet <b>it never published one runnable build in its entire life</b>. The projects that inherited its code line (Darner, foxhound, Xiaohu) are all doing better.' },
   ja:{ tab:'Whiplash 記録', title:'Whiplash — この移植競争で唯一「動作するビルドを一度も公開しなかった」プロジェクト',
       meta:'状態確認 2026-12-08 02:11 UTC ｜ 全項目実測',
-      hState:'現状', hTime:'年表', hLocal:'当方の保管', hSucc:'技術路線の後継',
+      hState:'現状', hTime:'年表', hLocal:'当方の保管', hDl:'ダウンロード（当方の梱包、公式配布ではない）', hDlName:'ファイル', hDlSize:'サイズ', hDlCopy:'ハッシュをコピー', hSucc:'技術路線の後継',
       note:'結論：Whiplash はもはや「参加できるプロジェクト」ではない。ソースリポジトリは 200 を返すが 11-30 で停止、Release はゼロ、シードにシーダーなし、有効なコミュニティ招待もない。11 月末には「1:1 で本体同等・メモリ 74 GB」の先頭走者と喧伝されたが、<b>生涯で一度も実行可能なビルドを公開していない</b>。同じ路線を継いだ Darner / foxhound / Xiaohu はいずれも存続している。' },
   ko:{ tab:'Whiplash 기록', title:'Whiplash — 이 이식 경쟁에서 유일하게 「실행 가능한 빌드를 한 번도 공개하지 않은」 프로젝트',
       meta:'상태 확인 2026-12-08 02:11 UTC ｜ 전 항목 실측',
-      hState:'현황', hTime:'연표', hLocal:'당사 보관', hSucc:'기술 노선의 계승자',
+      hState:'현황', hTime:'연표', hLocal:'당사 보관', hDl:'다운로드(당사 패키징, 공식 배포 아님)', hDlName:'파일', hDlSize:'크기', hDlCopy:'해시 복사', hSucc:'기술 노선의 계승자',
       note:'결론: Whiplash는 더 이상 「참여 가능한 프로젝트」가 아니다. 소스 저장소는 200을 반환하지만 11-30에 멈췄고, Release는 0개, 시드에 시더가 없으며, 유효한 커뮤니티 초대도 없다. 11월 말에는 「1:1 콘솔 동등, 메모리 74 GB」의 선두로 홍보되었으나 <b>생애 동안 실행 가능한 빌드를 단 하나도 공개하지 않았다</b>. 같은 노선을 이은 Darner / foxhound / Xiaohu는 모두 살아 있다.' }
 };
 const WT = () => WHIPT[lang] || WHIPT.en;
@@ -1251,6 +1257,18 @@ function renderWhiplash(){
   html += '<ul style="font-size:12px;color:#b9c6d4;line-height:1.9;margin:0;padding-left:18px">';
   for (const l of WHIP.local) html += '<li>' + l + '</li>';
   html += '</ul>';
+
+  html += '<div style="font-weight:700;margin:18px 0 8px;color:#9fb3c8">③b ' + t.hDl + '</div>';
+  html += '<table class="labtable"><thead><tr><th>' + t.hDlName + '</th><th>' + t.hDlSize + '</th><th>SHA-256</th><th></th></tr></thead><tbody>';
+  for (const d of WHIP.downloads) {
+    html += '<tr><td><b style="font-family:var(--font-mono);font-size:11px">' + d.n + '</b>' +
+            (d.rec ? ' <span style="color:#8ef0b4;font-size:10px;font-weight:700">RECOMMENDED</span>' : '') +
+            '<div style="font-size:11px;color:#7d8794;margin-top:2px">' + d.note + '</div></td>' +
+            '<td style="font-family:var(--font-mono);font-size:11px">' + d.size + '</td>' +
+            '<td style="font-family:var(--font-mono);font-size:10px;color:#7d8794;word-break:break-all">' + d.sha + '</td>' +
+            '<td><button class="btn" data-copy="' + d.sha + '">' + t.hDlCopy + '</button></td></tr>';
+  }
+  html += '</tbody></table>';
 
   html += '<div style="font-weight:700;margin:18px 0 8px;color:#9fb3c8">④ ' + t.hSucc + '</div>';
   html += '<table class="labtable"><tbody>';
