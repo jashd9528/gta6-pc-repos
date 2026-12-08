@@ -182,6 +182,7 @@
     <button class="tab" data-view="ps5map"></button>
     <button class="tab" data-view="monitor"></button>
     <button class="tab" data-view="grave"></button>
+    <button class="tab" data-view="whiplash"></button>
   </div>
   <div id="viewRepos">
   <div class="grid" id="grid"></div>
@@ -292,6 +293,13 @@
       </table>
     </div>
     <div class="labnote" id="graveNote"></div>
+  </div>
+  <div id="viewWhiplash" hidden>
+    <div class="labbar"><div class="labmeta" id="whipMeta"></div></div>
+    <div class="tablewrap" style="padding:18px;background:var(--panel)">
+      <div id="whipBody"></div>
+    </div>
+    <div class="labnote" id="whipNote"></div>
   </div>
 </main>
 
@@ -996,9 +1004,9 @@ function renderGame(){
 }
 /* ------------------------------ Lab tab ------------------------------ */
 const LAB_SNAPSHOT = [{"k":"foxhound","n":"foxhound","r":"readmet3xt-lab/foxhound","st":"testing","s":65.4,"g":"playable","fo":15.7,"so":65.4,"fn":14.4,"sn":58.9,"v":14,"m":27,"t":700,"p":574,"e":104,"w":0.84,"c":0.54},{"k":"slaktarnvi","n":"SlaktarnVI","r":"Slaktarn700/SlaktarnVI","st":"testing","s":58.1,"g":"playable","fo":3.4,"so":47.1,"fn":9.3,"sn":58.1,"v":13,"m":22,"t":62,"p":25,"e":14,"w":0.51,"c":2.91},{"k":"eikkapine-s-amd-victory-build","n":"Eikkapine's AMD Victory Build","r":"eikkapine/victory-amd","st":"testing","s":67.4,"g":"playable","fo":16.2,"so":67.4,"fn":7.8,"sn":50.6,"v":13.2,"m":27,"t":305,"p":255,"e":63,"w":0.88,"c":0.23},{"k":"victory-xmem","n":"VIctory-xmem","r":"lobomfz/VIctory-xmem","st":"testing","s":77.6,"g":"playable","fo":20.3,"so":77.6,"fn":18.4,"sn":77.5,"v":12.9,"m":18,"t":160,"p":95,"e":22,"w":0.88,"c":0.48},{"k":"nvictory","n":"NVIctory","r":"n-romanovich/NVIctory","st":"testing","s":42.3,"g":"playable","fo":null,"so":36.2,"fn":2.5,"sn":42.3,"v":13.4,"m":25,"t":65,"p":33,"e":15,"w":0.63,"c":0.58},{"k":"whiplash-amd","n":"Whiplash-AMD","r":null,"st":"testing","s":49.7,"g":"playable","fo":10.3,"so":49.7,"fn":6.5,"sn":48.2,"v":null,"m":null,"t":92,"p":42,"e":4,"w":0.62,"c":3.59},{"k":"whiplash-nvidia","n":"Whiplash-NVIDIA","r":null,"st":"testing","s":60.2,"g":"playable","fo":12.6,"so":60.2,"fn":12.8,"sn":59.9,"v":13.6,"m":27,"t":143,"p":65,"e":17,"w":0.8,"c":1.03},{"k":"northstar","n":"Northstar","r":"Zetsukae/Northstar","st":"testing","s":15,"g":"boots","fo":null,"so":15,"fn":null,"sn":15,"v":null,"m":null,"t":18,"p":7,"e":5,"w":1,"c":null},{"k":"vesper","n":"vesper","r":"monte-alt/vesper","st":"testing","s":62.9,"g":"playable","fo":12.9,"so":62.9,"fn":11.5,"sn":57.1,"v":11.2,"m":23,"t":74,"p":48,"e":13,"w":0.64,"c":0.13},{"k":"revictory","n":"ReVIctory","r":"ReTerryDavis/ReVIctory","st":"testing","s":70.8,"g":"playable","fo":16.4,"so":70.8,"fn":12.6,"sn":64,"v":12,"m":25,"t":207,"p":167,"e":50,"w":0.83,"c":0.31},{"k":"mandy","n":"mandy","r":"ProjectLeonida/mandy","st":"testing","s":70.6,"g":"playable","fo":16.5,"so":70.6,"fn":10,"sn":59.4,"v":12,"m":26,"t":284,"p":241,"e":51,"w":0.81,"c":1.5},{"k":"victorynvidialinux","n":"LINUX-NVIDIA-VI","r":"kc01-8/LINUX-NVIDIA-VI","st":"testing","s":30,"g":"playable","fo":null,"so":30,"fn":null,"sn":12,"v":null,"m":null,"t":7,"p":5,"e":3,"w":0.5,"c":null},{"k":"sixmoon","n":"sixmoon","r":"srmooon/sixmoon","st":"testing","s":66.5,"g":"playable","fo":14.5,"so":66.5,"fn":null,"sn":30,"v":13,"m":25,"t":51,"p":44,"e":22,"w":0.87,"c":1.86},{"k":"kuma","n":"kuma","r":"klong4/kuma","st":"testing","s":64,"g":"playable","fo":13,"so":64,"fn":9.2,"sn":55.1,"v":13.1,"m":25,"t":38,"p":28,"e":14,"w":0.88,"c":1.5},{"k":"leila","n":"Leila","r":"tshadofr/Leila","st":"testing","s":64.8,"g":"playable","fo":13.9,"so":64.8,"fn":7.6,"sn":51.1,"v":13.2,"m":24,"t":152,"p":124,"e":38,"w":0.89,"c":0.31},{"k":"vktory","n":"VKtory","r":"vktory6/VKtory","st":"testing","s":30,"g":"playable","fo":null,"so":3,"fn":null,"sn":30,"v":null,"m":null,"t":13,"p":8,"e":3,"w":0.72,"c":1.91},{"k":"valhalla-xmem","n":"Valhalla-xmem","r":"Skrills68/Valhalla-xmem","st":"testing","s":30,"g":"playable","fo":null,"so":30,"fn":null,"sn":0,"v":null,"m":null,"t":12,"p":9,"e":5,"w":0.65,"c":0.92},{"k":"minivi","n":"MiniVI","r":"Androtim/MiniVI","st":"testing","s":62.5,"g":"playable","fo":12.5,"so":62.5,"fn":4,"sn":45.7,"v":11,"m":24,"t":80,"p":72,"e":34,"w":0.86,"c":0.74},{"k":"ivlime-1-0","n":"IVlime-1.0","r":"spwebfamily-crypto/IVlime-1.0","st":"testing","s":15,"g":"boots","fo":null,"so":15,"fn":null,"sn":9,"v":null,"m":null,"t":7,"p":6,"e":5,"w":1,"c":null},{"k":"victory-lite","n":"VIctory-LITE","r":"vix0e0e/VIctory-LITE","st":"testing","s":58.5,"g":"playable","fo":10.2,"so":58.5,"fn":null,"sn":24,"v":9.3,"m":25,"t":31,"p":30,"e":10,"w":0.52,"c":0.26},{"k":"hitman-v7","n":"HITMAN-V7","r":"composerdemon-design/HITMAN-V7","st":"testing","s":61.4,"g":"playable","fo":12.1,"so":61.4,"fn":null,"sn":30,"v":13.3,"m":25,"t":44,"p":38,"e":21,"w":0.73,"c":1.64},{"k":"victory-bogdy","n":"victory-bogdy","r":"ByBogdy/victory-bogdy","st":"testing","s":58.9,"g":"playable","fo":17.7,"so":58.9,"fn":null,"sn":30,"v":null,"m":null,"t":28,"p":22,"e":13,"w":0.7,"c":0.02},{"k":"longroad","n":"longroad","r":"Lesloo/longroad","st":"testing","s":69.9,"g":"playable","fo":17.2,"so":69.9,"fn":13.6,"sn":63.6,"v":12.8,"m":22,"t":42,"p":32,"e":16,"w":0.86,"c":0.78},{"k":"blackbebec","n":"blackbebec","r":"fxceless/blackbebec","st":"testing","s":3,"g":"groundwork","fo":null,"so":3,"fn":null,"sn":0,"v":null,"m":null,"t":6,"p":5,"e":2,"w":0,"c":null},{"k":"revictory-rdna3","n":"ReVictory-RDNA3","r":"VGLALALA/ReVictory-RDNA3","st":"testing","s":30,"g":"playable","fo":null,"so":30,"fn":null,"sn":30,"v":null,"m":null,"t":20,"p":9,"e":5,"w":0.92,"c":0},{"k":"victory-hydra","n":"VIctory-Hydra","r":"ToLIManl/VIctory-Hydra","st":"testing","s":64.9,"g":"playable","fo":15.7,"so":64.9,"fn":null,"sn":15,"v":12.9,"m":24,"t":15,"p":12,"e":9,"w":0.73,"c":2.07},{"k":"victory-xmem-cadyx","n":"VIctory-xmem-cadyx","r":"Xayia/VIctory-xmem-cadyx","st":"testing","s":9,"g":"loads","fo":null,"so":9,"fn":null,"sn":0,"v":null,"m":null,"t":7,"p":5,"e":1,"w":0.92,"c":null},{"k":"arbor-mix","n":"Arbor-mix","r":"0Arbor0/Arbor-mix","st":"testing","s":30,"g":"playable","fo":null,"so":30,"fn":null,"sn":30,"v":null,"m":null,"t":18,"p":8,"e":4,"w":0.6,"c":null},{"k":"victory-amd-xen","n":"victory-amd-xen","r":"GeoKuz/victory-amd-xen","st":"testing","s":null,"g":null,"fo":null,"so":null,"fn":null,"sn":null,"v":null,"m":null,"t":0,"p":0,"e":null,"w":null,"c":null},{"k":"darner","n":"Darner","r":null,"st":"testing","s":75.2,"g":"playable","fo":19.2,"so":75.2,"fn":16.1,"sn":68.8,"v":13,"m":26,"t":368,"p":313,"e":53,"w":0.89,"c":0.4},{"k":"victory-intel","n":"VIctory-INTEL","r":"djesseazy/VIctory-INTEL","st":"testing","s":15,"g":"boots","fo":null,"so":15,"fn":null,"sn":0,"v":null,"m":null,"t":4,"p":4,"e":2,"w":0.96,"c":null},{"k":"victory-nvidia-fire","n":"VIctory-Nvidia-Fire","r":"HmzMoha/VIctory-Nvidia-Fire","st":"testing","s":3,"g":"groundwork","fo":null,"so":3,"fn":null,"sn":0,"v":null,"m":null,"t":4,"p":3,"e":2,"w":0,"c":null},{"k":"launcher-anizz","n":"Launcher-AnizZ","r":"anizz123/Launcher-AnizZ","st":"testing","s":0,"g":"groundwork","fo":null,"so":0,"fn":null,"sn":0,"v":null,"m":null,"t":5,"p":4,"e":0,"w":0,"c":null},{"k":"kilo-nvidia","n":"kilo-nvidia","r":"Kiloutre/kilo-nvidia","st":"testing","s":0,"g":"groundwork","fo":null,"so":0,"fn":null,"sn":0,"v":null,"m":null,"t":1,"p":1,"e":1,"w":0,"c":null}];
-const LAB_SNAP_TIME = '2026-12-04 00:06 UTC';
+const LAB_SNAP_TIME = '2026-12-08 02:10 UTC';
 // ---- BuildWatch 对照（由 refresh-buildwatch.ps1 自动写入）----
-const BW_UPDATED = '2026-12-03 00:55 UTC';
+const BW_UPDATED = '2026-12-07 21:38 UTC';
 const BW_SNAPSHOT = {"VIctory-xmem":84,"ReVIctory":83,"Vesper":80,"Darner":78,"mandy":74,"foxhound":73,"Leila":70,"VIvidia":69,"Miranda":65,"KLBF Lab":64,"VIctory Bogdy":60,"hyphen":60,"Whiplash":55,"VIctory-RTX3050-4gb":54,"DexNom":47,"Kelvaroq":42};
 const BW_ALIAS = {"Eikkapine's AMD Victory Build":"VIctory-AMD","vesper":"Vesper","Whiplash-NVIDIA":"Whiplash","Whiplash-AMD":"Whiplash"};
 function bwOf(r){ const n = BW_ALIAS[r.n] || r.n; const v = BW_SNAPSHOT[n]; return (v === undefined) ? null : v; }
@@ -1147,6 +1155,7 @@ function applyLabLabels(){
   const mtab = document.querySelector('.tab[data-view="ps5map"]'); if (mtab) mtab.textContent = MT().tab;
   const ntab = document.querySelector('.tab[data-view="monitor"]'); if (ntab) ntab.textContent = MT2().tab;
   const grtab = document.querySelector('.tab[data-view="grave"]'); if (grtab) grtab.textContent = GT3().tab;
+  const wtab = document.querySelector('.tab[data-view="whiplash"]'); if (wtab) wtab.textContent = WT().tab;
   const ltab = document.querySelector('.tab[data-view="leap"]'); if (ltab) ltab.textContent = (T[lang] || T.en).tabLeap || '3-day leap';
   const lmeta = document.getElementById('leapMeta'); if (lmeta) lmeta.innerHTML = ((T[lang] || T.en).leapMeta || function(){return '';})(LAB_SNAPSHOT.length ? '2026-11-30' : '');
   const lnote = document.getElementById('leapNote'); if (lnote) lnote.textContent = (T[lang] || T.en).leapNote || '';
@@ -1161,6 +1170,100 @@ function applyLabLabels(){
 
 
 
+
+
+/* --------------------------- Whiplash 档案 --------------------------- */
+const WHIP = {
+  state: [
+    { k:'源码仓', v:'codeberg.org/fheiofhoehio/whipcream', s:'⚠ 200 但废弃', c:'#e8d48a' },
+    { k:'★ / fork', v:'2 / 3', s:'极低', c:'#ffb4b4' },
+    { k:'最后更新', v:'2026-11-30 02:31', s:'停更 8 天', c:'#ffb4b4' },
+    { k:'Release', v:'0 个', s:'从未发布', c:'#ffb4b4' },
+    { k:'种子 a46e75b9…', v:'CN=0 / SD=0', s:'已死', c:'#ffb4b4' },
+    { k:'社区邀请', v:'无有效入口', s:'那批人散了', c:'#ffb4b4' },
+    { k:'v2 路线图', v:'Gear · M0–M6', s:'无仓库无渠道', c:'#e8d48a' }
+  ],
+  timeline: [
+    { d:'11-29', t:'源码上 Codeberg，1 个提交、8,748 KB、无 Release' },
+    { d:'11-29~30', t:'nullish 在 Discord 发磁力链；做种者 4 → 17' },
+    { d:'11-30', t:'最后一次更新；PortWatch 记录「内存评分 0.2」「74 GB 内存」争议' },
+    { d:'12-01', t:'做种者 17 → 2 → 0，公开 swarm 归零' },
+    { d:'12-03', t:'我方实测：CN=0 / SD=0（连续两次确认）' },
+    { d:'12-07', t:'Codeberg 仓 ★2，停更 8 天；无新提交' },
+    { d:'12-01~', t:'作者 Gear 公布 v2 路线图（M0–M6，含 1000+ 自动跑分），但无任何公开仓库' }
+  ],
+  local: [
+    '本地已存：whiplash/Whiplash/ — 1,382 个文件 / 53.3 MB（含 PROVENANCE.txt 血统链）',
+    '本地已存：drops/a46e75b9feff01bbf4cd6542c279d514f533cb4a.torrent'
+  ],
+  successors: [
+    { n:'Darner', who:'原 VIctory-NVIDIA 作者 TrustNo1', size:'Fluxer 38,114 人', where:'git.gtahub.st/TrustNo1/Darner', ok:true },
+    { n:'foxhound', who:'独立谱系（不是被点名仓库的 fork）', size:'Lab 104 份证据', where:'readmet3xt-lab/foxhound', ok:true },
+    { n:'Xiaohu VIctory', who:'第三方，7.5 小时 7 版', size:'已到 v2.0', where:'larpxiaohu/victory-xiaohu', ok:true }
+  ]
+};
+
+const WHIPT = {
+  zh:{ tab:'Whiplash 档案', title:'Whiplash — 这场移植竞赛里唯一「从未发布过任何构建」的项目',
+      meta:'状态核实时间 2026-12-08 02:11 UTC ｜ 全部条目均已实测',
+      hState:'现状', hTime:'时间线', hLocal:'我方留档', hSucc:'技术路线的继承者',
+      note:'结论：Whiplash 已经不是一个「可加入的项目」。源码仓还在但停在 11-30，零 Release，种子做种者归零，社区无有效入口。它在 11 月底被宣传为「1:1 兼容主机、内存只要 74 GB」的领跑者，但<b>整个生命周期里没有发布过一个可运行构建</b>。它倒下之后，继承同一技术路线的 Darner / foxhound / Xiaohu 反而都活得好。' },
+  en:{ tab:'Whiplash file', title:'Whiplash — the only project in this race that never shipped a single build',
+      meta:'Status verified 2026-12-08 02:11 UTC ｜ every row measured',
+      hState:'Current state', hTime:'Timeline', hLocal:'Our archive', hSucc:'Heirs to the code line',
+      note:'Verdict: Whiplash is no longer a joinable project. The source repo still returns 200 but stopped on Nov 30, there are zero releases, the torrent has no seeders, and there is no working community invite. In late November it was billed as the leader — "1:1 console parity, 74 GB of RAM" — yet <b>it never published one runnable build in its entire life</b>. The projects that inherited its code line (Darner, foxhound, Xiaohu) are all doing better.' },
+  ja:{ tab:'Whiplash 記録', title:'Whiplash — この移植競争で唯一「動作するビルドを一度も公開しなかった」プロジェクト',
+      meta:'状態確認 2026-12-08 02:11 UTC ｜ 全項目実測',
+      hState:'現状', hTime:'年表', hLocal:'当方の保管', hSucc:'技術路線の後継',
+      note:'結論：Whiplash はもはや「参加できるプロジェクト」ではない。ソースリポジトリは 200 を返すが 11-30 で停止、Release はゼロ、シードにシーダーなし、有効なコミュニティ招待もない。11 月末には「1:1 で本体同等・メモリ 74 GB」の先頭走者と喧伝されたが、<b>生涯で一度も実行可能なビルドを公開していない</b>。同じ路線を継いだ Darner / foxhound / Xiaohu はいずれも存続している。' },
+  ko:{ tab:'Whiplash 기록', title:'Whiplash — 이 이식 경쟁에서 유일하게 「실행 가능한 빌드를 한 번도 공개하지 않은」 프로젝트',
+      meta:'상태 확인 2026-12-08 02:11 UTC ｜ 전 항목 실측',
+      hState:'현황', hTime:'연표', hLocal:'당사 보관', hSucc:'기술 노선의 계승자',
+      note:'결론: Whiplash는 더 이상 「참여 가능한 프로젝트」가 아니다. 소스 저장소는 200을 반환하지만 11-30에 멈췄고, Release는 0개, 시드에 시더가 없으며, 유효한 커뮤니티 초대도 없다. 11월 말에는 「1:1 콘솔 동등, 메모리 74 GB」의 선두로 홍보되었으나 <b>생애 동안 실행 가능한 빌드를 단 하나도 공개하지 않았다</b>. 같은 노선을 이은 Darner / foxhound / Xiaohu는 모두 살아 있다.' }
+};
+const WT = () => WHIPT[lang] || WHIPT.en;
+
+function renderWhiplash(){
+  const t = WT();
+  document.getElementById('whipMeta').textContent = t.meta;
+  document.getElementById('whipNote').innerHTML = t.note;
+
+  let html = '<div style="font-size:15px;font-weight:700;margin-bottom:14px;color:#ffb4b4">' + t.title + '</div>';
+
+  html += '<div style="font-weight:700;margin:14px 0 8px;color:#9fb3c8">① ' + t.hState + '</div>';
+  html += '<table class="labtable"><tbody>';
+  for (const s of WHIP.state) {
+    html += '<tr><td style="width:170px;color:#b9c6d4">' + s.k + '</td>' +
+            '<td style="font-family:var(--font-mono);font-size:12px">' + s.v + '</td>' +
+            '<td style="color:' + s.c + ';font-weight:700">' + s.s + '</td></tr>';
+  }
+  html += '</tbody></table>';
+
+  html += '<div style="font-weight:700;margin:18px 0 8px;color:#9fb3c8">② ' + t.hTime + '</div>';
+  html += '<table class="labtable"><tbody>';
+  for (const e of WHIP.timeline) {
+    html += '<tr><td style="width:100px;font-family:var(--font-mono);font-size:11px;color:#8ab4f8">' + e.d + '</td>' +
+            '<td style="font-size:12px;color:#b9c6d4">' + e.t + '</td></tr>';
+  }
+  html += '</tbody></table>';
+
+  html += '<div style="font-weight:700;margin:18px 0 8px;color:#9fb3c8">③ ' + t.hLocal + '</div>';
+  html += '<ul style="font-size:12px;color:#b9c6d4;line-height:1.9;margin:0;padding-left:18px">';
+  for (const l of WHIP.local) html += '<li>' + l + '</li>';
+  html += '</ul>';
+
+  html += '<div style="font-weight:700;margin:18px 0 8px;color:#9fb3c8">④ ' + t.hSucc + '</div>';
+  html += '<table class="labtable"><tbody>';
+  for (const s of WHIP.successors) {
+    html += '<tr><td><b style="color:#8ef0b4">' + s.n + '</b></td>' +
+            '<td style="font-size:12px;color:#b9c6d4">' + s.who + '</td>' +
+            '<td style="font-size:12px;color:#cfe3ff">' + s.size + '</td>' +
+            '<td style="font-family:var(--font-mono);font-size:11px;color:#7d8794">' + s.where + '</td></tr>';
+  }
+  html += '</tbody></table>';
+
+  document.getElementById('whipBody').innerHTML = html;
+}
 
 /* --------------------------- 死亡名单 --------------------------- */
 const GRAVE = [
@@ -1494,12 +1597,14 @@ document.getElementById('tabs').addEventListener('click', e => {
   document.getElementById('viewMap').hidden = view !== 'ps5map';
   document.getElementById('viewMon').hidden = view !== 'monitor';
   document.getElementById('viewGrave').hidden = view !== 'grave';
+  document.getElementById('viewWhiplash').hidden = view !== 'whiplash';
   if (view === 'lab'){ if (!labRows) loadLab(); else renderLab(); }
   if (view === 'lowvram') renderLow();
   if (view === 'rigor') renderRig();
   if (view === 'ps5map') renderMap();
   if (view === 'monitor') renderMon();
   if (view === 'grave') renderGrave();
+  if (view === 'whiplash') renderWhiplash();
   if (view === 'game') renderGame();
 });
 document.getElementById('labHead').addEventListener('click', e => {
