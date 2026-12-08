@@ -880,17 +880,13 @@ function renderSites(){
       <ul class="sfacts">${(s.f[lang] || s.f.en).map(x=>`<li>${x}</li>`).join('')}</ul>
       <div class="foot">
         <span class="btns">
-          ${s.u
-            ? `<button class="btn primary" data-open="${s.u}">${L().open}</button>
-               ${s.mag ? `<button class="btn" data-copy="${s.mag}">${L().magnet}</button>` : ''}
-               <button class="btn" data-copy="${s.u}">${L().link}</button>`
-            : (s.addr ? '' : `<span class="tag" style="opacity:.65">${L().removed}</span>`)}
+          <button class="btn primary" data-open="${s.u}">${L().open}</button>
+          ${s.mag ? `<button class="btn" data-copy="${s.mag}">${L().magnet}</button>` : ''}
+          <button class="btn" data-copy="${s.u}">${L().link}</button>
         </span>
       </div>`;
-    if(s.u){
-      el.querySelector('[data-open]').onclick = () => window.open(s.u, '_blank', 'noopener');
-      el.querySelectorAll('[data-copy]').forEach(b => b.onclick = () => copy(b.dataset.copy));
-    }
+    el.querySelector('[data-open]').onclick = () => window.open(s.u, '_blank', 'noopener');
+    el.querySelectorAll('[data-copy]').forEach(b => b.onclick = () => copy(b.dataset.copy));
     sitesBox.appendChild(el);
   }
 }
@@ -1412,7 +1408,11 @@ const GRAVE = [
   { n:'Belobug', repo:'Belobug/VIctory-Belobug-AMD', at:'11-27', cause:'tos', score:null, testers:null, fork:'—' },
   { n:'AvatarManz', repo:'avatarmanz/VIctory-7900XTX', at:'11-27', cause:'tos', score:null, testers:null, fork:'—' },
   { n:'mandy', repo:'ProjectLeonida/mandy', at:'12-03', cause:'dmca', score:70.4, testers:null, fork:'—' },
-  { n:'Kelvaroq（法国公司 Stellarr Studio SAS）', repo:'stellarr-studio/kelvaroq', at:'12-03', cause:'dmca', score:null, testers:null, fork:'141' }
+  { n:'Kelvaroq（法国公司 Stellarr Studio SAS）', repo:'stellarr-studio/kelvaroq', at:'12-03', cause:'dmca', score:null, testers:null, fork:'141' },
+  { n:'XCL', repo:'xcl-dev/xcl', at:'12-03', cause:'dmca', score:null, testers:null, fork:'—' },
+  { n:'Xbox2Windows', repo:'R0Y00/Xbox2Windows', at:'12-03', cause:'dmca', score:null, testers:null, fork:'—' },
+  { n:'TuxBox', repo:'brcly/TuxBox', at:'12-03', cause:'dmca', score:null, testers:null, fork:'—' },
+  { n:'OpenScarlett', repo:'californiaAlmonds/OpenScarlett', at:'12-03', cause:'dmca', score:null, testers:null, fork:'—' }
 ];
 const FAKE = [
   { n:'exascholarstrike/GTA6-Vice-City-Windows-Project', s:112, f:27, files:2, at:'12-04', lure:'gitapp.best' },
@@ -1429,7 +1429,7 @@ const FAKE = [
 const GRAVET = {
   zh:{ tab:'死亡名单', meta:'被 Take-Two 清掉的仓库 ｜ 12-01 一天内用 8 份独立通知砍掉了整棵 VIctory 主树干',
       th:{n:'项目', repo:'仓库', at:'日期', cause:'原因', score:'死前 Lab 分', t:'测试者', fk:'fork 规模'},
-      note:'读法：<b>12-01 傍晚 18:43–19:00 UTC，Take-Two 递交 11 份 DMCA 通知</b>，GitHub 一并执行并对整个 fork 网络生效 —— 合计约 <b>7,900 个仓库</b>，其中 <b>九成属于 VIctory 家族</b>。VIctory-NVIDIA 的网络最大（<b>3.4k</b>）、VIctory <b>2.7k</b>、victory-fork <b>1k</b>。注意：<b>11 份通知里有 9 份，GitHub 明确表示「反规避主张证据不足」，但因其他版权主张成立仍照删不误</b>。另有 4 个项目（DexNom、RAZDA4A-XEN、VIctory-NVIDIA-HWRT、VIctory-8GB）<b>没被点名</b>，只因身处 fork 网络而被连带清除。第 11 份通知与移植无关，针对的是 GTA VI 里那款街机游戏的重制。' },
+      note:'读法：<b>12-01 傍晚 18:43–19:00 UTC，Take-Two 递交 11 份 DMCA 通知</b>，GitHub 一并执行并对整个 fork 网络生效 —— 合计约 <b>7,900 个仓库</b>，其中 <b>九成属于 VIctory 家族</b>。VIctory-NVIDIA 的网络最大（<b>3.4k</b>）、VIctory <b>2.7k</b>、victory-fork <b>1k</b>。注意：<b>11 份通知里有 9 份，GitHub 明确表示「反规避主张证据不足」，但因其他版权主张成立仍照删不误</b>。另有 4 个项目（DexNom、RAZDA4A-XEN、VIctory-NVIDIA-HWRT、VIctory-8GB）<b>没被点名</b>，只因身处 fork 网络而被连带清除。第 11 份通知与移植无关，针对的是 GTA VI 里那款街机游戏的重制。<br><br><b>12-03 又有 7 份新通知</b>，这次点名的是「兼容层」一派：<b>Kelvaroq（141 仓）、XCL、Xbox2Windows、TuxBox、OpenScarlett</b>。Take-Two 在 Kelvaroq 那份通知里的新论点是 —— <b>你只要在 CREDITS 里承认「基于 VIctory」，就构成衍生作品</b>，并把所有项目 README 里那句「bring your own files」明确定性为<b>「故意误导」</b>。GitHub 依旧驳回了反规避主张，但以「其他版权主张成立」为由照删。' },
   en:{ tab:'Graveyard', meta:'Repositories Take-Two removed ｜ on Dec 1 alone, eight separate notices cut down the whole VIctory trunk',
       th:{n:'Project', repo:'Repository', at:'Date', cause:'Cause', score:'Last Lab score', t:'Testers', fk:'Forks'},
       note:'How to read: <b>Dec 1 is the watershed</b> — the root upstream Marvisak/VIctory and fxceless/victory-fork were cut the same day, and the main branches were named in eight separate notices. Every project has since moved to self-hosted Gitea (Darner to git.gtahub.st, mandy to git.leonida.now). <b>What survives are repositories created in late November or later.</b>' },
