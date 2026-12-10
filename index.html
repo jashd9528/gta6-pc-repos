@@ -504,6 +504,27 @@ const DATA = [
       ko:"**GTA VI(larp) 2인 온라인 협동 + 자동 런처**, NVIDIA·AMD 모두 지원. 18개 커밋. LarpCity 기반으로 멀티플레이 새 갈래의 초기 시도."},
    t:{zh:["双人协作","N卡+A卡","基于 larp"], en:["2-player","NVIDIA+AMD","built on larp"], ja:["2人協力","NVIDIA+AMD","larp ベース"], ko:["2인 협동","NVIDIA+AMD","larp 기반"]}},
 
+  {n:"VICE-CORE", o:"Hdpjiax", home:"https://github.com/Hdpjiax/VICE-CORE", s:0, c:"recomp", hot:{zh:"低显存 + FSR 帧生成代理", en:"Low-VRAM + FSR FG proxy", ja:"低 VRAM + FSR FG プロキシ", ko:"저용량 VRAM + FSR FG 프록시"},
+   d:{zh:"**开源低显存 GTA VI 兼容层**（6–12 GB VRAM）：D3D12.X + **FSR 3.1 FG Proxy**（帧生成代理）+ ViceCore 启动器 + ViceTrainer 训练器。**969 次提交、42 文件** —— 提交量全场第一，作者在密集迭代。",
+      en:"**Open-source low-VRAM GTA VI compatibility layer** (6-12 GB VRAM): D3D12.X with an **FSR 3.1 FG proxy** (frame-generation proxy), the ViceCore launcher and ViceTrainer. **969 commits across 42 files** — the highest commit count in this scene, showing dense iteration.",
+      ja:"**低 VRAM 向け GTA VI 互換レイヤー**（6〜12 GB VRAM）の OSS。D3D12.X と **FSR 3.1 FG プロキシ**（フレーム生成プロキシ）、ViceCore ランチャー、ViceTrainer。**969 コミット・42 ファイル**で、この界隈最多のコミット数。",
+      ko:"**저용량 VRAM(6~12GB) GTA VI 호환 계층** 오픈소스. D3D12.X + **FSR 3.1 FG 프록시**(프레임 생성 프록시) + ViceCore 런처 + ViceTrainer. **969 커밋/42 파일**로 이 생태계 최다 커밋."},
+   t:{zh:["6–12 GB","FSR FG 代理","969 提交"], en:["6-12 GB","FSR FG proxy","969 commits"], ja:["6〜12 GB","FSR FG プロキシ","969 コミット"], ko:["6~12 GB","FSR FG 프록시","969 커밋"]}},
+
+  {n:"VI-Launcher", o:"Benflex1", home:"https://github.com/Benflex1/VI-Launcher", s:0, c:"linux", hot:{zh:"Linux 启动器", en:"Linux launcher", ja:"Linux ランチャー", ko:"리눅스 런처"},
+   d:{zh:"**Linux 上独立运行时管理器**：导入优先、隐私安全、**不捆绑游戏文件与运行时二进制**。95 次提交 / 56 文件，是 Linux 侧第二个成体系的启动器（第一个是 Nextena 的脚本）。",
+      en:"An **independent Linux launcher and runtime manager**: import-first, privacy-safe, **bundling no game files or runtime binaries**. 95 commits across 56 files — the second structured launcher on the Linux side after Nextena's scripts.",
+      ja:"**Linux 向けの独立ランチャー・ランタイム管理**。インポート優先、プライバシー安全、**ゲームファイルやランタイムバイナリを同梱しない**。95 コミット / 56 ファイルで、Nextena のスクリプトに次ぐ Linux 側の体系ランチャー。",
+      ko:"**리눅스용 독립 런처·런타임 관리자**: 가져오기 우선, 개인정보 안전, **게임 파일·런타임 바이너리 미포함**. 95 커밋 / 56 파일로 Nextena 스크립트 이후 Linux 측 두 번째 체계적 런처."},
+   t:{zh:["Linux","隐私安全","导入优先"], en:["Linux","privacy-safe","import-first"], ja:["Linux","プライバシー安全","インポート優先"], ko:["리눅스","개인정보 안전","가져오기 우선"]}},
+
+  {n:"gta6master-vodka", o:"dliedke", home:"https://github.com/dliedke/gta6master-vodka", s:0, c:"tool", hot:{zh:"训练器 + Lua 5.4", en:"Trainer + Lua 5.4", ja:"トレーナー + Lua 5.4", ko:"트레이너 + Lua 5.4"},
+   d:{zh:"**Windows x64 单机训练器**：玩家控制 + **Lua 5.4 脚本**。明确标注支持 **Vodka PC port**（又一个以平台命名的分支）。28 文件 / 3 提交，早期。",
+      en:"A **Windows x64 single-player trainer** with player controls and **Lua 5.4 scripting**, explicitly supporting the **Vodka PC port** (another build named after its platform). 28 files / 3 commits, early stage.",
+      ja:"**Windows x64 単機トレーナー**：プレイヤー操作と **Lua 5.4 スクリプト**対応。**Vodka PC port** を明示サポート（プラットフォーム名を持つ別のビルド）。28 ファイル / 3 コミットで初期段階。",
+      ko:"**Windows x64 싱글플레이어 트레이너**: 플레이어 조작 + **Lua 5.4 스크립팅**. **Vodka PC port** 명시 지원(플랫폼 이름을 딴 또 다른 빌드). 28개 파일 / 3개 커밋, 초기 단계."},
+   t:{zh:["训练器","Lua 脚本","Vodka 端"], en:["trainer","Lua scripting","Vodka port"], ja:["トレーナー","Lua スクリプト","Vodka ポート"], ko:["트레이너","Lua 스크립트","Vodka 포트"]}},
+
   {n:"Nextena", o:"xSavunBeyHD", s:15, p:"12-03 19:21", c:"fork", hot:{zh:"8GB 专攻", en:"8 GB specialist", ja:"8GB 特化", ko:"8GB 특화"},
    d:{zh:"**明确以 8 GB 显存 / 16 GB 内存为目标**的 VIctory fork（建在 `eikkapine/victory-amd` 即 jaxe 之上）。做了别家没做的事：DirectStorage **读合并**（HDD 上 256 KiB 合并、省 20 万次寻道）、**智能 HDD 电梯**、NVMe 覆盖层、**压力预算守卫**（防 8.5 GB WDDM 抖动）、**零黑屏低 mip 回退**（贴图降级而非黑块）、UI/HUD 全分辨率保护、共享命令分配器池（省 2–3 GB 内存）。附带 GUI 启动器与 CLI 管理器。**必须 RDNA2 / RX 6000+（缺硬件 Mesh Shader 的 RDNA1、Vega、Polaris 跑不了）**。",
       en:"A VIctory fork **explicitly aimed at 8 GB VRAM / 16 GB RAM** (built on `eikkapine/victory-amd`, i.e. jaxe). It does what others do not: DirectStorage **read coalescing** (256 KiB merges on HDD, ~200,000 seeks saved), a **smart HDD elevator**, an NVMe overlay, a **pressure-budget guard** (prevents 8.5 GB WDDM thrashing), **zero-black low-mip fallback** (textures degrade instead of going black), full-res UI/HUD protection, and a shared command-allocator pool that saves 2–3 GB of RAM. Ships a GUI launcher and CLI manager. **Requires RDNA2 / RX 6000+** (RDNA1, Vega and Polaris lack hardware Mesh Shaders).",
